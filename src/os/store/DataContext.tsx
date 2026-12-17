@@ -65,8 +65,20 @@ interface DataContextValue extends StoreState {
   addUser: (user: Omit<OSUser, 'id'>) => OSUser
   addBrand: (brand: Omit<Brand, 'id'>) => Brand
   addProject: (project: Omit<Project, 'id'>) => Project
+  updateProjectStatus: (projectId: string, status: Project['status']) => void
+  cloneProject: (projectId: string, newName: string) => Project | null
   addTask: (task: Omit<Task, 'id'>) => Task
+  updateTaskStatus: (taskId: string, status: Task['status']) => void
+  updateTaskPriority: (taskId: string, priority: Task['priority']) => void
+  deleteTask: (taskId: string) => void
   addCampaign: (campaign: Omit<Campaign, 'id'>) => Campaign
+  updateCampaignStatus: (campaignId: string, status: Campaign['status']) => void
+  addIdea: (idea: Omit<Idea, 'id'>) => Idea
+  addWikiArticle: (article: Omit<WikiArticle, 'id'>) => WikiArticle
+  addAsset: (asset: Omit<Asset, 'id'>) => Asset
+  deleteAsset: (assetId: string) => void
+  addPhotoshoot: (photoshoot: Omit<Photoshoot, 'id'>) => Photoshoot
+  updatePhotoshootStatus: (photoshootId: string, status: Photoshoot['status']) => void
   addAuditLog: (log: Omit<AuditLog, 'id'>) => void
   isLoading: boolean
 }
@@ -169,18 +181,133 @@ export function DataProvider({ children }: { children: ReactNode }) {
     return full
   }, [update])
 
+  const updateProjectStatus = useCallback((projectId: string, status: Project['status']) => {
+    update('projects', (prev) =>
+      prev.map((p) => (p.id === projectId ? { ...p, status } : p))
+    )
+  }, [update])
+
+  const cloneProject = useCallback((projectId: string, newName: string): Project | null => {
+    const source = state.projects.find((p) => p.id === projectId)
+    if (!source) return null
+    const id = generateId('p')
+    const cloned: Project = {
+      ...source,
+      id,
+      name: newName || `${source.name} (Copy)`,
+      status: 'Planning',
+      members: [],
+      progress: 0,
+      tasks: 0,
+      completedTasks: 0,
+    }
+    update('projects', (prev) => [...prev, cloned])
+    return cloned
+  }, [state.projects, update])
+
   const addTask = useCallback((task: Omit<Task, 'id'>) => {
     const id = generateId('t')
     const full: Task = { ...task, id }
     update('tasks', (prev) => [...prev, full])
+    update('projects', (prev) =>
+      prev.map((p) => {
+        if (p.id !== task.projectId) return p
+        const projectTasks = [...state.tasks.filter((t) => t.projectId === p.id), full]
+        const completed = projectTasks.filter((t) => t.status === 'Completed').length
+        const total = projectTasks.length
+        return { ...p, completedTasks: completed, tasks: total, progress: total ? Math.round((completed / total) * 100) : 0 }
+      })
+    )
     return full
+  }, [update, state.tasks])
+
+  const updateTaskStatus = useCallback((taskId: string, status: Task['status']) => {
+    let nextTasks: Task[] = []
+    update('tasks', (prev) => {
+      nextTasks = prev.map((t) => (t.id === taskId ? { ...t, status } : t))
+      return nextTasks
+    })
+    update('projects', (prev) =>
+      prev.map((p) => {
+        const projectTasks = nextTasks.filter((t) => t.projectId === p.id)
+        const completed = projectTasks.filter((t) => t.status === 'Completed').length
+        const total = projectTasks.length
+        return { ...p, completedTasks: completed, tasks: total, progress: total ? Math.round((completed / total) * 100) : 0 }
+      })
+    )
   }, [update])
+
+  const updateTaskPriority = useCallback((taskId: string, priority: Task['priority']) => {
+    update('tasks', (prev) =>
+      prev.map((t) => (t.id === taskId ? { ...t, priority } : t))
+    )
+  }, [update])
+
+  const deleteTask = useCallback((taskId: string) => {
+    const task = state.tasks.find((t) => t.id === taskId)
+    update('tasks', (prev) => prev.filter((t) => t.id !== taskId))
+    if (task) {
+      update('projects', (prev) =>
+        prev.map((p) => {
+          if (p.id !== task.projectId) return p
+          const projectTasks = state.tasks.filter((t) => t.projectId === p.id && t.id !== taskId)
+          const completed = projectTasks.filter((t) => t.status === 'Completed').length
+          const total = projectTasks.length
+          return { ...p, completedTasks: completed, tasks: total, progress: total ? Math.round((completed / total) * 100) : 0 }
+        })
+      )
+    }
+  }, [update, state.tasks])
 
   const addCampaign = useCallback((campaign: Omit<Campaign, 'id'>) => {
     const id = generateId('c')
     const full: Campaign = { ...campaign, id }
     update('campaigns', (prev) => [...prev, full])
     return full
+  }, [update])
+
+  const updateCampaignStatus = useCallback((campaignId: string, status: Campaign['status']) => {
+    update('campaigns', (prev) =>
+      prev.map((c) => (c.id === campaignId ? { ...c, status } : c))
+    )
+  }, [update])
+
+  const addIdea = useCallback((idea: Omit<Idea, 'id'>) => {
+    const id = generateId('i')
+    const full: Idea = { ...idea, id }
+    update('ideas', (prev) => [...prev, full])
+    return full
+  }, [update])
+
+  const addWikiArticle = useCallback((article: Omit<WikiArticle, 'id'>) => {
+    const id = generateId('w')
+    const full: WikiArticle = { ...article, id }
+    update('wikiArticles', (prev) => [...prev, full])
+    return full
+  }, [update])
+
+  const addAsset = useCallback((asset: Omit<Asset, 'id'>) => {
+    const id = generateId('a')
+    const full: Asset = { ...asset, id }
+    update('assets', (prev) => [...prev, full])
+    return full
+  }, [update])
+
+  const deleteAsset = useCallback((assetId: string) => {
+    update('assets', (prev) => prev.filter((a) => a.id !== assetId))
+  }, [update])
+
+  const addPhotoshoot = useCallback((photoshoot: Omit<Photoshoot, 'id'>) => {
+    const id = generateId('ps')
+    const full: Photoshoot = { ...photoshoot, id }
+    update('photoshoots', (prev) => [...prev, full])
+    return full
+  }, [update])
+
+  const updatePhotoshootStatus = useCallback((photoshootId: string, status: Photoshoot['status']) => {
+    update('photoshoots', (prev) =>
+      prev.map((p) => (p.id === photoshootId ? { ...p, status } : p))
+    )
   }, [update])
 
   const addAuditLog = useCallback((log: Omit<AuditLog, 'id'>) => {
@@ -211,8 +338,20 @@ export function DataProvider({ children }: { children: ReactNode }) {
     addUser,
     addBrand,
     addProject,
+    updateProjectStatus,
+    cloneProject,
     addTask,
+    updateTaskStatus,
+    updateTaskPriority,
+    deleteTask,
     addCampaign,
+    updateCampaignStatus,
+    addIdea,
+    addWikiArticle,
+    addAsset,
+    deleteAsset,
+    addPhotoshoot,
+    updatePhotoshootStatus,
     addAuditLog,
     isLoading,
   }

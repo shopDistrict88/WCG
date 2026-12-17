@@ -1,6 +1,10 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useAuth } from '../auth'
 import { useData } from '../store/DataContext'
+import IdeaSubmitModal from '../components/IdeaSubmitModal'
+import FeatureShowcase from '../components/FeatureShowcase'
+import { IDEA_MARKET_FEATURES } from '../data/pageFeatures'
 
 type IdeaStatus = 'Idea' | 'Concept' | 'In Development' | 'Testing' | 'Launched'
 type IdeaCategory = 'Platform Feature' | 'Product Concept' | 'Campaign Idea' | 'Brand Idea' | 'Internal Tool' | 'Experience'
@@ -123,16 +127,67 @@ const categoryColors: Record<IdeaCategory, string> = {
 const statusFlow: IdeaStatus[] = ['Idea', 'Concept', 'In Development', 'Testing', 'Launched']
 
 export default function IdeaMarket() {
+  const { user } = useAuth()
   const { getUserById } = useData()
+  const [marketIdeas, setMarketIdeas] = useState<MarketIdea[]>(ideas)
   const [expandedId, setExpandedId] = useState<string | null>('im1')
+  const [showSubmitModal, setShowSubmitModal] = useState(false)
   const [filterCategory, setFilterCategory] = useState<string>('all')
   const [filterStatus, setFilterStatus] = useState<string>('all')
   const [showLeaderboard, setShowLeaderboard] = useState(false)
   const [sortBy, setSortBy] = useState<'supports' | 'recent'>('supports')
+  const [commentInputs, setCommentInputs] = useState<Record<string, string>>({})
 
-  const leaderboard = getInnovationLeaderboard(ideas, getUserById)
+  const handleSupport = (ideaId: string) => {
+    setMarketIdeas((prev) =>
+      prev.map((i) => {
+        if (i.id !== ideaId) return i
+        const currentUser = user?.id || 'u_anon'
+        if (i.supporters.includes(currentUser)) return i
+        return { ...i, supports: i.supports + 1, supporters: [...i.supporters, currentUser] }
+      })
+    )
+  }
 
-  const filtered = ideas
+  const handleVolunteer = (ideaId: string) => {
+    const currentUser = user?.id || 'u_anon'
+    setMarketIdeas((prev) =>
+      prev.map((i) =>
+        i.id === ideaId && !i.volunteers.includes(currentUser)
+          ? { ...i, volunteers: [...i.volunteers, currentUser] }
+          : i
+      )
+    )
+  }
+
+  const handleAddComment = (ideaId: string) => {
+    const text = commentInputs[ideaId]?.trim()
+    if (!text) return
+    const currentUser = user?.id || 'u_anon'
+    setMarketIdeas((prev) =>
+      prev.map((i) =>
+        i.id === ideaId
+          ? { ...i, comments: [{ author: currentUser, text, time: 'Just now' }, ...i.comments] }
+          : i
+      )
+    )
+    setCommentInputs((c) => ({ ...c, [ideaId]: '' }))
+  }
+
+  const handleContribute = (ideaId: string) => {
+    const currentUser = user?.id || 'u_anon'
+    setMarketIdeas((prev) =>
+      prev.map((i) =>
+        i.id === ideaId && !i.volunteers.includes(currentUser)
+          ? { ...i, volunteers: [...i.volunteers, currentUser] }
+          : i
+      )
+    )
+  }
+
+  const leaderboard = getInnovationLeaderboard(marketIdeas, getUserById)
+
+  const filtered = marketIdeas
     .filter((i) => filterCategory === 'all' || i.category === filterCategory)
     .filter((i) => filterStatus === 'all' || i.status === filterStatus)
     .sort((a, b) => sortBy === 'supports' ? b.supports - a.supports : 0)
@@ -148,7 +203,7 @@ export default function IdeaMarket() {
           <button onClick={() => setShowLeaderboard(!showLeaderboard)} className={`px-4 py-2 rounded-xl text-sm border transition-all ${showLeaderboard ? 'bg-amber-500/10 text-amber-400 border-amber-500/20' : 'bg-white/[0.04] text-white/50 border-white/[0.06] hover:bg-white/[0.08]'}`}>
             Leaderboard
           </button>
-          <button className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm rounded-xl transition-colors">+ Submit Idea</button>
+          <button onClick={() => setShowSubmitModal(true)} className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm rounded-xl transition-colors">+ Submit Idea</button>
         </div>
       </div>
 
@@ -243,7 +298,12 @@ export default function IdeaMarket() {
                 <div className="flex gap-4">
                   {/* Support button */}
                   <div className="flex flex-col items-center gap-1 flex-shrink-0 pt-0.5">
-                    <button className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center hover:bg-white/[0.08] hover:border-white/[0.1] transition-all text-white/30 hover:text-white/60" onClick={(e) => e.stopPropagation()}>
+                    <button
+                      onClick={(e) => { e.stopPropagation(); handleSupport(idea.id) }}
+                      className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center hover:bg-white/[0.08] hover:border-white/[0.1] transition-all text-white/30 hover:text-white/60 disabled:opacity-50"
+                      disabled={!!user && idea.supporters.includes(user.id)}
+                      title={user && idea.supporters.includes(user.id) ? 'Already supported' : 'Support'}
+                    >
                       ▲
                     </button>
                     <span className="text-sm font-bold text-white">{idea.supports}</span>
@@ -285,23 +345,21 @@ export default function IdeaMarket() {
                       <p className="text-sm text-white/50 leading-relaxed">{idea.description}</p>
 
                       {/* Volunteers */}
-                      {idea.volunteers.length > 0 && (
-                        <div>
-                          <p className="text-[10px] text-white/25 uppercase tracking-wider mb-2">Volunteers</p>
-                          <div className="flex gap-2">
-                            {idea.volunteers.map((v) => {
-                              const vol = getUserById(v)
-                              return (
-                                <div key={v} className="flex items-center gap-2 px-3 py-1.5 bg-white/[0.03] border border-white/[0.06] rounded-lg">
-                                  <div className="w-5 h-5 rounded-full bg-white/[0.06] flex items-center justify-center"><span className="text-[8px] font-bold text-white/40">{vol?.avatar}</span></div>
-                                  <span className="text-[11px] text-white/50">{vol?.name}</span>
-                                </div>
-                              )
-                            })}
-                            <button className="px-3 py-1.5 text-[11px] text-white/20 border border-dashed border-white/[0.06] rounded-lg hover:border-white/[0.1] hover:text-white/40 transition-all">+ Volunteer</button>
-                          </div>
+                      <div>
+                        <p className="text-[10px] text-white/25 uppercase tracking-wider mb-2">Volunteers</p>
+                        <div className="flex gap-2 flex-wrap">
+                          {idea.volunteers.map((v) => {
+                            const vol = getUserById(v)
+                            return (
+                              <div key={v} className="flex items-center gap-2 px-3 py-1.5 bg-white/[0.03] border border-white/[0.06] rounded-lg">
+                                <div className="w-5 h-5 rounded-full bg-white/[0.06] flex items-center justify-center"><span className="text-[8px] font-bold text-white/40">{vol?.avatar}</span></div>
+                                <span className="text-[11px] text-white/50">{vol?.name}</span>
+                              </div>
+                            )
+                          })}
+                          <button onClick={(e) => { e.stopPropagation(); handleVolunteer(idea.id) }} className="px-3 py-1.5 text-[11px] text-white/20 border border-dashed border-white/[0.06] rounded-lg hover:border-white/[0.1] hover:text-white/40 transition-all disabled:opacity-50" disabled={!!user && idea.volunteers.includes(user.id)}>+ Volunteer</button>
                         </div>
-                      )}
+                      </div>
 
                       {/* Comments */}
                       {idea.comments.length > 0 && (
@@ -325,9 +383,18 @@ export default function IdeaMarket() {
                         </div>
                       )}
 
-                      <div className="flex gap-2">
-                        <button className="px-3 py-1.5 text-xs text-white/30 bg-white/[0.03] border border-white/[0.06] rounded-lg hover:bg-white/[0.06] transition-all">Add Comment</button>
-                        <button className="px-3 py-1.5 text-xs text-blue-400 bg-blue-500/10 border border-blue-500/20 rounded-lg hover:bg-blue-500/20 transition-all">Contribute</button>
+                      <div className="flex gap-2 flex-wrap items-center">
+                        <input
+                          type="text"
+                          placeholder="Add a comment..."
+                          value={commentInputs[idea.id] || ''}
+                          onChange={(e) => setCommentInputs((c) => ({ ...c, [idea.id]: e.target.value }))}
+                          onKeyDown={(e) => e.key === 'Enter' && handleAddComment(idea.id)}
+                          onClick={(e) => e.stopPropagation()}
+                          className="flex-1 min-w-[160px] px-3 py-1.5 text-xs bg-white/[0.03] border border-white/[0.06] rounded-lg text-white placeholder-white/20 focus:border-white/[0.12] outline-none"
+                        />
+                        <button onClick={(e) => { e.stopPropagation(); handleAddComment(idea.id) }} className="px-3 py-1.5 text-xs text-white/30 bg-white/[0.03] border border-white/[0.06] rounded-lg hover:bg-white/[0.06] transition-all">Add Comment</button>
+                        <button onClick={(e) => { e.stopPropagation(); handleContribute(idea.id) }} className="px-3 py-1.5 text-xs text-blue-400 bg-blue-500/10 border border-blue-500/20 rounded-lg hover:bg-blue-500/20 transition-all disabled:opacity-50" disabled={!!user && idea.volunteers.includes(user.id)}>Contribute</button>
                       </div>
                     </div>
                   </motion.div>
@@ -337,6 +404,8 @@ export default function IdeaMarket() {
           )
         })}
       </div>
+      <FeatureShowcase title="Idea Market Features" features={IDEA_MARKET_FEATURES} category="ideas" />
+      <IdeaSubmitModal open={showSubmitModal} onClose={() => setShowSubmitModal(false)} />
     </div>
   )
 }

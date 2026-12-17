@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useData } from '../store/DataContext'
+import FeatureShowcase from '../components/FeatureShowcase'
+import { INTELLIGENCE_CENTER_FEATURES } from '../data/pageFeatures'
 
 type TabId = 'overview' | 'traffic' | 'products' | 'campaigns' | 'social' | 'customers' | 'community' | 'live' | 'forecast' | 'executive'
 
@@ -18,54 +20,17 @@ const tabs: { id: TabId; label: string; icon: string }[] = [
   { id: 'executive', label: 'Executive', icon: '⬡' },
 ]
 
-// Mock data for all sections
-const siteTraffic = [
-  { id: 'district88', name: 'District88', color: '#3b82f6', visitors: 9420, pageViews: 28400, bounce: 32, session: '4:20' },
-  { id: 'divergent', name: 'Divergent Studios', color: '#8b5cf6', visitors: 6210, pageViews: 18200, bounce: 28, session: '5:10' },
-  { id: 'wcg', name: 'Wilson Collective', color: '#10b981', visitors: 2790, pageViews: 8900, bounce: 35, session: '3:45' },
-  { id: 'velvair', name: 'Velvair Studios', color: '#ec4899', visitors: 1840, pageViews: 5200, bounce: 38, session: '3:20' },
-  { id: 'canjustalllove', name: 'Canjustalllove', color: '#f59e0b', visitors: 2160, pageViews: 6400, bounce: 30, session: '4:00' },
-]
-
-const dropPerformance = [
-  { name: 'NOVA Drop', brand: 'Divergent', brandColor: '#8b5cf6', sold: 420, revenue: 32500, sellOutMin: 47, conversion: 4.8 },
-  { name: 'Spring Love', brand: 'Canjustalllove', brandColor: '#f59e0b', sold: 142, revenue: 6840, sellOutMin: 0, conversion: 3.4 },
-  { name: 'PS2 Drop', brand: 'Velvair', brandColor: '#ec4899', sold: 0, revenue: 0, sellOutMin: 0, conversion: 0 },
-]
-
-const topProducts = [
-  { name: 'NOVA Hoodie', brand: 'Divergent', sold: 186, revenue: 15810 },
-  { name: 'NOVA Tee', brand: 'Divergent', sold: 124, revenue: 5580 },
-  { name: 'Love Crewneck', brand: 'Canjustalllove', sold: 89, revenue: 4895 },
-  { name: 'Expression Tee', brand: 'Canjustalllove', sold: 72, revenue: 2736 },
-]
-
-const campaignMetrics = [
-  { id: 'c1', name: 'NOVA Campaign', brand: 'Divergent', brandColor: '#8b5cf6', traffic: 12000, orders: 310, conversion: 2.6, revenue: 19800 },
-  { id: 'c2', name: 'Spring Love', brand: 'Canjustalllove', brandColor: '#f59e0b', traffic: 32000, orders: 142, conversion: 0.44, revenue: 6840 },
-  { id: 'c3', name: 'PS2 Teaser', brand: 'Velvair', brandColor: '#ec4899', traffic: 4200, orders: 0, conversion: 0, revenue: 0 },
-]
-
-const socialGrowth = [
-  { platform: 'Instagram', followers: 28400, gained: 1240, engagement: 4.8, color: '#E4405F' },
-  { platform: 'TikTok', followers: 18600, gained: 3920, engagement: 6.2, color: '#000000' },
-  { platform: 'Twitter', followers: 4200, gained: 380, engagement: 2.1, color: '#1DA1F2' },
-  { platform: 'YouTube', followers: 3200, gained: 210, engagement: 3.4, color: '#FF0000' },
-]
-
-const liveActivity = [
-  { time: '2 min ago', type: 'order', text: 'Order placed: Divergent Studios NOVA Hoodie', brand: 'divergent' },
-  { time: '4 min ago', type: 'user', text: 'New user joined District88', brand: 'district88' },
-  { time: '12 min ago', type: 'campaign', text: 'Campaign launched: Summer Drop teaser', brand: 'divergent' },
-  { time: '18 min ago', type: 'alert', text: 'Product low stock alert: NOVA Hoodie M (3 left)', brand: 'divergent' },
-  { time: '25 min ago', type: 'order', text: 'Order placed: Canjustalllove Expression Tee', brand: 'canjustalllove' },
-  { time: '32 min ago', type: 'user', text: 'New user joined District88', brand: 'district88' },
-  { time: '45 min ago', type: 'social', text: 'NOVA teaser reel hit 50K views', brand: 'divergent' },
-  { time: '1 hour ago', type: 'order', text: 'Order placed: Velvair PS2 pre-order', brand: 'velvair' },
-]
-
 export default function IntelligenceCenter() {
-  const { campaigns } = useData()
+  const { campaigns, brands } = useData()
+  const siteTraffic = brands.map((b) => ({ id: b.id, name: b.name, color: b.color, visitors: 0, pageViews: 0, bounce: 0, session: '0:00' }))
+  const dropPerformance: { name: string; brand: string; brandColor: string; sold: number; revenue: number; sellOutMin: number; conversion: number }[] = []
+  const topProducts: { name: string; brand: string; sold: number; revenue: number }[] = []
+  const campaignMetrics = campaigns.map((c) => {
+    const brand = brands.find((b) => b.id === c.brandId)
+    return { id: c.id, name: c.name, brand: brand?.name ?? '', brandColor: brand?.color ?? '#3b82f6', traffic: 0, orders: 0, conversion: 0, revenue: 0 }
+  })
+  const socialGrowth: { platform: string; followers: number; gained: number; engagement: number; color: string }[] = []
+  const liveActivity: { time: string; type: string; text: string; brand: string }[] = []
   const [activeTab, setActiveTab] = useState<TabId>('overview')
 
   return (
@@ -95,11 +60,11 @@ export default function IntelligenceCenter() {
           <motion.div key="overview" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="space-y-6">
             <div className="grid grid-cols-2 lg:grid-cols-6 gap-3">
               {[
-                { label: 'Total Visitors Today', value: '18,420', change: '+12%', up: true },
-                { label: 'Total Orders', value: '324', change: '+8%', up: true },
-                { label: 'Revenue', value: '$21,860', change: '+15%', up: true },
-                { label: 'Conversion Rate', value: '2.9%', change: '+0.3%', up: true },
-                { label: 'Top Brand', value: 'Divergent', sub: 'by revenue', up: true },
+                { label: 'Total Visitors Today', value: siteTraffic.reduce((a, s) => a + (s.visitors || 0), 0).toLocaleString(), change: '—', up: true },
+                { label: 'Total Orders', value: dropPerformance.reduce((a, d) => a + d.sold, 0).toString(), change: '—', up: true },
+                { label: 'Revenue', value: `$${campaignMetrics.reduce((a, c) => a + (c.revenue || 0), 0).toLocaleString()}`, change: '—', up: true },
+                { label: 'Conversion Rate', value: campaignMetrics.length ? '—' : '—', change: '—', up: true },
+                { label: 'Top Brand', value: brands[0]?.name ?? '—', sub: 'by revenue', up: true },
                 { label: 'Active Campaigns', value: campaigns.filter((c) => c.status === 'Active').length, change: 'running', up: true },
               ].map((s) => (
                 <div key={s.label} className="bg-white/[0.02] border border-white/[0.06] rounded-xl p-4">
@@ -399,6 +364,7 @@ export default function IntelligenceCenter() {
           </motion.div>
         )}
       </AnimatePresence>
+      <FeatureShowcase title="Intelligence Center Features" features={INTELLIGENCE_CENTER_FEATURES} category="intelligence" />
     </div>
   )
 }

@@ -1,248 +1,488 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import FadeIn from '../components/FadeIn'
-
-const beliefs = [
-  'Every creator deserves the tools and support to turn ideas into reality.',
-  'Building is a form of learning — and we learn alongside you.',
-  'Long-term thinking beats short-term hype.',
-  'Curiosity drives innovation across every industry.',
-  'Systems create freedom for creators and entrepreneurs.',
-  'Progress happens through iteration, not perfection.',
-  'Legacy is built through consistent, meaningful work.',
-  'Culture, creativity, and business belong together.',
-]
-
-const pillars = [
-  {
-    title: 'Build',
-    description: 'We help you build businesses, brands, stores, portfolios, and content — whatever it takes to bring your vision to life.',
-  },
-  {
-    title: 'Grow',
-    description: 'From strategy and structure to resources and tools, we provide what our brands and partners need to scale with intention.',
-  },
-  {
-    title: 'Create',
-    description: 'We back creators, artists, musicians, designers, and entrepreneurs who want to turn their ideas into culture-defining work.',
-  },
-]
+import SeoHead from '../components/wcg/SeoHead'
+import { RecordLabel, Rule } from '../components/wcg/ArchiveComponents'
+import {
+  VentureIndexRow,
+  BeliefItem,
+  CurrentWorkRow,
+} from '../components/wcg/VentureComponents'
+import { JournalIndexRow } from '../components/wcg/JournalComponents'
+import { DivisionStatusBadge } from '../components/wcg/living'
+import BuildStatusBadge from '../components/wcg/BuildStatusBadge'
+import { getCorePageSeo } from '../seo/pages'
+import { homePageSchema } from '../seo/structured-data'
+import { siteMeta } from '../content/site'
+import { companyBeliefs, companyBrief, operatingStages } from '../content/company'
+import { ventures } from '../content/ventures'
+import { currentWork, capabilityGroups } from '../content/capabilities'
+import { journalEntries } from '../content/journal'
+import { industries } from '../content/industries'
+import { ecosystemAreas, ecosystemStatement, sportsFeature } from '../content/ecosystem'
+import { primaryNav } from '../content/navigation'
+import { buildingIntro } from '../content/building'
+import { partnershipTypes, partnershipsIntro } from '../content/partnerships'
 
 export default function HomePage() {
+  const seo = getCorePageSeo('home')
+  const featuredVentures = ventures.filter((v) => v.prominence === 'primary')
+  const indexVentures = ventures.filter((v) => v.prominence !== 'primary')
+  const recentJournal = [...journalEntries].reverse().slice(0, 3)
+
   return (
     <>
-      {/* Hero */}
-      <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
-        {/* Subtle gradient background */}
-        <div className="absolute inset-0 bg-gradient-to-b from-stone-950 via-stone-950 to-stone-900 opacity-50" />
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[800px] rounded-full bg-accent/[0.03] blur-[120px]" />
+      <SeoHead
+        title={seo.seoTitle}
+        description={seo.seoDescription}
+        path={seo.path}
+        titleAsIs
+        jsonLd={homePageSchema()}
+      />
 
-        <div className="page-container relative z-10 text-center">
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.2 }}
-            className="text-xs uppercase tracking-[0.3em] text-stone-500 font-sans font-medium mb-8"
-          >
-            Wilson Collective Group
-          </motion.p>
+      {/* 14.1 Opening Statement */}
+      <section className="wcg-section border-b border-mineral">
+        <div className="wcg-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            <div className="lg:col-span-7">
+              <div className="flex flex-wrap gap-x-4 gap-y-2 mb-8">
+                <RecordLabel>{siteMeta.legalName}</RecordLabel>
+                <RecordLabel>Independent Venture Studio</RecordLabel>
+                <RecordLabel>{siteMeta.location}</RecordLabel>
+              </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif leading-[1.1] text-stone-100 text-balance max-w-4xl mx-auto"
-          >
-            We help you build your dream.{' '}
-            <span className="text-stone-400">For real.</span>
-          </motion.h1>
+              <h1 className="wcg-display text-balance max-w-3xl">
+                {seo.h1}
+              </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
-            className="mt-8 text-lg md:text-xl text-stone-500 leading-relaxed max-w-2xl mx-auto"
-          >
-            Wilson Collective Group is the parent company behind a portfolio of creative
-            brands and ventures. We build businesses, brands, stores, content, and platforms —
-            and we help others do the same across fashion, music, art, and digital culture.
-          </motion.p>
+              <p className="mt-8 wcg-body text-muted max-w-xl">
+                Wilson Collective Group is an independent venture studio founded by{' '}
+                <Link to="/founder" className="wcg-link wcg-focus">{siteMeta.founder}</Link>.
+                We develop brands, products, platforms and operating systems across fashion,
+                culture, technology, sports, entertainment, housing and commerce.
+              </p>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1 }}
-            className="mt-12 flex flex-col sm:flex-row gap-4 justify-center items-center"
-          >
-            <Link
-              to="/about"
-              className="px-8 py-3 bg-stone-100 text-stone-950 text-sm font-medium tracking-wide rounded-none hover:bg-accent hover:text-stone-950 transition-all duration-300"
-            >
-              Learn More
-            </Link>
-            <Link
-              to="/apply"
-              className="px-8 py-3 border border-stone-700 text-stone-300 text-sm font-medium tracking-wide rounded-none hover:border-stone-400 hover:text-stone-100 transition-all duration-300"
-            >
-              Work With Us
-            </Link>
-          </motion.div>
-        </div>
+              <div className="mt-8 flex flex-wrap gap-4 wcg-caption font-mono text-muted">
+                <span>Founder: {siteMeta.founder}</span>
+                <span>Est. multiple ventures, one ecosystem</span>
+              </div>
 
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5, duration: 1 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2"
-        >
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
-            className="w-px h-12 bg-gradient-to-b from-transparent via-stone-600 to-transparent"
-          />
-        </motion.div>
-      </section>
+              <nav aria-label="Primary site sections" className="mt-10 flex flex-wrap gap-x-5 gap-y-2 wcg-caption">
+                {primaryNav.map((item) => (
+                  <Link key={item.href} to={item.href} className="wcg-link wcg-focus">
+                    {item.label}
+                  </Link>
+                ))}
+              </nav>
+            </div>
 
-      {/* Mission Statement */}
-      <section className="section-spacing bg-stone-900/30">
-        <div className="page-container">
-          <FadeIn>
-            <p className="text-xs uppercase tracking-[0.25em] text-stone-500 font-sans font-medium mb-8">
-              Our Mission
-            </p>
-          </FadeIn>
-          <FadeIn delay={0.1}>
-            <blockquote className="text-2xl md:text-3xl lg:text-4xl font-serif text-stone-200 leading-snug max-w-3xl">
-              To unify creative projects under one ecosystem, support entrepreneurship and innovation, and become a powerhouse for creators who want to turn ideas into culture, businesses, and movements.
-            </blockquote>
-          </FadeIn>
-          <FadeIn delay={0.2}>
-            <p className="mt-8 text-stone-500 leading-relaxed max-w-2xl">
-              Wilson Collective Group LLC is the parent company and umbrella organization
-              for a growing portfolio of creative brands — including District88, Velvair Studios,
-              Canjustalllove, Divergent Studios, and more. We provide structure, strategy, and
-              resources to help each brand grow while exploring new ventures across fashion,
-              music, art, and digital culture.
-            </p>
-          </FadeIn>
+            <div className="lg:col-span-5">
+              <figure>
+                <img
+                  src="/images/wcg-company-visual.png"
+                  alt="Wilson Collective Group office entrance at night, Raleigh, North Carolina"
+                  className="w-full border border-mineral object-cover"
+                  style={{ aspectRatio: '4/5' }}
+                />
+                <figcaption className="mt-2 wcg-caption text-muted-light">
+                  {siteMeta.location}
+                </figcaption>
+              </figure>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* What We Believe */}
-      <section className="section-spacing">
-        <div className="page-container">
-          <FadeIn>
-            <p className="text-xs uppercase tracking-[0.25em] text-stone-500 font-sans font-medium mb-4">
-              What We Believe
-            </p>
-          </FadeIn>
-          <FadeIn delay={0.1}>
-            <h2 className="text-3xl md:text-4xl font-serif mb-16">
-              Core convictions that guide everything.
-            </h2>
-          </FadeIn>
+      {/* 14.2 Current Company Brief */}
+      <section className="wcg-section-tight bg-paper-warm border-b border-mineral">
+        <div className="wcg-container">
+          <div className="flex items-baseline justify-between mb-8">
+            <h2 className="wcg-heading">Current Company Brief</h2>
+            <RecordLabel>As of {siteMeta.siteRevision}</RecordLabel>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {companyBrief.focusAreas.map((area) => (
+              <div key={area.label}>
+                <h3 className="wcg-meta mb-3">{area.label}</h3>
+                <ul className="space-y-1">
+                  {area.items.map((item) => (
+                    <li key={item} className="wcg-caption text-charcoal">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8">
+            <Link to="/building" className="wcg-link text-small wcg-focus">
+              Building
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Industries */}
+      <section className="wcg-section border-b border-mineral">
+        <div className="wcg-container">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <RecordLabel>Industries</RecordLabel>
+              <h2 className="wcg-heading mt-2">Where WCG operates</h2>
+              <p className="mt-3 wcg-caption text-muted max-w-lg">
+                Sports, entertainment, housing, fashion, technology, and other fields, each labeled by how far it has actually gone.
+              </p>
+            </div>
+            <Link to="/industries" className="wcg-btn-secondary wcg-focus shrink-0">
+              All industries
+            </Link>
+          </div>
+
           <div className="space-y-0">
-            {beliefs.map((belief, i) => (
-              <FadeIn key={i} delay={0.05 * i}>
-                <div className="py-5 border-b border-stone-800/60 group">
-                  <p className="text-stone-300 group-hover:text-stone-100 transition-colors duration-300 text-lg">
-                    <span className="text-stone-600 font-mono text-sm mr-4">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    {belief}
-                  </p>
+            {industries.map((industry) => {
+              const row = (
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-4 py-8 border-t border-mineral items-start">
+                  <div className="md:col-span-1 wcg-meta">{industry.number}</div>
+                  <div className="md:col-span-4">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <h3 className="font-display text-xl text-ink">{industry.name}</h3>
+                      {industry.status ? (
+                        <BuildStatusBadge status={industry.status} label={industry.badge} />
+                      ) : industry.badge ? (
+                        <DivisionStatusBadge status="active" label={industry.badge} />
+                      ) : null}
+                    </div>
+                  </div>
+                  <div className="md:col-span-7">
+                    <p className="wcg-body text-muted text-sm">{industry.description}</p>
+                    {industry.cta && (
+                      <span className="mt-3 inline-block wcg-link text-small">{industry.cta}</span>
+                    )}
+                  </div>
                 </div>
-              </FadeIn>
+              )
+
+              if (industry.href) {
+                return (
+                  <Link
+                    key={industry.id}
+                    to={industry.href}
+                    className="block no-underline hover:bg-paper-warm/60 transition-colors wcg-focus"
+                  >
+                    {row}
+                  </Link>
+                )
+              }
+
+              return <div key={industry.id}>{row}</div>
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Ecosystem */}
+      <section className="wcg-section border-b border-mineral">
+        <div className="wcg-container">
+          <RecordLabel>The ecosystem</RecordLabel>
+          <h2 className="wcg-title mt-3 text-balance max-w-3xl">{ecosystemStatement.headline}</h2>
+          <p className="mt-6 wcg-body text-muted max-w-2xl">{ecosystemStatement.body}</p>
+          <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-2">
+            {ecosystemStatement.principles.map((principle) => (
+              <li key={principle} className="font-display text-lg text-ink">
+                {principle}
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
+          </ul>
 
-      {/* Pillars: Explore, Build, Share */}
-      <section className="section-spacing bg-stone-900/30">
-        <div className="page-container">
-          <FadeIn>
-            <p className="text-xs uppercase tracking-[0.25em] text-stone-500 font-sans font-medium mb-4">
-              What We Do
-            </p>
-          </FadeIn>
-          <FadeIn delay={0.1}>
-            <h2 className="text-3xl md:text-4xl font-serif mb-16">
-              We help make your dream come true.
-            </h2>
-          </FadeIn>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
-            {pillars.map((pillar, i) => (
-              <FadeIn key={pillar.title} delay={0.1 * i}>
-                <div className="group">
-                  <div className="w-10 h-px bg-accent mb-6 group-hover:w-16 transition-all duration-500" />
-                  <h3 className="text-xl font-serif mb-4">{pillar.title}</h3>
-                  <p className="text-stone-400 leading-relaxed">{pillar.description}</p>
-                </div>
-              </FadeIn>
+          <ul className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-mineral border border-mineral">
+            {ecosystemAreas.map((area) => (
+              <li key={area.id}>
+                <Link
+                  to={area.href}
+                  className="block h-full bg-paper p-6 no-underline hover:bg-paper-warm transition-colors wcg-focus"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="font-display text-xl text-ink">{area.name}</h3>
+                    <BuildStatusBadge status={area.status} />
+                  </div>
+                  <p className="mt-4 wcg-caption text-muted">{area.description}</p>
+                </Link>
+              </li>
             ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Sports feature */}
+      <section className="wcg-section border-b border-mineral">
+        <div className="wcg-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            <div className="lg:col-span-7">
+              <RecordLabel>Industries · Sports</RecordLabel>
+              <h2 className="wcg-display mt-4 text-balance">
+                {sportsFeature.headline.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </h2>
+              <p className="mt-8 wcg-body text-muted max-w-xl">{sportsFeature.body}</p>
+              <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+                {sportsFeature.formats.map((format) => (
+                  <li key={format} className="wcg-caption font-mono uppercase tracking-[0.12em] text-ink">
+                    {format}
+                  </li>
+                ))}
+                <li className="wcg-caption font-mono uppercase tracking-[0.12em] text-muted-light">
+                  {sportsFeature.more}
+                </li>
+              </ul>
+              <div className="mt-10 flex flex-wrap items-center gap-4">
+                <Link to={sportsFeature.cta.href} className="wcg-btn-primary wcg-focus">
+                  {sportsFeature.cta.label}
+                </Link>
+              </div>
+              <p className="mt-6 wcg-caption text-muted max-w-md">{sportsFeature.note}</p>
+            </div>
+            <div className="lg:col-span-5">
+              <div className="border border-mineral p-6 md:p-8">
+                <p className="wcg-meta mb-6">Currently building</p>
+                <ul className="space-y-0">
+                  {sportsFeature.formats.map((format) => (
+                    <li key={format} className="flex items-center justify-between gap-4 py-4 border-b border-mineral">
+                      <span className="font-display text-lg text-ink">{format}</span>
+                      <BuildStatusBadge status="in-development" />
+                    </li>
+                  ))}
+                  <li className="flex items-center justify-between gap-4 py-4">
+                    <span className="font-display text-lg text-muted">{sportsFeature.more}</span>
+                    <BuildStatusBadge status="exploring" />
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Founder Note */}
-      <section className="section-spacing">
-        <div className="page-container">
-          <div className="max-w-3xl">
-            <FadeIn>
-              <p className="text-xs uppercase tracking-[0.25em] text-stone-500 font-sans font-medium mb-8">
-                From the Founder
+      {/* WCG Living feature */}
+      <section className="wcg-section bg-paper-warm border-b border-mineral">
+        <div className="wcg-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            <div className="lg:col-span-7">
+              <RecordLabel>Industries · Housing</RecordLabel>
+              <h2 className="wcg-title mt-3 text-balance">
+                Housing should be more than square footage.
+              </h2>
+              <p className="mt-6 wcg-body text-muted max-w-xl">
+                WCG Living is our expanding housing and residential division, beginning with
+                property branding, digital experiences, content, and creative services. Long-term,
+                WCG Living is being built toward property ownership, residential technology, and
+                development.
               </p>
-            </FadeIn>
-            <FadeIn delay={0.1}>
-              <p className="text-xl md:text-2xl font-serif text-stone-200 leading-relaxed italic">
-                "I started Wilson Collective because I saw too many talented people with
-                incredible ideas and no one in their corner. We build businesses, brands,
-                stores, portfolios, content — whatever it takes. If you have a dream and
-                you're willing to put in the work, we're here to help make it real."
-              </p>
-            </FadeIn>
-            <FadeIn delay={0.2}>
-              <p className="mt-8 text-stone-500">
-                — Devin Wilson, Founder
-              </p>
-              <p className="text-sm text-stone-600 mt-1">
-                Raleigh, North Carolina
-              </p>
-            </FadeIn>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link to="/living" className="wcg-btn-primary wcg-focus">
+                  Explore WCG Living
+                </Link>
+                <Link to="/living/contact" className="wcg-btn-secondary wcg-focus">
+                  Work With WCG Living
+                </Link>
+              </div>
+            </div>
+            <div className="lg:col-span-5 space-y-6">
+              <div className="border border-mineral bg-paper p-6">
+                <DivisionStatusBadge status="active" label="Available Now" />
+                <p className="mt-4 font-display text-lg text-ink">WCG Living Studio</p>
+                <p className="mt-2 wcg-caption text-muted">
+                  Branding, websites, photography, content, and creative services for residential
+                  companies.
+                </p>
+              </div>
+              <div className="border border-mineral bg-paper p-6">
+                <DivisionStatusBadge status="planned" />
+                <p className="mt-4 font-display text-lg text-ink">Properties / Technology / Development</p>
+                <p className="mt-2 wcg-caption text-muted">
+                  Future ownership, residential tools, and development: clearly marked as planned.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="section-spacing bg-stone-900/30 border-t border-stone-800/50">
-        <div className="page-container text-center">
-          <FadeIn>
-            <p className="text-xs uppercase tracking-[0.25em] text-stone-500 font-sans font-medium mb-6">
-              An Invitation
-            </p>
-          </FadeIn>
-          <FadeIn delay={0.1}>
-            <h2 className="text-3xl md:text-4xl font-serif mb-6 max-w-2xl mx-auto">
-              Ready to build something that matters?
-            </h2>
-          </FadeIn>
-          <FadeIn delay={0.2}>
-            <p className="text-stone-400 mb-10 max-w-lg mx-auto">
-              Whether you need help building a brand, launching a store, creating content,
-              or bringing an idea to life — Wilson Collective is here for creators,
-              entrepreneurs, artists, and dreamers who are ready to move.
-            </p>
-          </FadeIn>
-          <FadeIn delay={0.3}>
-            <Link
-              to="/apply"
-              className="inline-block px-10 py-4 bg-stone-100 text-stone-950 text-sm font-medium tracking-wide hover:bg-accent transition-all duration-300"
-            >
-              Apply to Collaborate
+      {/* 14.3 Venture Index */}
+      <section className="wcg-section border-b border-mineral">
+        <div className="wcg-container">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <RecordLabel>Venture Index</RecordLabel>
+              <h2 className="wcg-heading mt-2">The WCG Ecosystem</h2>
+              <p className="mt-3 wcg-caption text-muted max-w-lg">
+                {ventures.length} ventures, platforms, initiatives, and partnerships, each labeled by relationship and development status.
+              </p>
+            </div>
+            <Link to="/ventures" className="wcg-btn-secondary wcg-focus shrink-0">
+              Full directory
             </Link>
-          </FadeIn>
+          </div>
+
+          <div className="space-y-6 mb-10">
+            {featuredVentures.map((venture) => (
+              <VentureIndexRow key={venture.id} venture={venture} variant="featured" />
+            ))}
+          </div>
+
+          <div className="hidden md:grid md:grid-cols-12 gap-4 pb-2 border-b border-mineral wcg-meta">
+            <div className="col-span-1">Ref.</div>
+            <div className="col-span-3">Venture</div>
+            <div className="col-span-2">Status</div>
+            <div className="col-span-2">Classification</div>
+            <div className="col-span-4">Description</div>
+          </div>
+
+          <div>
+            {indexVentures.map((venture) => (
+              <VentureIndexRow key={venture.id} venture={venture} variant="standard" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 14.4 How WCG Builds */}
+      <section className="wcg-section-tight border-b border-mineral">
+        <div className="wcg-container">
+          <RecordLabel>Operating Model</RecordLabel>
+          <h2 className="wcg-heading mt-2 mb-8">How WCG Builds</h2>
+
+          <p className="wcg-body text-muted max-w-2xl mb-10">
+            Venture development at WCG is not a linear pipeline. Research, design,
+            production, launch, and operations overlap continuously. Each stage informs
+            the next, and learning from one venture improves every venture that follows.
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-mineral border border-mineral">
+            {operatingStages.map((stage, i) => (
+              <div key={stage.id} className="bg-paper p-6">
+                <span className="wcg-meta">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="font-display text-lg text-ink mt-2">{stage.name}</h3>
+                <p className="mt-2 wcg-caption text-muted">{stage.description}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8">
+            <Link to="/capabilities" className="wcg-link text-small wcg-focus">
+              Capabilities
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="wcg-section-tight border-b border-mineral">
+        <div className="wcg-container">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <RecordLabel>Capabilities</RecordLabel>
+              <h2 className="wcg-heading mt-2">What WCG can actually do</h2>
+            </div>
+            <Link to="/capabilities" className="wcg-link text-small wcg-focus">
+              All capabilities
+            </Link>
+          </div>
+          <ul className="grid grid-cols-2 md:grid-cols-4 gap-px bg-mineral border border-mineral">
+            {capabilityGroups.map((group) => (
+              <li key={group.id}>
+                <Link
+                  to={`/capabilities#${group.id}`}
+                  className="block h-full bg-paper p-5 no-underline hover:bg-paper-warm transition-colors wcg-focus"
+                >
+                  <h3 className="font-display text-lg text-ink">{group.title}</h3>
+                  <p className="mt-2 wcg-caption text-muted">{group.description}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 14.5 Selected Work in Progress */}
+      <section className="wcg-section-tight bg-paper-warm border-b border-mineral">
+        <div className="wcg-container">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <RecordLabel>Building</RecordLabel>
+              <h2 className="wcg-heading mt-2">{buildingIntro.lead}</h2>
+            </div>
+            <Link to="/building" className="wcg-link text-small wcg-focus">
+              Full record
+            </Link>
+          </div>
+
+          <div>
+            {currentWork.slice(0, 5).map((item) => (
+              <CurrentWorkRow key={item.id} {...item} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 14.6 Company Beliefs */}
+      <section className="wcg-section-tight border-b border-mineral">
+        <div className="wcg-container">
+          <h2 className="wcg-heading mb-8">Company Beliefs</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
+            {companyBeliefs.map((belief) => (
+              <BeliefItem key={belief.principle} {...belief} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 14.7 Journal Preview */}
+      <section className="wcg-section-tight border-b border-mineral">
+        <div className="wcg-container">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <RecordLabel>Journal</RecordLabel>
+              <h2 className="wcg-heading mt-2">Notes from inside the build</h2>
+            </div>
+            <Link to="/journal" className="wcg-link text-small wcg-focus">
+              All entries
+            </Link>
+          </div>
+
+          <div className="border-t border-mineral">
+            {recentJournal.map((entry) => (
+              <JournalIndexRow key={entry.id} entry={entry} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 14.8 Partnership Statement */}
+      <section className="wcg-section">
+        <div className="wcg-container">
+          <div className="max-w-2xl">
+            <RecordLabel>Partnerships</RecordLabel>
+            <h2 className="wcg-heading mt-2 text-balance">
+              {partnershipsIntro.lead}
+            </h2>
+          </div>
+
+          <Rule className="my-10" />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8">
+            {partnershipTypes.slice(0, 6).map((type) => (
+              <div key={type.id}>
+                <h3 className="font-display text-base text-ink">{type.name}</h3>
+                <p className="mt-2 wcg-caption text-muted">{type.description}</p>
+              </div>
+            ))}
+          </div>
+
+          <Link to="/partnerships" className="inline-block mt-10 wcg-link text-small wcg-focus">
+            Start a conversation
+          </Link>
         </div>
       </section>
     </>

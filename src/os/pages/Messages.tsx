@@ -6,8 +6,8 @@ import {
   enhancedMessages as initialMessages,
   dmMessages as initialDmMessages,
   buildProjectChannels,
+  buildGroupChannels,
   teamChannels,
-  groupChannels,
   directConversations,
   notificationItems as initialNotifications,
   pinnedItems as initialPinned,
@@ -18,6 +18,8 @@ import {
   type PinnedItem,
 } from '../messages/messagesData'
 import { ChatThread } from '../messages/ChatThread'
+import FeatureShowcase from '../components/FeatureShowcase'
+import { MESSAGES_FEATURES } from '../data/pageFeatures'
 
 type TabId = 'projects' | 'teams' | 'dms' | 'gcs' | 'notifications' | 'search' | 'favorites'
 
@@ -34,7 +36,7 @@ const TABS: { id: TabId; label: string; icon: string }[] = [
 export default function Messages() {
   const navigate = useNavigate()
   const { user } = useAuth()
-  const { projects, getUserById } = useData()
+  const { projects, brands, getUserById } = useData()
   const [activeTab, setActiveTab] = useState<TabId>('projects')
   const [activeChannel, setActiveChannel] = useState<string | null>(null)
   const [messages, setMessages] = useState<EnhancedMessage[]>(initialMessages)
@@ -48,7 +50,8 @@ export default function Messages() {
   const [expandedThreads, setExpandedThreads] = useState<Set<string>>(new Set())
 
   const projectChannels = useMemo(() => buildProjectChannels(projects), [projects])
-  const roleChannels = user ? getRoleChannels(user.role, projects.map((p) => p.id)) : []
+  const groupChannels = useMemo(() => buildGroupChannels(brands), [brands])
+  const roleChannels = user ? getRoleChannels(user.role, projects.map((p) => p.id), brands.map((b) => b.id)) : []
 
   const allMessages = useMemo(() => [...messages, ...dmMessages], [messages, dmMessages])
 
@@ -140,11 +143,6 @@ export default function Messages() {
   }, [searchQuery, allMessages])
 
   const unreadCount = notifications.filter((n) => !n.read).length
-  const dropDeadline = '2026-04-15'
-  const dropHoursLeft = Math.max(
-    0,
-    Math.floor((new Date(dropDeadline).getTime() - Date.now()) / (1000 * 60 * 60))
-  )
 
   const getDmLabel = (dm: (typeof directConversations)[0]) => {
     const others = dm.participants.filter((id) => id !== user?.id)
@@ -314,20 +312,22 @@ export default function Messages() {
                 <select
                   value={searchFilters.brand}
                   onChange={(e) => setSearchFilters((f) => ({ ...f, brand: e.target.value }))}
-                  className="bg-white/[0.03] border border-white/[0.06] rounded-lg px-2 py-1 text-xs text-white/60"
+                  className="bg-white text-zinc-900 border border-white/[0.06] rounded-lg px-2 py-1 text-xs"
                 >
                   <option value="">All brands</option>
-                  <option value="district88">District88</option>
-                  <option value="divergent">Divergent</option>
+                  {brands.map((b) => (
+                    <option key={b.id} value={b.id}>{b.name}</option>
+                  ))}
                 </select>
                 <select
                   value={searchFilters.project}
                   onChange={(e) => setSearchFilters((f) => ({ ...f, project: e.target.value }))}
-                  className="bg-white/[0.03] border border-white/[0.06] rounded-lg px-2 py-1 text-xs text-white/60"
+                  className="bg-white text-zinc-900 border border-white/[0.06] rounded-lg px-2 py-1 text-xs"
                 >
                   <option value="">All projects</option>
-                  <option value="p1">NOVA Clothing Drop</option>
-                  <option value="p2">District88 Mobile UI</option>
+                  {projects.map((p) => (
+                    <option key={p.id} value={p.id}>{p.name}</option>
+                  ))}
                 </select>
               </div>
             </div>
@@ -407,14 +407,6 @@ export default function Messages() {
               </div>
             </div>
 
-            {/* Countdown */}
-            {activeChannel === 'p1' && dropHoursLeft > 0 && dropHoursLeft < 72 && (
-              <div className="mx-5 mt-2 px-4 py-2 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-between text-sm">
-                <span className="text-amber-400">Drop goes live in {dropHoursLeft}h</span>
-                <span className="text-[10px] text-amber-400/60">April 15, 2026</span>
-              </div>
-            )}
-
             {/* Chat or empty state */}
             {activeChannel ? (
               <ChatThread
@@ -443,7 +435,7 @@ export default function Messages() {
           <select
             value={activeChannel ?? ''}
             onChange={(e) => setActiveChannel(e.target.value || null)}
-            className="sm:hidden absolute bottom-20 right-4 bg-white/[0.1] border border-white/[0.06] rounded-lg px-3 py-2 text-xs text-white/80"
+            className="sm:hidden absolute bottom-20 right-4 bg-white text-zinc-900 border border-white/[0.06] rounded-lg px-3 py-2 text-xs"
           >
             <option value="">Select channel</option>
             {activeTab === 'projects' && filteredProjectChannels.map((ch) => (
@@ -461,6 +453,7 @@ export default function Messages() {
           </select>
         )}
       </div>
+      <FeatureShowcase title="Messages Features" features={MESSAGES_FEATURES} category="messages" />
     </div>
   )
 }

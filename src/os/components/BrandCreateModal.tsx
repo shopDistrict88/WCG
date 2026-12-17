@@ -97,10 +97,10 @@ export default function BrandCreateModal({ open, onClose, cloneFromId }: Props) 
                   <select
                     value={form.brandType}
                     onChange={(e) => setForm((f) => ({ ...f, brandType: e.target.value }))}
-                    className="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white focus:border-white/20 outline-none"
+                    className="w-full px-4 py-2.5 bg-white text-zinc-900 border border-white/10 rounded-xl focus:border-white/20 outline-none"
                   >
                     {BRAND_TYPES.map((t) => (
-                      <option key={t} value={t}>{t}</option>
+                      <option key={t} value={t} className="bg-white text-zinc-900">{t}</option>
                     ))}
                   </select>
                 </div>
@@ -110,10 +110,10 @@ export default function BrandCreateModal({ open, onClose, cloneFromId }: Props) 
                   <select
                     value={form.launchStatus}
                     onChange={(e) => setForm((f) => ({ ...f, launchStatus: e.target.value }))}
-                    className="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white focus:border-white/20 outline-none"
+                    className="w-full px-4 py-2.5 bg-white text-zinc-900 border border-white/10 rounded-xl focus:border-white/20 outline-none"
                   >
                     {LAUNCH_STATUSES.map((s) => (
-                      <option key={s} value={s}>{s}</option>
+                      <option key={s} value={s} className="bg-white text-zinc-900">{s}</option>
                     ))}
                   </select>
                 </div>

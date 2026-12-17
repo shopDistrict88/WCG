@@ -1,5 +1,5 @@
 -- Wilson Collective OS - Supabase Schema
--- Run this in Supabase SQL Editor: https://supabase.com/dashboard/project/zrngcvmyydzvrgopgtzd/sql
+-- Run this in Supabase SQL Editor: https://supabase.com/dashboard/project/hcwhfjbsrixqvyvgklnj/sql
 
 -- Enable UUID extension
 create extension if not exists "uuid-ossp";

@@ -1,0 +1,12 @@
+/* Netlify-style redirects / SPA fallback. Vercel uses vercel.json. */
+/about                    /company                  301
+/about/founder            /founder                  301
+/projects                 /ventures                 301
+/insights                 /journal                  301
+/living/services          /living/studio            301
+/entertainment/verticals  /entertainment/system     301
+/hq                       /home                     301
+/industries/sports        /sports                   301
+/industries/entertainment /entertainment            301
+/industries/housing       /living                   301
+/*                        /index.html               200

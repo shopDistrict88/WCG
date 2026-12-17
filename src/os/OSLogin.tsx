@@ -2,9 +2,11 @@ import { useState, type FormEvent } from 'react'
 import { useNavigate, Navigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useAuth } from './auth'
+import { useData } from './store/DataContext'
 
 export default function OSLogin() {
   const { login, user } = useAuth()
+  const { users } = useData()
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -54,7 +56,22 @@ export default function OSLogin() {
           </motion.div>
           <h1 className="text-2xl font-bold text-white tracking-tight font-sans">WCG OS</h1>
           <p className="text-sm text-white/40 mt-2">Wilson Collective Group — Internal Operating System</p>
+          <p className="text-xs text-white/30 mt-3 max-w-[280px] mx-auto">
+            Sign-in only — accounts are created by your administrator.
+          </p>
         </div>
+
+        {users.length === 0 && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="mb-4 p-4 bg-amber-500/10 border border-amber-500/20 rounded-xl"
+          >
+            <p className="text-sm text-amber-200/90 text-center">
+              No accounts configured yet. Your administrator will create accounts before sign-in is available.
+            </p>
+          </motion.div>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-8 backdrop-blur-xl">
@@ -109,27 +126,6 @@ export default function OSLogin() {
           </div>
         </form>
 
-        <div className="mt-8 bg-white/[0.02] border border-white/[0.04] rounded-xl p-4">
-          <p className="text-xs text-white/30 mb-3 text-center">Demo Accounts</p>
-          <div className="grid grid-cols-2 gap-2 text-xs">
-            {[
-              { label: 'Admin', email: 'devin@wilsoncollectivegroup.com', pw: 'admin123' },
-              { label: 'Manager', email: 'jordan@wcg.com', pw: 'manager123' },
-              { label: 'Designer', email: 'aaliyah@wcg.com', pw: 'designer123' },
-              { label: 'Developer', email: 'marcus@wcg.com', pw: 'dev123' },
-            ].map((acc) => (
-              <button
-                key={acc.label}
-                type="button"
-                onClick={() => { setEmail(acc.email); setPassword(acc.pw) }}
-                className="text-left bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] rounded-lg px-3 py-2 transition-colors"
-              >
-                <span className="text-white/60 font-medium">{acc.label}</span>
-                <span className="block text-white/25 text-[10px] mt-0.5 truncate">{acc.email}</span>
-              </button>
-            ))}
-          </div>
-        </div>
       </motion.div>
     </div>
   )

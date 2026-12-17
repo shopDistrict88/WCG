@@ -12,7 +12,7 @@ export default function PageHeader({ label, title, subtitle }: PageHeaderProps) 
       <div className="page-container">
         {label && (
           <FadeIn>
-            <p className="text-xs uppercase tracking-[0.25em] text-stone-500 font-sans font-medium mb-6">
+            <p className="text-xs uppercase tracking-[0.25em] text-muted font-sans font-medium mb-6">
               {label}
             </p>
           </FadeIn>
@@ -24,7 +24,7 @@ export default function PageHeader({ label, title, subtitle }: PageHeaderProps) 
         </FadeIn>
         {subtitle && (
           <FadeIn delay={0.2}>
-            <p className="mt-6 text-lg md:text-xl text-stone-400 leading-relaxed max-w-2xl">
+            <p className="mt-6 text-lg md:text-xl text-muted leading-relaxed max-w-2xl">
               {subtitle}
             </p>
           </FadeIn>

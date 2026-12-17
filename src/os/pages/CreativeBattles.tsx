@@ -1,6 +1,10 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useAuth } from '../auth'
 import { useData } from '../store/DataContext'
+import Modal from '../components/Modal'
+import FeatureShowcase from '../components/FeatureShowcase'
+import { BATTLE_MODE_FEATURES } from '../data/pageFeatures'
 
 type BattleStatus = 'open' | 'voting' | 'completed'
 
@@ -59,9 +63,9 @@ const battles: Battle[] = [
   },
 ]
 
-function getDesignerStats(getUserById: (id: string) => { name: string } | undefined) {
+function getDesignerStats(getUserById: (id: string) => { name: string } | undefined, battleList: Battle[]) {
   const stats: Record<string, { name: string; wins: number; submissions: number; totalVotes: number }> = {}
-  battles.forEach((b) => {
+  battleList.forEach((b) => {
     b.submissions.forEach((s) => {
       const user = getUserById(s.designerId)
       if (!stats[s.designerId]) stats[s.designerId] = { name: user?.name || 'Unknown', wins: 0, submissions: 0, totalVotes: 0 }
@@ -80,10 +84,59 @@ const statusConfig: Record<BattleStatus, { label: string; className: string }> =
 }
 
 export default function CreativeBattles() {
+  const { user } = useAuth()
   const { getUserById } = useData()
+  const [battleList, setBattleList] = useState<Battle[]>(battles)
   const [expandedId, setExpandedId] = useState<string | null>('b1')
   const [showScoreboard, setShowScoreboard] = useState(false)
-  const scoreboard = getDesignerStats(getUserById)
+  const [showNewChallenge, setShowNewChallenge] = useState(false)
+  const scoreboard = getDesignerStats(getUserById, battleList)
+  const [submitDesignFor, setSubmitDesignFor] = useState<string | null>(null)
+  const [submitDesignName, setSubmitDesignName] = useState('')
+
+  const handleNewChallenge = (title: string, brief: string, brand?: string) => {
+    const id = `b${Date.now()}`
+    setBattleList((prev) => [...prev, {
+      id,
+      title,
+      brief,
+      brand,
+      brandColor: brand ? '#8b5cf6' : undefined,
+      deadline: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10),
+      status: 'open',
+      submissions: [],
+    }])
+    setExpandedId(id)
+    setShowNewChallenge(false)
+  }
+
+  const handleSubmitDesign = (battleId: string, name: string) => {
+    if (!name?.trim() || !user) return
+    const subId = `s${Date.now()}`
+    setBattleList((prev) =>
+      prev.map((b) =>
+        b.id === battleId && b.status === 'open'
+          ? { ...b, submissions: [...b.submissions, { id: subId, designerId: user.id, name: name.trim(), votes: 0, comments: [] }] }
+          : b
+      )
+    )
+  }
+
+  const handleVote = (battleId: string, submissionId: string) => {
+    if (!user) return
+    setBattleList((prev) =>
+      prev.map((b) =>
+        b.id === battleId && b.status === 'voting'
+          ? {
+              ...b,
+              submissions: b.submissions.map((s) =>
+                s.id === submissionId ? { ...s, votes: s.votes + 1 } : s
+              ),
+            }
+          : b
+      )
+    )
+  }
 
   return (
     <div className="space-y-6 max-w-6xl">
@@ -96,26 +149,26 @@ export default function CreativeBattles() {
           <button onClick={() => setShowScoreboard(!showScoreboard)} className={`px-4 py-2 rounded-xl text-sm border transition-all ${showScoreboard ? 'bg-amber-500/10 text-amber-400 border-amber-500/20' : 'bg-white/[0.04] text-white/50 border-white/[0.06] hover:bg-white/[0.08]'}`}>
             Scoreboard
           </button>
-          <button className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm rounded-xl transition-colors">+ New Challenge</button>
+          <button onClick={() => setShowNewChallenge(true)} className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm rounded-xl transition-colors">+ New Challenge</button>
         </div>
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4">
-          <p className="text-xl font-bold text-blue-400">{battles.filter((b) => b.status === 'open').length}</p>
+          <p className="text-xl font-bold text-blue-400">{battleList.filter((b) => b.status === 'open').length}</p>
           <p className="text-[10px] text-blue-400/60 mt-0.5">Open Battles</p>
         </div>
         <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4">
-          <p className="text-xl font-bold text-amber-400">{battles.filter((b) => b.status === 'voting').length}</p>
+          <p className="text-xl font-bold text-amber-400">{battleList.filter((b) => b.status === 'voting').length}</p>
           <p className="text-[10px] text-amber-400/60 mt-0.5">In Voting</p>
         </div>
         <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-4">
-          <p className="text-xl font-bold text-emerald-400">{battles.reduce((a, b) => a + b.submissions.length, 0)}</p>
+          <p className="text-xl font-bold text-emerald-400">{battleList.reduce((a, b) => a + b.submissions.length, 0)}</p>
           <p className="text-[10px] text-emerald-400/60 mt-0.5">Total Submissions</p>
         </div>
         <div className="bg-purple-500/10 border border-purple-500/20 rounded-xl p-4">
-          <p className="text-xl font-bold text-purple-400">{battles.filter((b) => b.status === 'completed').length}</p>
+          <p className="text-xl font-bold text-purple-400">{battleList.filter((b) => b.status === 'completed').length}</p>
           <p className="text-[10px] text-purple-400/60 mt-0.5">Champions Crowned</p>
         </div>
       </div>
@@ -153,7 +206,7 @@ export default function CreativeBattles() {
 
       {/* Battles */}
       <div className="space-y-3">
-        {battles.map((battle, bi) => {
+        {battleList.map((battle, bi) => {
           const isExpanded = expandedId === battle.id
           const sCfg = statusConfig[battle.status]
           const champion = battle.submissions.find((s) => s.isChampion)
@@ -198,7 +251,12 @@ export default function CreativeBattles() {
                       {/* Submissions gallery */}
                       {battle.submissions.length > 0 ? (
                         <div>
-                          <p className="text-[10px] text-white/25 uppercase tracking-wider mb-3">Submissions</p>
+                          <div className="flex items-center justify-between mb-3">
+                            <p className="text-[10px] text-white/25 uppercase tracking-wider">Submissions</p>
+                            {battle.status === 'open' && (
+                              <button onClick={(e) => { e.stopPropagation(); setSubmitDesignFor(battle.id) }} className="px-2.5 py-1 text-[10px] bg-blue-500/10 border border-blue-500/20 text-blue-400 rounded-lg hover:bg-blue-500/20">+ Submit Design</button>
+                            )}
+                          </div>
                           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
                             {battle.submissions
                               .sort((a, b) => b.votes - a.votes)
@@ -217,7 +275,9 @@ export default function CreativeBattles() {
                                       <div className="flex items-center justify-between">
                                         <h4 className="text-sm font-medium text-white">{sub.name}</h4>
                                         <div className="flex items-center gap-1">
-                                          <span className="text-[10px] text-white/30">▲</span>
+                                          {battle.status === 'voting' ? (
+                                            <button onClick={(e) => { e.stopPropagation(); handleVote(battle.id, sub.id) }} className="px-2 py-0.5 text-[10px] bg-white/[0.04] border border-white/[0.08] rounded hover:bg-white/[0.08] text-white/60">▲ Vote</button>
+                                          ) : null}
                                           <span className="text-xs font-medium text-white/60">{sub.votes}</span>
                                         </div>
                                       </div>
@@ -245,7 +305,7 @@ export default function CreativeBattles() {
                         <div className="text-center py-8 bg-white/[0.02] border border-dashed border-white/[0.06] rounded-xl">
                           <p className="text-white/20 text-sm">No submissions yet</p>
                           <p className="text-[10px] text-white/10 mt-1">Be the first to submit a concept</p>
-                          <button className="mt-3 px-4 py-2 bg-blue-600/20 text-blue-400 text-xs rounded-lg hover:bg-blue-600/30 transition-colors border border-blue-500/20">Submit Design</button>
+                          <button onClick={() => setSubmitDesignFor(battle.id)} className="mt-3 px-4 py-2 bg-blue-600/20 text-blue-400 text-xs rounded-lg hover:bg-blue-600/30 transition-colors border border-blue-500/20">Submit Design</button>
                         </div>
                       )}
                     </div>
@@ -256,6 +316,67 @@ export default function CreativeBattles() {
           )
         })}
       </div>
+      <FeatureShowcase title="Battle Mode Features" features={BATTLE_MODE_FEATURES} category="battles" />
+
+      {/* New Challenge Modal */}
+      <Modal open={showNewChallenge} onClose={() => setShowNewChallenge(false)} title="New Challenge">
+        <BattleCreateForm
+          onSubmit={(t, b, br) => handleNewChallenge(t, b, br)}
+          onCancel={() => setShowNewChallenge(false)}
+        />
+      </Modal>
+
+      {/* Submit Design Modal */}
+      <Modal open={!!submitDesignFor} onClose={() => { setSubmitDesignFor(null); setSubmitDesignName('') }} title="Submit Design">
+        <form onSubmit={(e: FormEvent) => { e.preventDefault(); if (submitDesignFor) { handleSubmitDesign(submitDesignFor, submitDesignName); setSubmitDesignFor(null); setSubmitDesignName('') } }} className="space-y-4">
+          <div>
+            <label className="block text-xs font-medium text-white/50 mb-1.5">Design / Concept Name *</label>
+            <input
+              type="text"
+              required
+              value={submitDesignName}
+              onChange={(e) => setSubmitDesignName(e.target.value)}
+              placeholder="e.g. Cosmic Drift"
+              className="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/20 focus:border-white/20 outline-none"
+            />
+          </div>
+          <div className="flex gap-2">
+            <button type="button" onClick={() => { setSubmitDesignFor(null); setSubmitDesignName('') }} className="flex-1 px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white/60">Cancel</button>
+            <button type="submit" className="flex-1 px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-medium">Submit</button>
+          </div>
+        </form>
+      </Modal>
     </div>
+  )
+}
+
+function BattleCreateForm({ onSubmit, onCancel }: { onSubmit: (title: string, brief: string, brand?: string) => void; onCancel: () => void }) {
+  const [title, setTitle] = useState('')
+  const [brief, setBrief] = useState('')
+  const [brand, setBrand] = useState('')
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault()
+    if (!title.trim()) return
+    onSubmit(title.trim(), brief.trim(), brand.trim() || undefined)
+  }
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div>
+        <label className="block text-xs font-medium text-white/50 mb-1.5">Title *</label>
+        <input type="text" required value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Hero Visual" className="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/20 focus:border-white/20 outline-none" />
+      </div>
+      <div>
+        <label className="block text-xs font-medium text-white/50 mb-1.5">Brief</label>
+        <textarea value={brief} onChange={(e) => setBrief(e.target.value)} rows={3} placeholder="Design requirements..." className="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/20 focus:border-white/20 outline-none resize-none" />
+      </div>
+      <div>
+        <label className="block text-xs font-medium text-white/50 mb-1.5">Brand (optional)</label>
+        <input type="text" value={brand} onChange={(e) => setBrand(e.target.value)} placeholder="e.g. Divergent Studios" className="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/20 focus:border-white/20 outline-none" />
+      </div>
+      <div className="flex gap-2">
+        <button type="button" onClick={onCancel} className="flex-1 px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white/60">Cancel</button>
+        <button type="submit" className="flex-1 px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-medium">Create</button>
+      </div>
+    </form>
   )
 }

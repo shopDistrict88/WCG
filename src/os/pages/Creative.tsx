@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useData } from '../store/DataContext'
+import AssetUploadModal from '../components/AssetUploadModal'
+import FeatureShowcase from '../components/FeatureShowcase'
+import { CREATIVE_STUDIO_FEATURES } from '../data/pageFeatures'
 
 const categories = ['All', 'Logos', 'Clothing Graphics', 'Website UI', 'Brand Identity', 'Marketing Visuals']
 
@@ -37,6 +40,7 @@ const statusColors: Record<string, string> = {
 export default function Creative() {
   const { brands, getUserById } = useData()
   const [activeCategory, setActiveCategory] = useState('All')
+  const [showUpload, setShowUpload] = useState(false)
 
   const filtered = activeCategory === 'All' ? designFiles : designFiles.filter((d) => d.category === activeCategory)
 
@@ -47,7 +51,7 @@ export default function Creative() {
           <h1 className="text-2xl font-bold text-white font-sans">Creative Studio</h1>
           <p className="text-sm text-white/40 mt-1">Design production hub for all creative work.</p>
         </div>
-        <button className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm rounded-xl transition-colors">
+        <button onClick={() => setShowUpload(true)} className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm rounded-xl transition-colors">
           + Upload Design
         </button>
       </div>
@@ -120,6 +124,8 @@ export default function Creative() {
           )
         })}
       </div>
+      <FeatureShowcase title="Creative Studio Features" features={CREATIVE_STUDIO_FEATURES} category="creative" />
+      <AssetUploadModal open={showUpload} onClose={() => setShowUpload(false)} defaultType="Design" />
     </div>
   )
 }

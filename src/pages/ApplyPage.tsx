@@ -1,11 +1,15 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import SeoHead from '../components/wcg/SeoHead'
 import PageHeader from '../components/PageHeader'
 import FadeIn from '../components/FadeIn'
+import { getCorePageSeo } from '../seo/pages'
+
+const seo = getCorePageSeo('apply')
 
 const lookingFor = [
   'Creators, entrepreneurs, artists, musicians, or designers with a real vision',
-  'People who are ready to put in the work — not just talk about it',
+  'People who are ready to put in the work: not just talk about it',
   'Ideas rooted in fashion, music, art, culture, or digital innovation',
   'A willingness to collaborate, learn, and grow together',
   'Someone who cares about building something that lasts',
@@ -13,7 +17,7 @@ const lookingFor = [
 
 const notRightFit = [
   'Looking for someone to do all the work while you sit back',
-  'Need direct funding or investment — we are not a VC fund',
+  'Need direct funding or investment: we are not a VC fund',
   'Want overnight results with no effort',
   'Not willing to take feedback or iterate on your ideas',
   'Just looking for free work with no commitment to the process',
@@ -21,7 +25,7 @@ const notRightFit = [
 
 const expectations = [
   { title: 'Real Conversation', description: 'We will be honest about what we think, what we can help with, and what we see in your idea. Expect straight talk.' },
-  { title: 'Hands-On Support', description: 'If we move forward together, we get involved — helping you build, strategize, create, and launch.' },
+  { title: 'Hands-On Support', description: 'If we move forward together, we get involved: helping you build, strategize, create, and launch.' },
   { title: 'Mutual Commitment', description: 'We invest real time and energy. We expect the same level of seriousness and dedication from you.' },
   { title: 'No Pressure', description: 'Applying starts a conversation, not a contract. If there is alignment, we will figure out the best way to work together.' },
 ]
@@ -53,7 +57,7 @@ export default function ApplyPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `Collaboration Application — ${formData.project} — ${formData.name}`,
+          subject: `Collaboration Application: ${formData.project}: ${formData.name}`,
           from_name: formData.name,
           replyto: formData.email,
           'Full Name': formData.name,
@@ -84,10 +88,17 @@ export default function ApplyPage() {
 
   return (
     <>
+      <SeoHead
+        title={seo.seoTitle}
+        description={seo.seoDescription}
+        path={seo.path}
+        titleAsIs
+      />
+
       <PageHeader
         label="Apply"
-        title="Work with us."
-        subtitle="Whether you need help building a business, launching a brand, creating content, or bringing an idea to life — tell us about your dream. This is where it starts."
+        title={seo.h1}
+        subtitle="Whether you need help building a business, launching a brand, creating content, or bringing an idea to life: tell us about your dream. This is where it starts."
       />
 
       {/* Who Should Apply */}
@@ -130,7 +141,7 @@ export default function ApplyPage() {
                 {notRightFit.map((item, i) => (
                   <FadeIn key={i} delay={0.05 * i}>
                     <div className="flex items-start gap-4">
-                      <span className="text-stone-600 mt-1 text-sm">—</span>
+                      <span className="text-stone-600 mt-1 text-sm">:</span>
                       <p className="text-stone-400 text-sm leading-relaxed">{item}</p>
                     </div>
                   </FadeIn>
@@ -158,7 +169,7 @@ export default function ApplyPage() {
             <p className="text-stone-400 leading-relaxed max-w-2xl mb-12">
               After submitting your application, we will review it carefully. If we see potential
               and alignment, we will reach out to start a real conversation about how we can help.
-              There is no formal interview process — just an honest exchange about your vision and
+              There is no formal interview process: just an honest exchange about your vision and
               what it will take to make it happen.
             </p>
           </FadeIn>
@@ -199,7 +210,7 @@ export default function ApplyPage() {
                   <p className="text-stone-400 leading-relaxed">
                     We have received your application and will review it thoughtfully.
                     If there is alignment, we will be in touch. In the meantime, continue
-                    building — that is always the right next step.
+                    building: that is always the right next step.
                   </p>
                 </div>
               </FadeIn>
@@ -321,7 +332,7 @@ export default function ApplyPage() {
                       {submitting ? 'Submitting...' : 'Submit Application'}
                     </button>
                     <p className="mt-4 text-xs text-stone-600">
-                      By submitting, you are starting a conversation — not entering a contract.
+                      By submitting, you are starting a conversation: not entering a contract.
                     </p>
                   </div>
                 </form>

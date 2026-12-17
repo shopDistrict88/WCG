@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useData } from '../store/DataContext'
 import { useAuth } from '../auth'
+import FeatureShowcase from '../components/FeatureShowcase'
+import { MODERATION_FEATURES } from '../data/pageFeatures'
 
 export default function Moderation() {
   const { addAuditLog } = useAuth()
@@ -125,6 +127,7 @@ export default function Moderation() {
           </motion.div>
         ))}
       </div>
+      <FeatureShowcase title="Moderation Features" features={MODERATION_FEATURES} category="moderation" />
     </div>
   )
 }

@@ -17,6 +17,8 @@ interface BrandsContextValue {
   createBrand: (input: CreateBrandInput) => Brand
   cloneBrand: (sourceId: string, newName: string) => Brand | null
   getBrandById: (id: string) => Brand | undefined
+  updateBrandStatus: (brandId: string, status: Brand['status']) => void
+  addConcept: (name: string, description: string, status: 'Planning' | 'In Development') => Brand
 }
 
 const BrandsContext = createContext<BrandsContextValue | null>(null)
@@ -70,8 +72,35 @@ export function BrandsProvider({ children }: { children: ReactNode }) {
 
   const getBrandById = useCallback((id: string) => getBrand(id), [getBrand])
 
+  const updateBrandStatus = useCallback((brandId: string, status: Brand['status']) => {
+    setBrands((prev) =>
+      prev.map((b) => (b.id === brandId ? { ...b, status } : b))
+    )
+  }, [setBrands])
+
+  const addConcept = useCallback((name: string, description: string, status: 'Planning' | 'In Development'): Brand => {
+    const baseId = name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '') || 'concept'
+    const existingIds = brands.map((b) => b.id)
+    let uniqId = baseId
+    let n = 1
+    while (existingIds.includes(uniqId)) {
+      uniqId = `${baseId}-${n++}`
+    }
+    const brand: Brand = {
+      id: uniqId,
+      name,
+      category: description || 'Concept',
+      status,
+      color: '#8b5cf6',
+      members: [],
+      description: description || `${name} — concept in ${status.toLowerCase()}.`,
+    }
+    setBrands((prev) => [...prev, brand])
+    return brand
+  }, [brands, setBrands])
+
   return (
-    <BrandsContext.Provider value={{ brands, createBrand, cloneBrand, getBrandById }}>
+    <BrandsContext.Provider value={{ brands, createBrand, cloneBrand, getBrandById, updateBrandStatus, addConcept }}>
       {children}
     </BrandsContext.Provider>
   )

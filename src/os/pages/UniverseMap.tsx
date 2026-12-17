@@ -3,6 +3,8 @@ import { motion } from 'framer-motion'
 import type { PanInfo } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useData } from '../store/DataContext'
+import FeatureShowcase from '../components/FeatureShowcase'
+import { UNIVERSE_MAP_FEATURES } from '../data/pageFeatures'
 
 type NodeKind = 'hq' | 'brand' | 'project' | 'campaign' | 'creative' | 'team'
 
@@ -331,6 +333,7 @@ export default function UniverseMap() {
           )}
         </motion.div>
       )}
+      <FeatureShowcase title="Universe Map Features" features={UNIVERSE_MAP_FEATURES} category="map" />
     </div>
   )
 }

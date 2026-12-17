@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useData } from '../store/DataContext'
+import FeatureShowcase from '../components/FeatureShowcase'
+import { COMPANY_MAP_FEATURES } from '../data/pageFeatures'
 
 interface MapNode {
   id: string
@@ -218,6 +220,7 @@ export default function CompanyMap() {
           </div>
         ))}
       </div>
+      <FeatureShowcase title="Company Map Features" features={COMPANY_MAP_FEATURES} category="map" />
     </div>
   )
 }

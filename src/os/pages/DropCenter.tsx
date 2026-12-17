@@ -1,151 +1,15 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-
-interface Drop {
-  id: string
-  name: string
-  brand: string
-  brandColor: string
-  releaseDate: string
-  dropType: 'Limited' | 'Open' | 'Pre-order'
-  status: 'Planning' | 'Production' | 'Ready' | 'Live' | 'Completed'
-  description: string
-  products: { name: string; sku: string; price: string; stock: number }[]
-  production: { task: string; progress: number; status: string }[]
-  marketing: { item: string; status: string }[]
-  media: { name: string; type: string; status: string }[]
-  checklist: { item: string; done: boolean }[]
-  liveMetrics?: { sales: number; revenue: string; traffic: string; conversion: string; stockRemaining: number }
-}
-
-const drops: Drop[] = [
-  {
-    id: 'nova',
-    name: 'NOVA Collection Drop',
-    brand: 'Divergent Studios',
-    brandColor: '#8b5cf6',
-    releaseDate: '2026-04-15',
-    dropType: 'Limited',
-    status: 'Production',
-    description: 'Limited edition space-themed capsule collection. 200 units per style. No restock.',
-    products: [
-      { name: 'NOVA Hoodie', sku: 'NOV-H-001', price: '$85', stock: 200 },
-      { name: 'NOVA Tee', sku: 'NOV-T-001', price: '$45', stock: 300 },
-      { name: 'NOVA Joggers', sku: 'NOV-J-001', price: '$65', stock: 150 },
-      { name: 'NOVA Cap', sku: 'NOV-C-001', price: '$35', stock: 250 },
-    ],
-    production: [
-      { task: 'Fabric sourcing', progress: 100, status: 'Complete' },
-      { task: 'Sample approval', progress: 100, status: 'Complete' },
-      { task: 'Manufacturing', progress: 75, status: 'In Progress' },
-      { task: 'Quality inspection', progress: 20, status: 'Pending' },
-      { task: 'Packaging prep', progress: 0, status: 'Not Started' },
-    ],
-    marketing: [
-      { item: 'Teaser posts scheduled', status: 'Done' },
-      { item: 'Influencer packages sent', status: 'Done' },
-      { item: 'Email blast designed', status: 'In Progress' },
-      { item: 'Launch day social content', status: 'In Progress' },
-      { item: 'Paid ads creative', status: 'Draft' },
-    ],
-    media: [
-      { name: 'NOVA Lookbook', type: 'Photo', status: 'Shooting Mar 25' },
-      { name: 'Behind the Scenes', type: 'Video', status: 'Editing' },
-      { name: 'Product Flat Lays', type: 'Photo', status: 'Done' },
-      { name: 'Launch Promo Reel', type: 'Video', status: 'Concept' },
-    ],
-    checklist: [
-      { item: 'Product pages created', done: false },
-      { item: 'Pricing confirmed', done: true },
-      { item: 'Inventory loaded to system', done: false },
-      { item: 'Checkout flow tested', done: false },
-      { item: 'Landing page live', done: false },
-      { item: 'Email notifications set up', done: true },
-      { item: 'Social posts scheduled', done: true },
-      { item: 'Fulfillment team briefed', done: false },
-    ],
-  },
-  {
-    id: 'ps2',
-    name: 'PS2 Streetwear Drop',
-    brand: 'Velvair Studios',
-    brandColor: '#ec4899',
-    releaseDate: '2026-04-30',
-    dropType: 'Limited',
-    status: 'Planning',
-    description: 'Bold, urban-inspired collection blending street culture with artistic expression.',
-    products: [
-      { name: 'PS2 Hoodie', sku: 'PS2-H-001', price: '$80', stock: 150 },
-      { name: 'PS2 Cargo Pants', sku: 'PS2-P-001', price: '$75', stock: 100 },
-      { name: 'PS2 Graphic Tee', sku: 'PS2-T-001', price: '$42', stock: 200 },
-    ],
-    production: [
-      { task: 'Design finalization', progress: 90, status: 'Almost Done' },
-      { task: 'Fabric sourcing', progress: 60, status: 'In Progress' },
-      { task: 'Manufacturing', progress: 0, status: 'Not Started' },
-    ],
-    marketing: [
-      { item: 'Campaign concept approved', status: 'Done' },
-      { item: 'Teaser content planned', status: 'In Progress' },
-      { item: 'Influencer outreach', status: 'Not Started' },
-    ],
-    media: [
-      { name: 'Street Culture Video', type: 'Video', status: 'Location Scouting' },
-      { name: 'Product Photography', type: 'Photo', status: 'Not Started' },
-    ],
-    checklist: [
-      { item: 'Product pages created', done: false },
-      { item: 'Pricing confirmed', done: true },
-      { item: 'Design files finalized', done: false },
-      { item: 'Checkout flow tested', done: false },
-    ],
-  },
-  {
-    id: 'spring-love',
-    name: 'Spring Love Collection',
-    brand: 'Canjustalllove',
-    brandColor: '#f59e0b',
-    releaseDate: '2026-03-25',
-    dropType: 'Open',
-    status: 'Ready',
-    description: 'Lifestyle collection celebrating self-expression, inclusivity, and positivity.',
-    products: [
-      { name: 'Love Crewneck', sku: 'SL-C-001', price: '$55', stock: 300 },
-      { name: 'Expression Tee', sku: 'SL-T-001', price: '$38', stock: 400 },
-      { name: 'Unity Shorts', sku: 'SL-S-001', price: '$45', stock: 250 },
-    ],
-    production: [
-      { task: 'Manufacturing', progress: 100, status: 'Complete' },
-      { task: 'Quality inspection', progress: 100, status: 'Complete' },
-      { task: 'Packaging prep', progress: 100, status: 'Complete' },
-    ],
-    marketing: [
-      { item: 'Spring Love campaign active', status: 'Done' },
-      { item: 'Influencer content posted', status: 'Done' },
-      { item: 'Email campaign sent', status: 'Done' },
-      { item: 'Launch day blast ready', status: 'Done' },
-    ],
-    media: [
-      { name: 'Lifestyle Shoot', type: 'Photo', status: 'Complete' },
-      { name: 'Love Stories Reel', type: 'Video', status: 'Published' },
-    ],
-    checklist: [
-      { item: 'Product pages created', done: true },
-      { item: 'Pricing confirmed', done: true },
-      { item: 'Inventory loaded', done: true },
-      { item: 'Checkout flow tested', done: true },
-      { item: 'Landing page live', done: true },
-      { item: 'Fulfillment team briefed', done: true },
-    ],
-    liveMetrics: { sales: 142, revenue: '$6,840', traffic: '4,200', conversion: '3.4%', stockRemaining: 808 },
-  },
-]
+import FeatureShowcase from '../components/FeatureShowcase'
+import { PRODUCT_DROPS_FEATURES } from '../data/pageFeatures'
+import { useExtended } from '../store/ExtendedContext'
+import type { Drop } from '../supabase/extended-data'
 
 function runSimulation(drop: Drop) {
   const websiteItems = drop.checklist.filter((c) => c.item.includes('product') || c.item.includes('checkout') || c.item.includes('Landing') || c.item.includes('pricing'))
   const websitePct = websiteItems.length ? Math.round((websiteItems.filter((c) => c.done).length / websiteItems.length) * 100) : 0
-  const inventoryPct = Math.round(drop.production.reduce((a, p) => a + p.progress, 0) / drop.production.length)
-  const marketingPct = drop.marketing.length ? Math.round((drop.marketing.filter((m) => m.status === 'Done').length / drop.marketing.length) * 100) : 0
+  const inventoryPct = drop.production.length ? Math.round(drop.production.reduce((a, p) => a + p.progress, 0) / drop.production.length) : 0
+  const marketingPct = (drop.marketing?.length ?? 0) ? Math.round(((drop.marketing ?? []).filter((m) => m.status === 'Done').length / (drop.marketing?.length ?? 1)) * 100) : 0
   const logisticsPct = drop.checklist.filter((c) => c.item.includes('fulfillment') || c.item.includes('Fulfillment')).length ? (drop.checklist.find((c) => c.item.toLowerCase().includes('fulfillment'))?.done ? 100 : 0) : 85
 
   const issues: string[] = []
@@ -166,16 +30,36 @@ function runSimulation(drop: Drop) {
 }
 
 export default function DropCenter() {
-  const [selectedDrop, setSelectedDrop] = useState<string>('nova')
+  const { drops } = useExtended()
+  const [selectedDrop, setSelectedDrop] = useState<string>('')
+  useEffect(() => {
+    if (drops.length > 0 && !drops.find((d) => d.id === selectedDrop)) {
+      setSelectedDrop(drops[0].id)
+    } else if (drops.length > 0 && !selectedDrop) {
+      setSelectedDrop(drops[0].id)
+    }
+  }, [drops, selectedDrop])
   const [showSimulation, setShowSimulation] = useState(false)
   const [stressTestRunning, setStressTestRunning] = useState(false)
   const drop = drops.find((d) => d.id === selectedDrop)
+
+  if (drops.length === 0) {
+    return (
+      <div className="space-y-6 max-w-7xl">
+        <h1 className="text-2xl font-bold text-white font-sans">Product Drops</h1>
+        <div className="bg-white/[0.02] border border-white/[0.06] rounded-xl p-12 text-center">
+          <p className="text-white/60">No product drops yet. Add drops via Supabase or your admin panel.</p>
+        </div>
+        <FeatureShowcase title="Product Drops Features" features={PRODUCT_DROPS_FEATURES} category="drops" />
+      </div>
+    )
+  }
 
   if (!drop) return null
 
   const daysUntil = Math.max(0, Math.ceil((new Date(drop.releaseDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24)))
   const checklistDone = drop.checklist.filter((c) => c.done).length
-  const productionProgress = Math.round(drop.production.reduce((a, p) => a + p.progress, 0) / drop.production.length)
+  const productionProgress = drop.production.length ? Math.round(drop.production.reduce((a, p) => a + p.progress, 0) / drop.production.length) : 0
   const sim = runSimulation(drop)
 
   return (
@@ -397,14 +281,14 @@ export default function DropCenter() {
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }} className="bg-white/[0.02] border border-white/[0.06] rounded-xl">
           <div className="px-5 py-4 border-b border-white/[0.06]"><h3 className="text-sm font-semibold text-white">Marketing & Media</h3></div>
           <div className="divide-y divide-white/[0.04]">
-            {drop.marketing.map((m, i) => (
+            {(drop.marketing ?? []).map((m, i) => (
               <div key={i} className="px-5 py-2.5 flex items-center justify-between">
                 <span className="text-xs text-white/50">{m.item}</span>
                 <span className={`text-[10px] ${m.status === 'Done' ? 'text-emerald-400' : m.status === 'In Progress' ? 'text-blue-400' : 'text-white/25'}`}>{m.status}</span>
               </div>
             ))}
             <div className="px-5 py-3"><p className="text-[10px] text-white/25 uppercase tracking-wider">Media Assets</p></div>
-            {drop.media.map((m, i) => (
+            {(drop.media ?? []).map((m, i) => (
               <div key={i} className="px-5 py-2.5 flex items-center justify-between">
                 <div className="flex items-center gap-2"><span className="text-[10px] text-white/20">{m.type === 'Video' ? '▶' : '◐'}</span><span className="text-xs text-white/50">{m.name}</span></div>
                 <span className={`text-[10px] ${m.status === 'Complete' || m.status === 'Published' ? 'text-emerald-400' : m.status === 'Done' ? 'text-emerald-400' : 'text-white/30'}`}>{m.status}</span>
@@ -413,6 +297,7 @@ export default function DropCenter() {
           </div>
         </motion.div>
       </div>
+      <FeatureShowcase title="Product Drops Features" features={PRODUCT_DROPS_FEATURES} category="drops" />
     </div>
   )
 }

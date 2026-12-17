@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import FeatureShowcase from '../components/FeatureShowcase'
+import { BRAND_EVOLUTION_FEATURES } from '../data/pageFeatures'
 
 type NodeType = 'origin' | 'drop' | 'campaign' | 'collab' | 'creative' | 'milestone' | 'expansion'
 
@@ -210,6 +212,7 @@ export default function BrandEvolution() {
           </div>
         ))}
       </div>
+      <FeatureShowcase title="Brand Evolution Features" features={BRAND_EVOLUTION_FEATURES} category="timeline" />
     </div>
   )
 }

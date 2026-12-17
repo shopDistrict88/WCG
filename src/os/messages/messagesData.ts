@@ -98,25 +98,32 @@ export const teamChannels: ChannelInfo[] = [
   { id: 'development', name: 'Development', type: 'team', teamRole: 'Development' },
 ]
 
-// --- Group channels (brand-wide, cross-brand)
-export const groupChannels: ChannelInfo[] = [
-  { id: 'gc-district88', name: 'All District88', type: 'group', brandId: 'district88' },
-  { id: 'gc-divergent', name: 'All Divergent Studios', type: 'group', brandId: 'divergent' },
-  { id: 'gc-designers', name: 'Designers Club', type: 'group', crossBrand: true },
-  { id: 'gc-photography', name: 'Photography Team', type: 'group', crossBrand: true },
-  { id: 'gc-announcements', name: 'Company Announcements', type: 'group', pinned: true },
-]
+// --- Group channels: built from brands + static cross-brand channels
+export function buildGroupChannels(brands: { id: string; name: string }[]): ChannelInfo[] {
+  const brandChannels = brands.map((b) => ({
+    id: `gc-${b.id}`,
+    name: `All ${b.name}`,
+    type: 'group' as const,
+    brandId: b.id,
+  }))
+  return [
+    ...brandChannels,
+    { id: 'gc-designers', name: 'Designers Club', type: 'group' as const, crossBrand: true },
+    { id: 'gc-photography', name: 'Photography Team', type: 'group' as const, crossBrand: true },
+    { id: 'gc-announcements', name: 'Company Announcements', type: 'group' as const, pinned: true },
+  ]
+}
 
-// Legacy channel IDs mapped to new structure
-export const channelIdMap: Record<string, string> = {
-  '#announcements': 'gc-announcements',
-  '#design': 'design',
-  '#development': 'development',
-  '#marketing': 'marketing',
-  '#district88': 'gc-district88',
-  '#divergent': 'gc-divergent',
-  '#nova-drop': 'p1',
-  '#cross-brand': 'gc-designers',
+export function channelIdMap(brands: { id: string }[]): Record<string, string> {
+  const map: Record<string, string> = {
+    '#announcements': 'gc-announcements',
+    '#design': 'design',
+    '#development': 'development',
+    '#marketing': 'marketing',
+    '#cross-brand': 'gc-designers',
+  }
+  brands.forEach((b) => { map[`#${b.id}`] = `gc-${b.id}` })
+  return map
 }
 
 export function buildProjectChannels(projects: { id: string; name: string; brandId: string }[]): ChannelInfo[] {
@@ -135,17 +142,19 @@ export const dmMessages: EnhancedMessage[] = []
 export const notificationItems: NotificationItem[] = []
 export const pinnedItems: PinnedItem[] = []
 
-const BASE_ROLE_CHANNELS: Record<string, string[]> = {
-  Admin: ['ops', 'marketing', 'creative', 'design', 'development', 'gc-district88', 'gc-divergent', 'gc-designers', 'gc-photography', 'gc-announcements'],
-  Manager: ['ops', 'marketing', 'gc-district88', 'gc-divergent', 'gc-announcements'],
-  Developer: ['development', 'gc-district88', 'gc-announcements'],
-  Designer: ['design', 'creative', 'gc-divergent', 'gc-designers', 'gc-announcements'],
-  Moderator: ['ops', 'ops-fulfillment', 'gc-district88', 'gc-announcements'],
-  Contributor: ['design', 'marketing', 'gc-divergent', 'gc-announcements'],
+const STATIC_ROLE_CHANNELS: Record<string, string[]> = {
+  Admin: ['ops', 'marketing', 'creative', 'design', 'development', 'gc-designers', 'gc-photography', 'gc-announcements'],
+  Manager: ['ops', 'marketing', 'gc-announcements'],
+  Developer: ['development', 'gc-announcements'],
+  Designer: ['design', 'creative', 'gc-designers', 'gc-announcements'],
+  Moderator: ['ops', 'ops-fulfillment', 'gc-announcements'],
+  Contributor: ['design', 'marketing', 'gc-announcements'],
 }
 
-export function getRoleChannels(role: string, projectIds: string[]): string[] {
-  const base = BASE_ROLE_CHANNELS[role] ?? BASE_ROLE_CHANNELS.Admin
+export function getRoleChannels(role: string, projectIds: string[], brandIds: string[] = []): string[] {
+  const staticChannels = STATIC_ROLE_CHANNELS[role] ?? STATIC_ROLE_CHANNELS.Admin
+  const brandChannels = brandIds.map((id) => `gc-${id}`)
+  const base = [...staticChannels, ...brandChannels]
   if (role === 'Admin') return [...projectIds, ...base]
   if (role === 'Manager') return [...projectIds.slice(0, 4), ...base]
   if (role === 'Developer' || role === 'Designer' || role === 'Contributor') return [...projectIds.slice(0, 2), ...base]

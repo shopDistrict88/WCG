@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /os/
+Disallow: /hq
+Disallow: /portal
+Disallow: /entertainment/apply
+
+Sitemap: https://wilsoncollectivegroup.com/sitemap.xml

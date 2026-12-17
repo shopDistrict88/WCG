@@ -1,6 +1,8 @@
 import { Navigate } from 'react-router-dom'
 import { useAuth } from './auth'
 import { BrandsProvider } from './context/BrandsContext'
+import { OperationsProvider } from './store/OperationsContext'
+import { ExtendedProvider } from './store/ExtendedContext'
 import OSLayout from './OSLayout'
 
 export default function OSEntry() {
@@ -11,8 +13,12 @@ export default function OSEntry() {
   }
 
   return (
-    <BrandsProvider>
-      <OSLayout />
-    </BrandsProvider>
+    <OperationsProvider>
+      <ExtendedProvider>
+        <BrandsProvider>
+          <OSLayout />
+        </BrandsProvider>
+      </ExtendedProvider>
+    </OperationsProvider>
   )
 }

@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import FeatureShowcase from '../components/FeatureShowcase'
+import { TIMELINE_FEATURES } from '../data/pageFeatures'
 
 type EventType = 'brand' | 'drop' | 'campaign' | 'partnership' | 'creative' | 'milestone' | 'team'
 
@@ -193,6 +195,7 @@ export default function Timeline() {
           )
         })}
       </div>
+      <FeatureShowcase title="Timeline Features" features={TIMELINE_FEATURES} category="timeline" />
     </div>
   )
 }

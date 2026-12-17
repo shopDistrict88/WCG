@@ -1,131 +1,18 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-
-interface WorkflowStep {
-  team: string
-  action: string
-  status: 'completed' | 'active' | 'pending'
-  time?: string
-}
-
-interface Workflow {
-  id: string
-  name: string
-  trigger: string
-  triggerType: 'product' | 'campaign' | 'order' | 'inventory' | 'schedule'
-  status: 'active' | 'completed' | 'draft'
-  steps: WorkflowStep[]
-  lastTriggered?: string
-  timesRun: number
-}
-
-const workflows: Workflow[] = [
-  {
-    id: 'wf1',
-    name: 'Product Drop Pipeline',
-    trigger: 'New product added to catalog',
-    triggerType: 'product',
-    status: 'active',
-    lastTriggered: '2 hours ago',
-    timesRun: 8,
-    steps: [
-      { team: 'Design', action: 'Upload product graphics & mockups', status: 'completed', time: '2h ago' },
-      { team: 'Marketing', action: 'Create campaign & content plan', status: 'completed', time: '1h ago' },
-      { team: 'Operations', action: 'Confirm inventory & warehouse prep', status: 'active' },
-      { team: 'E-commerce', action: 'Create product listing & pricing', status: 'pending' },
-      { team: 'Social Media', action: 'Schedule teaser & launch posts', status: 'pending' },
-      { team: 'Fulfillment', action: 'Prepare packing materials & labels', status: 'pending' },
-    ],
-  },
-  {
-    id: 'wf2',
-    name: 'Campaign Launch Sequence',
-    trigger: 'Campaign status changed to "Active"',
-    triggerType: 'campaign',
-    status: 'active',
-    lastTriggered: '1 day ago',
-    timesRun: 4,
-    steps: [
-      { team: 'Marketing', action: 'Finalize campaign strategy & budget', status: 'completed', time: '1d ago' },
-      { team: 'Content', action: 'Produce campaign creative assets', status: 'completed', time: '20h ago' },
-      { team: 'Social Media', action: 'Schedule social posts & stories', status: 'completed', time: '18h ago' },
-      { team: 'E-commerce', action: 'Update landing pages & promo codes', status: 'active' },
-      { team: 'Sales', action: 'Notify partners & affiliates', status: 'pending' },
-      { team: 'Analytics', action: 'Set up tracking & dashboards', status: 'pending' },
-    ],
-  },
-  {
-    id: 'wf3',
-    name: 'Photoshoot Production Flow',
-    trigger: 'Photoshoot scheduled in system',
-    triggerType: 'schedule',
-    status: 'active',
-    lastTriggered: '3 days ago',
-    timesRun: 3,
-    steps: [
-      { team: 'Creative Director', action: 'Approve shoot concept & moodboard', status: 'completed', time: '3d ago' },
-      { team: 'Design', action: 'Prepare outfits, props, & shot list', status: 'completed', time: '2d ago' },
-      { team: 'Operations', action: 'Book location & coordinate logistics', status: 'completed', time: '2d ago' },
-      { team: 'Content', action: 'Execute photoshoot & capture media', status: 'active' },
-      { team: 'Content', action: 'Edit, retouch, & deliver final assets', status: 'pending' },
-      { team: 'Marketing', action: 'Distribute to campaigns & social', status: 'pending' },
-    ],
-  },
-  {
-    id: 'wf4',
-    name: 'Order Volume Surge Response',
-    trigger: 'Order volume exceeds 50 in 1 hour',
-    triggerType: 'order',
-    status: 'draft',
-    timesRun: 2,
-    steps: [
-      { team: 'System', action: 'Detect order surge & trigger alert', status: 'pending' },
-      { team: 'Operations', action: 'Allocate additional packing staff', status: 'pending' },
-      { team: 'Fulfillment', action: 'Switch to batch processing mode', status: 'pending' },
-      { team: 'Customer Support', action: 'Prepare for increased inquiries', status: 'pending' },
-      { team: 'E-commerce', action: 'Monitor site performance & load', status: 'pending' },
-    ],
-  },
-  {
-    id: 'wf5',
-    name: 'Low Inventory Auto-Reorder',
-    trigger: 'SKU stock drops below threshold',
-    triggerType: 'inventory',
-    status: 'active',
-    lastTriggered: '5 hours ago',
-    timesRun: 14,
-    steps: [
-      { team: 'System', action: 'Detect low stock & flag SKU', status: 'completed', time: '5h ago' },
-      { team: 'Operations', action: 'Review reorder recommendation', status: 'completed', time: '4h ago' },
-      { team: 'Finance', action: 'Approve purchase order', status: 'active' },
-      { team: 'Operations', action: 'Send order to vendor', status: 'pending' },
-      { team: 'Fulfillment', action: 'Update expected delivery in system', status: 'pending' },
-    ],
-  },
-  {
-    id: 'wf6',
-    name: 'New Employee Onboarding',
-    trigger: 'New team member added to system',
-    triggerType: 'schedule',
-    status: 'completed',
-    lastTriggered: '1 week ago',
-    timesRun: 3,
-    steps: [
-      { team: 'Admin', action: 'Create OS account & assign role', status: 'completed', time: '7d ago' },
-      { team: 'System', action: 'Send welcome email & credentials', status: 'completed', time: '7d ago' },
-      { team: 'Manager', action: 'Assign to brands & projects', status: 'completed', time: '6d ago' },
-      { team: 'System', action: 'Add to relevant message channels', status: 'completed', time: '6d ago' },
-      { team: 'HR', action: 'Schedule orientation & training', status: 'completed', time: '5d ago' },
-    ],
-  },
-]
+import WorkflowCreateModal from '../components/WorkflowCreateModal'
+import FeatureShowcase from '../components/FeatureShowcase'
+import { WORKFLOWS_FEATURES } from '../data/pageFeatures'
+import { useExtended } from '../store/ExtendedContext'
 
 const triggerIcons: Record<string, string> = { product: '◆', campaign: '◉', order: '▣', inventory: '◧', schedule: '◇' }
 const triggerColors: Record<string, string> = { product: '#8b5cf6', campaign: '#ec4899', order: '#3b82f6', inventory: '#f59e0b', schedule: '#10b981' }
 
 export default function Workflows() {
-  const [expandedId, setExpandedId] = useState<string | null>('wf1')
+  const { workflows, setWorkflows } = useExtended()
+  const [expandedId, setExpandedId] = useState<string | null>(workflows[0]?.id ?? null)
   const [filterStatus, setFilterStatus] = useState<string>('all')
+  const [showCreate, setShowCreate] = useState(false)
 
   const filtered = filterStatus === 'all' ? workflows : workflows.filter((w) => w.status === filterStatus)
 
@@ -136,7 +23,7 @@ export default function Workflows() {
           <h1 className="text-2xl font-bold text-white font-sans">Automated Workflows</h1>
           <p className="text-sm text-white/40 mt-1">Cross-department automation triggered by events.</p>
         </div>
-        <button className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm rounded-xl transition-colors">+ New Workflow</button>
+        <button onClick={() => setShowCreate(true)} className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm rounded-xl transition-colors">+ New Workflow</button>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -170,7 +57,7 @@ export default function Workflows() {
         {filtered.map((wf, i) => {
           const isExpanded = expandedId === wf.id
           const completedSteps = wf.steps.filter((s) => s.status === 'completed').length
-          const progress = Math.round((completedSteps / wf.steps.length) * 100)
+          const progress = wf.steps.length ? Math.round((completedSteps / wf.steps.length) * 100) : 0
 
           return (
             <motion.div
@@ -267,6 +154,12 @@ export default function Workflows() {
           )
         })}
       </div>
+      <FeatureShowcase title="Workflows Features" features={WORKFLOWS_FEATURES} category="workflows" />
+      <WorkflowCreateModal
+        open={showCreate}
+        onClose={() => setShowCreate(false)}
+        onAdd={(wf) => setWorkflows((p) => [{ ...wf, id: wf.id || `wf_${Date.now()}_${Math.random().toString(36).slice(2, 7)}` }, ...p])}
+      />
     </div>
   )
 }

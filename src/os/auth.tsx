@@ -3,6 +3,7 @@ import type { OSUser, AuditLog } from './types'
 import { ROLE_PERMISSIONS } from './types'
 import { useData } from './store/DataContext'
 import { validateLogin } from './FirstRunSetup'
+import { validateSupabaseCredentials } from './supabase/data'
 
 interface AuthContextType {
   user: OSUser | null
@@ -10,6 +11,7 @@ interface AuthContextType {
   logout: () => void
   hasPermission: (module: string) => boolean
   isAdmin: () => boolean
+  isCEO: () => boolean
   auditLogs: AuditLog[]
   addAuditLog: (action: string, target: string) => void
 }
@@ -33,7 +35,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   })
 
   const login = useCallback(async (email: string, password: string): Promise<boolean> => {
-    if (!validateLogin(email, password)) return false
+    let valid = validateLogin(email, password)
+    if (!valid) {
+      valid = await validateSupabaseCredentials(email, password)
+    }
+    if (!valid) return false
     const foundUser = users.find((u) => u.email.toLowerCase() === email.toLowerCase())
     if (!foundUser) return false
 
@@ -69,13 +75,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const isAdmin = useCallback(() => user?.role === 'Admin', [user])
 
+  const isCEO = useCallback(() => {
+    if (!user) return false
+    const t = user.title?.toLowerCase() || ''
+    return user.role === 'Admin' && (t.includes('ceo') || t.includes('founder') || t.includes('chief executive'))
+  }, [user])
+
   const addAuditLog = useCallback((action: string, target: string) => {
     if (!user) return
     addLog({ userId: user.id, action, target, timestamp: new Date().toISOString() })
   }, [user, addLog])
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, hasPermission, isAdmin, auditLogs, addAuditLog }}>
+    <AuthContext.Provider value={{ user, login, logout, hasPermission, isAdmin, isCEO, auditLogs, addAuditLog }}>
       {children}
     </AuthContext.Provider>
   )

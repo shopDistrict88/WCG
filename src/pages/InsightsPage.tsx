@@ -19,13 +19,13 @@ const insights: Insight[] = [
   {
     title: 'Systems Beat Motivation',
     category: 'Strategy',
-    body: 'Motivation fades. It is an unreliable fuel source. What remains after the initial excitement wears off are your systems — the routines, tools, and structures you put in place to keep moving forward. I have found that the most productive periods were never about feeling inspired. They were about having a system that worked regardless of how I felt.',
+    body: 'Motivation fades. It is an unreliable fuel source. What remains after the initial excitement wears off are your systems: the routines, tools, and structures you put in place to keep moving forward. I have found that the most productive periods were never about feeling inspired. They were about having a system that worked regardless of how I felt.',
     takeaway: 'Design your environment for consistency. The system carries you when motivation cannot.',
   },
   {
     title: 'Failure Is Data, Not Identity',
     category: 'Lessons Learned',
-    body: 'Early on, I took failure personally. A failed project felt like a personal indictment. Over time, I learned to separate outcome from identity. A venture that does not work is not a statement about your worth — it is information about what the market, timing, or execution needed. The faster you can process failure as data, the faster you can iterate.',
+    body: 'Early on, I took failure personally. A failed project felt like a personal indictment. Over time, I learned to separate outcome from identity. A venture that does not work is not a statement about your worth: it is information about what the market, timing, or execution needed. The faster you can process failure as data, the faster you can iterate.',
     takeaway: 'Detach your ego from your experiments. Let results inform you, not define you.',
   },
   {
@@ -37,19 +37,19 @@ const insights: Insight[] = [
   {
     title: 'Build in Public, But Protect Your Energy',
     category: 'Mindset',
-    body: 'Sharing your process publicly accelerates learning and builds trust. But it can also drain you if you are not careful. I have learned to share selectively — to document insights without turning every moment into content. The goal is transparency, not performance.',
+    body: 'Sharing your process publicly accelerates learning and builds trust. But it can also drain you if you are not careful. I have learned to share selectively: to document insights without turning every moment into content. The goal is transparency, not performance.',
     takeaway: 'Be open about your journey, but do not let the audience dictate your pace or direction.',
   },
   {
     title: 'Simplicity Is the Ultimate Strategy',
     category: 'Building',
-    body: 'Early builders tend to overcomplicate things — too many features, too many goals, too many initiatives at once. The most effective approach I have found is radical simplicity. Do fewer things, but do them with depth and care. A simple system that works will always outperform a complex system that confuses.',
+    body: 'Early builders tend to overcomplicate things: too many features, too many goals, too many initiatives at once. The most effective approach I have found is radical simplicity. Do fewer things, but do them with depth and care. A simple system that works will always outperform a complex system that confuses.',
     takeaway: 'Complexity is not sophistication. Strip away everything that does not serve the core mission.',
   },
   {
     title: 'Your Network Compounds Like Interest',
     category: 'Growth',
-    body: 'The relationships you build early — especially the authentic ones — create opportunities you cannot predict. I have seen doors open years after an initial conversation, simply because the relationship was real. Treat your network like a long-term investment, not a transaction.',
+    body: 'The relationships you build early: especially the authentic ones: create opportunities you cannot predict. I have seen doors open years after an initial conversation, simply because the relationship was real. Treat your network like a long-term investment, not a transaction.',
     takeaway: 'Invest in genuine relationships without expectation. The returns are exponential and delayed.',
   },
   {
@@ -61,7 +61,7 @@ const insights: Insight[] = [
   {
     title: 'Document Everything',
     category: 'Building',
-    body: 'The insights you gain from building are perishable if you do not capture them. I have made it a practice to write down what I learn — not for an audience, but for my future self. These notes become the foundation for frameworks, decisions, and eventually, the knowledge you can share with others.',
+    body: 'The insights you gain from building are perishable if you do not capture them. I have made it a practice to write down what I learn: not for an audience, but for my future self. These notes become the foundation for frameworks, decisions, and eventually, the knowledge you can share with others.',
     takeaway: 'Your future self will thank you for the notes you take today. Build a knowledge system that grows with you.',
   },
 ]

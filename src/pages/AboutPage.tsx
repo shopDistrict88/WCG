@@ -5,19 +5,19 @@ import FadeIn from '../components/FadeIn'
 const philosophies = [
   {
     title: 'Creators First',
-    body: 'Everything we build starts with the creator in mind — entrepreneurs, artists, musicians, fashion designers, and innovators who deserve real support turning their ideas into something lasting.',
+    body: 'Everything we build starts with the creator in mind: entrepreneurs, artists, musicians, fashion designers, and innovators who deserve real support turning their ideas into something lasting.',
   },
   {
     title: 'Build, Don\'t Just Plan',
-    body: 'We do not wait until everything is perfect. We get in the trenches with you — building brands, launching stores, creating content, and making things happen.',
+    body: 'We do not wait until everything is perfect. We get in the trenches with you: building brands, launching stores, creating content, and making things happen.',
   },
   {
     title: 'Culture Is the Foundation',
-    body: 'Fashion, music, art, and digital culture are not side interests — they are the core of everything we do. We build at the intersection of creativity and business.',
+    body: 'Fashion, music, art, and digital culture are not side interests: they are the core of everything we do. We build at the intersection of creativity and business.',
   },
   {
     title: 'Systems Over Hustle',
-    body: 'Sustainable growth comes from building real systems — structure, strategy, and tools — not from burning out. We design businesses that can scale with intention.',
+    body: 'Sustainable growth comes from building real systems: structure, strategy, and tools: not from burning out. We design businesses that can scale with intention.',
   },
   {
     title: 'One Ecosystem, Many Dreams',
@@ -25,7 +25,7 @@ const philosophies = [
   },
   {
     title: 'Long-Term Vision',
-    body: 'We are building something meant to last. Not a quick flip, not a trend chase — a genuine ecosystem that supports creators for years to come.',
+    body: 'We are building something meant to last. Not a quick flip, not a trend chase: a genuine ecosystem that supports creators for years to come.',
   },
 ]
 
@@ -45,7 +45,7 @@ export default function AboutPage() {
       <PageHeader
         label="About"
         title="The company behind the brands."
-        subtitle="Wilson Collective Group LLC is the parent company and umbrella organization for a growing portfolio of creative brands and businesses — built to help creators, entrepreneurs, and dreamers turn their ideas into reality."
+        subtitle="Wilson Collective Group LLC is the parent company and umbrella organization for a growing portfolio of creative brands and businesses: built to help creators, entrepreneurs, and dreamers turn their ideas into reality."
       />
 
       {/* Origin Story */}
@@ -59,7 +59,7 @@ export default function AboutPage() {
               <FadeIn delay={0.1}>
                 <p>
                   Wilson Collective Group was founded by Devin Wilson in Raleigh, North Carolina.
-                  It started from a personal drive to create — not from corporate planning or
+                  It started from a personal drive to create: not from corporate planning or
                   outside funding, but from curiosity, ambition, and a deep belief that creators
                   deserve better support.
                 </p>
@@ -69,7 +69,7 @@ export default function AboutPage() {
                   What began as a series of experiments and creative projects gradually evolved
                   into something bigger: a parent company and ecosystem that houses multiple
                   brands, including District88, Velvair Studios, Canjustalllove, Divergent Studios,
-                  and more — each with its own identity, all unified under one vision.
+                  and more: each with its own identity, all unified under one vision.
                 </p>
               </FadeIn>
               <FadeIn delay={0.2}>
@@ -82,7 +82,7 @@ export default function AboutPage() {
               </FadeIn>
               <FadeIn delay={0.25}>
                 <p>
-                  This is not just a holding company. It is an active ecosystem — hands-on,
+                  This is not just a holding company. It is an active ecosystem: hands-on,
                   supportive, and built by someone who understands what it takes to start from
                   nothing and create something meaningful.
                 </p>
@@ -107,8 +107,7 @@ export default function AboutPage() {
             <div className="space-y-6 text-stone-400 leading-relaxed">
               <FadeIn delay={0.15}>
                 <p>
-                  The vision for Wilson Collective Group is to become a powerhouse for creators —
-                  a recognized ecosystem where entrepreneurs, artists, musicians, fashion
+                  The vision for Wilson Collective Group is to become a powerhouse for creators, a recognized place where entrepreneurs, artists, musicians, fashion
                   designers, and innovators can build, scale, and share their work with the
                   world. Not just our own brands, but anyone with a dream and the will to pursue it.
                 </p>
@@ -126,7 +125,7 @@ export default function AboutPage() {
                 <p>
                   Over time, WCG will continue launching new ventures, supporting emerging
                   creators, and building the tools and platforms that make entrepreneurship
-                  accessible to everyone — not just people with traditional business backgrounds.
+                  accessible to everyone: not just people with traditional business backgrounds.
                 </p>
               </FadeIn>
             </div>
@@ -176,7 +175,7 @@ export default function AboutPage() {
             </FadeIn>
             <FadeIn delay={0.15}>
               <p className="text-stone-400 leading-relaxed mb-10">
-                Wilson Collective is hands-on. We don't just talk about ideas — we roll
+                Wilson Collective is hands-on. We don't just talk about ideas: we roll
                 up our sleeves and help bring them to life. Here's what we do for our
                 brands and the people we work with.
               </p>
@@ -208,14 +207,13 @@ export default function AboutPage() {
               <div className="space-y-6 text-stone-300 leading-relaxed text-lg font-serif italic">
                 <p>
                   "I built Wilson Collective because I know what it feels like to have a
-                  million ideas and no one to help you make them real. I've been there —
-                  building from nothing, figuring it out as I go, learning everything the
+                  million ideas and no one to help you make them real. I've been there: building from nothing, figuring it out as I go, learning everything the
                   hard way.
                 </p>
                 <p>
                   This company exists to change that for other people. We help build
-                  businesses, brands, stores, content, portfolios — whatever you need.
-                  Artists, musicians, designers, entrepreneurs — if you have a dream
+                  businesses, brands, stores, content, portfolios: whatever you need.
+                  Artists, musicians, designers, entrepreneurs: if you have a dream
                   and you're willing to work for it, we want to help you get there.
                 </p>
                 <p>
@@ -225,7 +223,7 @@ export default function AboutPage() {
               </div>
             </FadeIn>
             <FadeIn delay={0.2}>
-              <p className="mt-8 text-stone-500">— Devin Wilson</p>
+              <p className="mt-8 text-stone-500">: Devin Wilson</p>
             </FadeIn>
           </div>
         </div>
@@ -242,7 +240,7 @@ export default function AboutPage() {
           <FadeIn delay={0.1}>
             <p className="text-stone-400 mb-10 max-w-lg mx-auto">
               Whether you're a creator, entrepreneur, artist, or someone with
-              an idea that won't let go — we'd love to hear from you.
+              an idea that won't let go: we'd love to hear from you.
             </p>
           </FadeIn>
           <FadeIn delay={0.2}>

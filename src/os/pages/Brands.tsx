@@ -4,14 +4,8 @@ import { motion } from 'framer-motion'
 import { useBrands } from '../context/BrandsContext'
 import { useData } from '../store/DataContext'
 import BrandCreateModal from '../components/BrandCreateModal'
-
-const brandPerformance = [
-  { id: 'divergent', name: 'Divergent Studios', revenue: 82400, metric: 'revenue', color: '#8b5cf6' },
-  { id: 'district88', name: 'District88', revenue: 0, metric: 'users', value: '24,000', color: '#3b82f6' },
-  { id: 'canjustalllove', name: 'Canjustalllove', revenue: 14200, metric: 'revenue', color: '#f59e0b' },
-  { id: 'velvair', name: 'Velvair Studios', revenue: 0, metric: 'dev', value: 'In dev', color: '#ec4899' },
-  { id: 'wcgdash', name: 'WCG Dashboard', revenue: 0, metric: 'dev', value: 'In dev', color: '#10b981' },
-]
+import BrandsFeatureShowcase from '../components/BrandsFeatureShowcase'
+import { BRANDS_FEATURE_CATEGORIES } from '../data/brandsPageFeatures'
 
 export default function Brands() {
   const { brands } = useBrands()
@@ -33,44 +27,45 @@ export default function Brands() {
           >
             <span>+</span> Create New Brand
           </button>
-          <Link to="/os/expansion" className="px-4 py-2 bg-white/[0.04] border border-white/[0.08] text-white/70 text-sm rounded-xl hover:bg-white/[0.06] transition-colors">
+          <Link to="/os/brands?tab=expansion" className="px-4 py-2 bg-white/[0.04] border border-white/[0.08] text-white/70 text-sm rounded-xl hover:bg-white/[0.06] transition-colors">
             Expansion Roadmap
           </Link>
         </div>
       </div>
 
-      {/* Performance Ranking */}
-      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="bg-white/[0.02] border border-white/[0.06] rounded-xl">
-        <div className="px-5 py-4 border-b border-white/[0.06]">
-          <h2 className="text-sm font-semibold text-white">Top Performing Brands</h2>
-          <p className="text-[10px] text-white/25 mt-0.5">Revenue, traffic, growth</p>
-        </div>
-        <div className="divide-y divide-white/[0.04]">
-          {brandPerformance.map((b, i) => {
-            const brand = brands.find((x) => x.id === b.id)
-            if (!brand) return null
-            return (
-              <div key={b.id} className="px-5 py-4 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold text-white/40" style={{ background: `${b.color}20` }}>
-                    {i + 1}
+      {/* Top Brands (from real data) */}
+      {brands.length > 0 && (
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="bg-white/[0.02] border border-white/[0.06] rounded-xl">
+          <div className="px-5 py-4 border-b border-white/[0.06]">
+            <h2 className="text-sm font-semibold text-white">Brand Overview</h2>
+            <p className="text-[10px] text-white/25 mt-0.5">Revenue, traffic, growth — connect analytics for live data</p>
+          </div>
+          <div className="divide-y divide-white/[0.04]">
+            {brands.slice(0, 8).map((brand, i) => {
+              const brandProjects = projects.filter((p) => p.brandId === brand.id)
+              return (
+                <div key={brand.id} className="px-5 py-4 flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold text-white/40" style={{ background: `${brand.color}20` }}>
+                      {i + 1}
+                    </div>
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center border border-white/10" style={{ background: `${brand.color}15` }}>
+                      <span className="text-sm font-bold" style={{ color: brand.color }}>{brand.name[0]}</span>
+                    </div>
+                    <div>
+                      <p className="text-sm font-medium text-white">{brand.name}</p>
+                      <p className="text-[10px] text-white/30">
+                        {brand.status} · {brandProjects.length} projects
+                      </p>
+                    </div>
                   </div>
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center border border-white/10" style={{ background: `${b.color}15` }}>
-                    <span className="text-sm font-bold" style={{ color: b.color }}>{b.name[0]}</span>
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium text-white">{b.name}</p>
-                    <p className="text-[10px] text-white/30">
-                      {b.metric === 'revenue' && b.revenue > 0 ? `Revenue: $${b.revenue.toLocaleString()}` : b.value || (b.metric === 'revenue' ? '—' : 'In development')}
-                    </p>
-                  </div>
+                  <Link to={`/os/brands/${brand.id}`} className="text-[10px] text-white/25 hover:text-white/50">View →</Link>
                 </div>
-                <Link to={`/os/brands/${b.id}`} className="text-[10px] text-white/25 hover:text-white/50">View →</Link>
-              </div>
-            )
-          })}
-        </div>
-      </motion.div>
+              )
+            })}
+          </div>
+        </motion.div>
+      )}
 
       {/* Brand Cards */}
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -148,6 +143,7 @@ export default function Brands() {
         })}
       </div>
 
+      <BrandsFeatureShowcase categories={BRANDS_FEATURE_CATEGORIES} />
       <BrandCreateModal open={showCreate} onClose={() => { setShowCreate(false); setCloneFromId(null) }} cloneFromId={cloneFromId || undefined} />
     </div>
   )

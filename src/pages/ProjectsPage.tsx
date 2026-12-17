@@ -15,7 +15,7 @@ const projects = [
     status: 'In Development',
     category: 'Platform',
     description:
-      'Wilson Collective Group Dashboard (WCGDASH) is a centralized hub for creators, entrepreneurs, artists, musicians, fashion designers, and innovators to manage and grow their projects, businesses, and collaborations all in one place. Its goal is to provide powerful tools — analytics, financial insights, creative resources, and community features — that make building, scaling, and sharing easier for everyone, not just traditional business owners. The dream is to become the ultimate ecosystem where all types of creators can thrive, collaborate, and turn their ideas into culture-defining work.',
+      'Wilson Collective Group Dashboard (WCGDASH) is a centralized hub for creators, entrepreneurs, artists, musicians, fashion designers, and innovators to manage and grow their projects, businesses, and collaborations all in one place. Its goal is to provide powerful tools: analytics, financial insights, creative resources, and community features: that make building, scaling, and sharing easier for everyone, not just traditional business owners. The dream is to become the ultimate ecosystem where all types of creators can thrive, collaborate, and turn their ideas into culture-defining work.',
   },
   {
     name: 'Canjustalllove',
@@ -65,7 +65,7 @@ export default function ProjectsPage() {
       <PageHeader
         label="Projects"
         title="What we're building."
-        subtitle="A growing ecosystem of ventures, experiments, and initiatives — each exploring a different question, all connected by a shared philosophy."
+        subtitle="A growing ecosystem of ventures, experiments, and initiatives: each exploring a different question, all connected by a shared philosophy."
       />
 
       {/* Projects Grid */}
@@ -114,8 +114,8 @@ export default function ProjectsPage() {
               <FadeIn delay={0.15}>
                 <p>
                   Every project at Wilson Collective begins with a question, not a business plan.
-                  We explore ideas that feel worth pursuing — ones that sit at the intersection of
-                  curiosity and purpose — and we give them space to develop at their own pace.
+                  We explore ideas that feel worth pursuing: ones that sit at the intersection of
+                  curiosity and purpose: and we give them space to develop at their own pace.
                 </p>
               </FadeIn>
               <FadeIn delay={0.2}>

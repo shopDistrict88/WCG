@@ -2,5 +2,46 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "redirects": [
+    { "source": "/about", "destination": "/company", "permanent": true },
+    { "source": "/about/founder", "destination": "/founder", "permanent": true },
+    { "source": "/projects", "destination": "/ventures", "permanent": true },
+    { "source": "/insights", "destination": "/journal", "permanent": true },
+    { "source": "/living/services", "destination": "/living/studio", "permanent": true },
+    { "source": "/entertainment/verticals", "destination": "/entertainment/system", "permanent": true },
+    { "source": "/hq", "destination": "/home", "permanent": true },
+    { "source": "/industries/sports", "destination": "/sports", "permanent": true },
+    { "source": "/industries/entertainment", "destination": "/entertainment", "permanent": true },
+    { "source": "/industries/housing", "destination": "/living", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }],
+  "headers": [
+    {
+      "source": "/portal",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/os/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/hq",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/entertainment/apply",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Cache-Control", "value": "no-store" },
+        { "key": "Referrer-Policy", "value": "same-origin" }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    }
+  ]
 }

@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { workspaces } from './data'
+import FeatureShowcase from '../components/FeatureShowcase'
+import { ROLE_WORKSPACES_FEATURES } from '../data/pageFeatures'
 
 export default function WorkspaceList() {
   return (
@@ -92,6 +94,7 @@ export default function WorkspaceList() {
           )
         })}
       </div>
+      <FeatureShowcase title="Role Workspaces Features" features={ROLE_WORKSPACES_FEATURES} category="workspaces" />
     </div>
   )
 }

@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useData } from '../store/DataContext'
+import WikiArticleModal from '../components/WikiArticleModal'
+import FeatureShowcase from '../components/FeatureShowcase'
+import { KNOWLEDGE_BASE_FEATURES } from '../data/pageFeatures'
 
 const categoryIcons: Record<string, string> = {
   Onboarding: '▣',
@@ -13,6 +16,7 @@ export default function Wiki() {
   const { wikiArticles, getUserById } = useData()
   const [selectedArticle, setSelectedArticle] = useState<string | null>(null)
   const [searchTerm, setSearchTerm] = useState('')
+  const [showCreateModal, setShowCreateModal] = useState(false)
 
   const categories = [...new Set(wikiArticles.map((a) => a.category))]
   const filtered = searchTerm
@@ -28,7 +32,7 @@ export default function Wiki() {
           <h1 className="text-2xl font-bold text-white font-sans">Knowledge Base</h1>
           <p className="text-sm text-white/40 mt-1">Internal company wiki and documentation.</p>
         </div>
-        <button className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm rounded-xl transition-colors">
+        <button onClick={() => setShowCreateModal(true)} className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm rounded-xl transition-colors">
           + New Article
         </button>
       </div>
@@ -115,6 +119,8 @@ export default function Wiki() {
           </AnimatePresence>
         </div>
       </div>
+      <FeatureShowcase title="Knowledge Base Features" features={KNOWLEDGE_BASE_FEATURES} category="wiki" />
+      <WikiArticleModal open={showCreateModal} onClose={() => setShowCreateModal(false)} />
     </div>
   )
 }

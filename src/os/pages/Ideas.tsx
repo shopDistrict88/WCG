@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useData } from '../store/DataContext'
+import IdeaSubmitModal from '../components/IdeaSubmitModal'
+import FeatureShowcase from '../components/FeatureShowcase'
+import { IDEA_LAB_FEATURES } from '../data/pageFeatures'
 
 const categoryColors: Record<string, string> = {
   Product: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
@@ -12,6 +15,7 @@ const categoryColors: Record<string, string> = {
 export default function Ideas() {
   const { ideas, setIdeas, getUserById } = useData()
   const [sortBy, setSortBy] = useState<'votes' | 'recent'>('votes')
+  const [showSubmitModal, setShowSubmitModal] = useState(false)
 
   const sorted = [...ideas].sort((a, b) =>
     sortBy === 'votes' ? b.votes - a.votes : new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
@@ -28,7 +32,7 @@ export default function Ideas() {
           <h1 className="text-2xl font-bold text-white font-sans">Idea Lab</h1>
           <p className="text-sm text-white/40 mt-1">Internal innovation hub — submit and vote on ideas.</p>
         </div>
-        <button className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm rounded-xl transition-colors">
+        <button onClick={() => setShowSubmitModal(true)} className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm rounded-xl transition-colors">
           + Submit Idea
         </button>
       </div>
@@ -105,6 +109,8 @@ export default function Ideas() {
           )
         })}
       </div>
+      <FeatureShowcase title="Idea Lab Features" features={IDEA_LAB_FEATURES} category="ideas" />
+      <IdeaSubmitModal open={showSubmitModal} onClose={() => setShowSubmitModal(false)} />
     </div>
   )
 }

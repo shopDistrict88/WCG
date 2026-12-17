@@ -1,7 +1,11 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import SeoHead from '../components/wcg/SeoHead'
 import PageHeader from '../components/PageHeader'
 import FadeIn from '../components/FadeIn'
+import { getCorePageSeo } from '../seo/pages'
+
+const seo = getCorePageSeo('careers')
 
 interface Role {
   title: string
@@ -161,7 +165,7 @@ const values = [
   },
   {
     title: 'Professionalism',
-    description: 'Every interaction — with teammates, customers, and partners — reflects the standard we hold ourselves to.',
+    description: 'Every interaction: with teammates, customers, and partners: reflects the standard we hold ourselves to.',
   },
   {
     title: 'Collaboration',
@@ -232,7 +236,7 @@ function CareerApplicationForm() {
     try {
       const payload = {
         access_key: WEB3FORMS_KEY,
-        subject: `Career Application — ${form.positionApplying} — ${form.firstName} ${form.lastName}`,
+        subject: `Career Application: ${form.positionApplying}: ${form.firstName} ${form.lastName}`,
         from_name: `${form.firstName} ${form.lastName}`,
         replyto: form.email,
 
@@ -520,7 +524,7 @@ function CareerApplicationForm() {
               </label>
               <select required value={form.multiBrandComfort} onChange={(e) => update('multiBrandComfort', e.target.value)} className={selectClass}>
                 <option value="" className="bg-stone-900">Select</option>
-                <option value="Yes, absolutely" className="bg-stone-900">Yes, absolutely — I thrive in that environment</option>
+                <option value="Yes, absolutely" className="bg-stone-900">Yes, absolutely: I thrive in that environment</option>
                 <option value="Yes, willing to learn" className="bg-stone-900">Yes, I'm willing to learn and adapt</option>
                 <option value="Prefer one focus" className="bg-stone-900">I'd prefer to focus on one brand but I'm open</option>
                 <option value="Need more info" className="bg-stone-900">I'd need more information before deciding</option>
@@ -530,11 +534,11 @@ function CareerApplicationForm() {
               <label className={labelClass}>How would you describe your work style? *</label>
               <select required value={form.workStyle} onChange={(e) => update('workStyle', e.target.value)} className={selectClass}>
                 <option value="" className="bg-stone-900">Select</option>
-                <option value="Self-starter" className="bg-stone-900">Self-starter — I take initiative without being told</option>
-                <option value="Collaborative" className="bg-stone-900">Collaborative — I do my best work with a team</option>
-                <option value="Structured" className="bg-stone-900">Structured — I like clear tasks and deadlines</option>
-                <option value="Flexible" className="bg-stone-900">Flexible — I adapt to whatever the situation needs</option>
-                <option value="Creative-driven" className="bg-stone-900">Creative-driven — I need creative freedom to perform</option>
+                <option value="Self-starter" className="bg-stone-900">Self-starter: I take initiative without being told</option>
+                <option value="Collaborative" className="bg-stone-900">Collaborative: I do my best work with a team</option>
+                <option value="Structured" className="bg-stone-900">Structured: I like clear tasks and deadlines</option>
+                <option value="Flexible" className="bg-stone-900">Flexible: I adapt to whatever the situation needs</option>
+                <option value="Creative-driven" className="bg-stone-900">Creative-driven: I need creative freedom to perform</option>
               </select>
             </div>
           </div>
@@ -634,7 +638,7 @@ function CareerApplicationForm() {
               {submitting ? 'Submitting...' : 'Submit Application'}
             </button>
             <a
-              href="mailto:info@wilsoncollectivegroup.com?subject=Career Inquiry — Wilson Collective Group"
+              href="mailto:support@wilsoncollectivegroup.com?subject=Career Inquiry: Wilson Collective Group"
               className="px-12 py-4 border border-stone-700 text-stone-300 text-sm font-medium tracking-wide hover:border-stone-400 hover:text-stone-100 transition-all duration-300 text-center"
             >
               Or Email Directly
@@ -642,8 +646,8 @@ function CareerApplicationForm() {
           </div>
           <p className="mt-4 text-xs text-stone-600">
             You can also send your resume directly to{' '}
-            <a href="mailto:info@wilsoncollectivegroup.com" className="text-stone-400 hover:text-accent transition-colors underline underline-offset-4 decoration-stone-700">
-              info@wilsoncollectivegroup.com
+            <a href="mailto:support@wilsoncollectivegroup.com" className="text-stone-400 hover:text-accent transition-colors underline underline-offset-4 decoration-stone-700">
+              support@wilsoncollectivegroup.com
             </a>
           </p>
         </div>
@@ -655,10 +659,17 @@ function CareerApplicationForm() {
 export default function CareersPage() {
   return (
     <>
+      <SeoHead
+        title={seo.seoTitle}
+        description={seo.seoDescription}
+        path={seo.path}
+        titleAsIs
+      />
+
       <PageHeader
         label="Careers"
-        title="Join the Wilson Collective Group LLC Team."
-        subtitle="We are building something bigger than any single brand. If you're talented, creative, and ready to work across a multi-brand ecosystem — we want to hear from you."
+        title={seo.h1}
+        subtitle="We are building something bigger than any single brand. If you're talented, creative, and ready to work across a multi-brand ecosystem: we want to hear from you."
       />
 
       {/* Intro */}
@@ -740,7 +751,7 @@ export default function CareersPage() {
           <FadeIn delay={0.15}>
             <p className="text-stone-400 leading-relaxed max-w-2xl mb-14">
               Each role supports the entire Wilson Collective Group ecosystem. You won't
-              just work on one brand — you'll contribute across multiple projects, studios,
+              just work on one brand: you'll contribute across multiple projects, studios,
               and initiatives. Below are the positions we're currently looking to fill.
             </p>
           </FadeIn>
@@ -828,7 +839,7 @@ export default function CareersPage() {
                 Working here means being part of a multi-brand creative ecosystem.
                 You'll collaborate across studios, contribute to launches for different
                 brands, and help shape the direction of an entire portfolio of ventures.
-                We don't just want employees — we want people who think like builders,
+                We don't just want employees: we want people who think like builders,
                 who adapt, who care about the work, and who are ready to grow alongside
                 something real.
               </p>

@@ -13,6 +13,7 @@ dist-ssr
 *.local
 .env
 .env.local
+/env
 
 # Old/nested project folders
 wcg-site/

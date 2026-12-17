@@ -2,6 +2,8 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../auth'
 import { useData } from '../store/DataContext'
+import FeatureShowcase from '../components/FeatureShowcase'
+import { MISSION_CONTROL_FEATURES } from '../data/pageFeatures'
 
 const fadeUp = { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 } }
 
@@ -290,7 +292,7 @@ function DesignerDashboard() {
           ]} />
           <QuickTools tools={[
             { label: 'Creative Studio', icon: '✦', to: '/os/creative' },
-            { label: 'Asset Vault', icon: '◧', to: '/os/vault' },
+            { label: 'Asset Vault', icon: '◧', to: '/os/creative?tab=vault' },
             { label: 'Brand Guides', icon: '◆', to: '/os/workspaces/content' },
             { label: 'Upload Media', icon: '◐', to: '/os/workspaces/content' },
           ]} />
@@ -386,7 +388,86 @@ function ModeratorDashboard() {
   )
 }
 
-// ─── DEFAULT / ADMIN ──────────────────────────────────────────────
+// ─── EMPLOYEE (non-CEO) ──────────────────────────────────────────────
+function EmployeeDashboard() {
+  const { user, activeTasks, activeProjects, activeCampaigns, brands, announcements, projects, tasks, getUserById } = useRoleData()
+  const stats = [
+    { label: 'Active Projects', value: activeProjects.length, color: 'bg-blue-500/10 border border-blue-500/20' },
+    { label: 'My Tasks', value: activeTasks.length, color: 'bg-purple-500/10 border border-purple-500/20' },
+    { label: 'Active Campaigns', value: activeCampaigns.length, color: 'bg-emerald-500/10 border border-emerald-500/20' },
+    { label: 'Brands', value: brands.length, color: 'bg-pink-500/10 border border-pink-500/20' },
+  ]
+  return (
+    <div className="space-y-6 max-w-7xl">
+      <RoleGreeting title="Your Workspace" subtitle={`Welcome back, ${user?.name?.split(' ')[0]}. Here's what's happening.`} />
+      <motion.div {...fadeUp} className="bg-blue-500/5 border border-blue-500/20 rounded-xl px-4 py-2.5 text-xs text-blue-400/80">
+        Financial data (payments, revenue, budgets) is restricted to leadership.
+      </motion.div>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        {stats.map((s, i) => <StatCard key={s.label} {...s} delay={i * 0.03} />)}
+      </div>
+      <div className="grid lg:grid-cols-3 gap-4">
+        <div className="lg:col-span-2 space-y-4">
+          <motion.div {...fadeUp} transition={{ delay: 0.1 }} className="bg-white/[0.02] border border-white/[0.06] rounded-xl">
+            <div className="px-5 py-4 border-b border-white/[0.06]"><h2 className="text-sm font-semibold text-white">Announcements</h2></div>
+            <div className="divide-y divide-white/[0.04]">
+              {announcements.length === 0 ? (
+                <div className="px-5 py-8 text-center text-xs text-white/30">No announcements yet</div>
+              ) : announcements.map((a) => {
+                const author = getUserById(a.authorId)
+                return (
+                  <div key={a.id} className="px-5 py-4">
+                    <div className="flex items-center gap-2">
+                      {a.priority === 'Urgent' && <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />}
+                      {a.priority === 'Important' && <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />}
+                      <h3 className="text-sm font-medium text-white">{a.title}</h3>
+                    </div>
+                    <p className="text-xs text-white/40 mt-1">{a.content}</p>
+                    <p className="text-[10px] text-white/25 mt-2">{author?.name} · {a.date}</p>
+                  </div>
+                )
+              })}
+            </div>
+          </motion.div>
+          <motion.div {...fadeUp} transition={{ delay: 0.15 }} className="bg-white/[0.02] border border-white/[0.06] rounded-xl">
+            <div className="px-5 py-4 border-b border-white/[0.06]"><h2 className="text-sm font-semibold text-white">Brand Status</h2></div>
+            <div className="divide-y divide-white/[0.04]">
+              {brands.length === 0 ? (
+                <div className="px-5 py-8 text-center text-xs text-white/30">No brands yet</div>
+              ) : brands.map((b) => {
+                const bp = projects.filter((p) => p.brandId === b.id)
+                const bt = tasks.filter((t) => bp.some((p) => p.id === t.projectId))
+                const done = bt.filter((t) => t.status === 'Completed').length
+                return (
+                  <div key={b.id} className="px-5 py-3 flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-lg flex items-center justify-center border border-white/10" style={{ background: `${b.color}20` }}><span className="text-xs font-bold" style={{ color: b.color }}>{b.name[0]}</span></div>
+                      <div><p className="text-sm text-white">{b.name}</p><p className="text-[10px] text-white/25">{bp.length} projects · {done}/{bt.length} tasks</p></div>
+                    </div>
+                    <Link to={`/os/brands/${b.id}`} className="text-[10px] text-white/25 hover:text-white/50 transition-colors">View →</Link>
+                  </div>
+                )
+              })}
+            </div>
+          </motion.div>
+        </div>
+        <div className="space-y-4">
+          <TaskList taskItems={activeTasks} title="My Tasks" />
+          <QuickTools tools={[
+            { label: 'Projects', icon: '▣', to: '/os/projects' },
+            { label: 'Campaigns', icon: '◉', to: '/os/campaigns' },
+            { label: 'Creative Studio', icon: '✦', to: '/os/creative' },
+            { label: 'Knowledge Base', icon: '▤', to: '/os/wiki' },
+            { label: 'Messages', icon: '◫', to: '/os/messages' },
+          ]} />
+        </div>
+      </div>
+      <FeatureShowcase title="Dashboard Features" features={MISSION_CONTROL_FEATURES} category="dashboard" />
+    </div>
+  )
+}
+
+// ─── DEFAULT / ADMIN (CEO) ──────────────────────────────────────────────
 function AdminDashboard() {
   const { user, activeTasks, activeProjects, activeCampaigns, brands, announcements, projects, tasks, users, getUserById } = useRoleData()
   const stats = [
@@ -454,24 +535,28 @@ function AdminDashboard() {
             { label: 'CEO Panel', icon: '⬡', to: '/os/admin' },
             { label: 'Company Map', icon: '◈', to: '/os/map' },
             { label: 'Workflows', icon: '✦', to: '/os/workflows' },
-            { label: 'Analytics', icon: '▥', to: '/os/analytics' },
+            { label: 'Analytics', icon: '▥', to: '/os/intelligence?tab=analytics' },
             { label: 'All Workspaces', icon: '⊞', to: '/os/workspaces' },
             { label: 'Drops', icon: '◉', to: '/os/drops' },
           ]} />
         </div>
       </div>
+      <FeatureShowcase title="Dashboard Features" features={MISSION_CONTROL_FEATURES} category="dashboard" />
     </div>
   )
 }
 
 // ─── MAIN DASHBOARD ──────────────────────────────────────────────
 export default function Dashboard() {
-  const { user } = useAuth()
+  const { user, isCEO } = useAuth()
   const role = user?.role
   const title = user?.title?.toLowerCase() || ''
 
+  // Non-CEO employees get a restricted dashboard (no money, payments, budgets)
+  if (!isCEO()) return <EmployeeDashboard />
+
   if (title.includes('operations')) return <OperationsDashboard />
-  if (title.includes('marketing') || role === 'Manager' && title.includes('marketing')) return <MarketingDashboard />
+  if (title.includes('marketing') || (role === 'Manager' && title.includes('marketing'))) return <MarketingDashboard />
   if (role === 'Designer') return <DesignerDashboard />
   if (role === 'Developer') return <DeveloperDashboard />
   if (role === 'Moderator') return <ModeratorDashboard />

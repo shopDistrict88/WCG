@@ -1,3 +1,4 @@
+import bcrypt from 'bcryptjs'
 import { supabase } from './client'
 import type {
   OSUser,
@@ -245,6 +246,17 @@ const fromDbAuditLog = (r: Record<string, unknown>) => ({
   target: r.target,
   timestamp: r.timestamp,
 } as AuditLog)
+
+export async function validateSupabaseCredentials(email: string, password: string): Promise<boolean> {
+  if (!supabase) return false
+  const { data, error } = await supabase
+    .from('auth_credentials')
+    .select('password_hash')
+    .eq('email', email.toLowerCase())
+    .maybeSingle()
+  if (error || !data?.password_hash) return false
+  return bcrypt.compare(password, data.password_hash)
+}
 
 export async function fetchAllFromSupabase(): Promise<{
   users: OSUser[]

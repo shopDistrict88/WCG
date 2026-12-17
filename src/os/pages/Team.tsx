@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useData } from '../store/DataContext'
+import FeatureShowcase from '../components/FeatureShowcase'
+import { TEAM_FEATURES } from '../data/pageFeatures'
 
 const roleColors: Record<string, string> = {
   Admin: 'bg-red-500/10 text-red-400 border-red-500/20',
@@ -381,6 +383,7 @@ export default function Team() {
           </div>
         </>
       )}
+      <FeatureShowcase title="Team Features" features={TEAM_FEATURES} category="team" />
     </div>
   )
 }

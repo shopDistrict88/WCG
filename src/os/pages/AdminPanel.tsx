@@ -1,8 +1,16 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useAuth } from '../auth'
 import { useData } from '../store/DataContext'
+import BrandAddModal from '../components/BrandAddModal'
+import FeatureShowcase from '../components/FeatureShowcase'
+import { CEO_PANEL_FEATURES } from '../data/pageFeatures'
+import ProjectCreateModal from '../components/ProjectCreateModal'
+import UserInviteModal from '../components/UserInviteModal'
+import CampaignCreateModal from '../components/CampaignCreateModal'
 
 export default function AdminPanel() {
+  const [quickAction, setQuickAction] = useState<'brand' | 'project' | 'user' | 'campaign' | null>(null)
   const { isAdmin, auditLogs } = useAuth()
   const { users, brands, projects, tasks, campaigns, getUserById } = useData()
 
@@ -195,21 +203,27 @@ export default function AdminPanel() {
         <h3 className="text-sm font-semibold text-white mb-4">Quick Actions</h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {[
-            { label: 'Add New Brand', icon: '◈' },
-            { label: 'Create Project', icon: '▣' },
-            { label: 'Invite Team Member', icon: '◎' },
-            { label: 'Launch Campaign', icon: '◉' },
-          ].map((action) => (
+            { label: 'Add New Brand', icon: '◈', action: 'brand' as const },
+            { label: 'Create Project', icon: '▣', action: 'project' as const },
+            { label: 'Invite Team Member', icon: '◎', action: 'user' as const },
+            { label: 'Launch Campaign', icon: '◉', action: 'campaign' as const },
+          ].map((a) => (
             <button
-              key={action.label}
+              key={a.label}
+              onClick={() => setQuickAction(a.action)}
               className="bg-white/[0.03] border border-white/[0.06] rounded-xl p-4 text-center hover:bg-white/[0.06] hover:border-white/[0.1] transition-all group"
             >
-              <span className="text-xl text-white/10 group-hover:text-white/20 transition-colors block mb-2">{action.icon}</span>
-              <span className="text-xs text-white/40 group-hover:text-white/60 transition-colors">{action.label}</span>
+              <span className="text-xl text-white/10 group-hover:text-white/20 transition-colors block mb-2">{a.icon}</span>
+              <span className="text-xs text-white/40 group-hover:text-white/60 transition-colors">{a.label}</span>
             </button>
           ))}
         </div>
       </motion.div>
+      <FeatureShowcase title="CEO Panel Features" features={CEO_PANEL_FEATURES} category="admin" />
+      <BrandAddModal open={quickAction === 'brand'} onClose={() => setQuickAction(null)} />
+      <ProjectCreateModal open={quickAction === 'project'} onClose={() => setQuickAction(null)} />
+      <UserInviteModal open={quickAction === 'user'} onClose={() => setQuickAction(null)} />
+      <CampaignCreateModal open={quickAction === 'campaign'} onClose={() => setQuickAction(null)} />
     </div>
   )
 }

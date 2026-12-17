@@ -1,6 +1,67 @@
 @import "tailwindcss";
 
+/* ─────────────────────────────────────────────────────────
+   WCG Corporate Design System: Active Institutional Archive
+   Public site tokens. OS routes use separate dark styling.
+   ───────────────────────────────────────────────────────── */
+
 @theme {
+  /* Paper & neutral palette */
+  --color-paper: #fafaf8;
+  --color-paper-warm: #f5f2ed;
+  --color-mineral: #e8e6e1;
+  --color-mineral-dark: #c9c6bf;
+  --color-charcoal: #2a2a28;
+  --color-ink: #1a1a18;
+  --color-muted: #6b6b66;
+  --color-muted-light: #94948e;
+
+  /* Single institutional accent: Archive Blue */
+  --color-accent: #2d4a6f;
+  --color-accent-muted: #4a6280;
+  --color-accent-subtle: #e8edf3;
+
+  /* Status colors */
+  --color-status-active: #2d5a3d;
+  --color-status-production: #9a6b2e;
+  --color-status-development: #2d4a6f;
+  --color-status-research: #6b5a2d;
+  --color-status-paused: #6b6b66;
+  --color-status-archived: #94948e;
+
+  /* Typography */
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", monospace;
+
+  /* Type scale */
+  --text-display: clamp(2.25rem, 4vw + 1rem, 3.75rem);
+  --text-title: clamp(1.75rem, 2vw + 1rem, 2.5rem);
+  --text-heading: clamp(1.25rem, 1vw + 0.75rem, 1.5rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-caption: 0.75rem;
+  --text-meta: 0.6875rem;
+
+  /* Spacing tokens */
+  --space-section: clamp(4rem, 8vw, 7rem);
+  --space-block: clamp(2rem, 4vw, 3.5rem);
+  --space-element: clamp(1rem, 2vw, 1.5rem);
+  --space-inline: clamp(1rem, 3vw, 2rem);
+
+  /* Grid */
+  --grid-columns: 12;
+  --grid-gap: 1.5rem;
+  --content-max: 72rem;
+  --reading-max: 42rem;
+
+  /* Motion */
+  --motion-fast: 150ms;
+  --motion-base: 250ms;
+  --motion-slow: 400ms;
+  --ease-out: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  /* Legacy stone tokens preserved for OS routes */
   --color-stone-950: #0c0a09;
   --color-stone-900: #1c1917;
   --color-stone-800: #292524;
@@ -12,13 +73,6 @@
   --color-stone-200: #e7e5e3;
   --color-stone-100: #f5f5f4;
   --color-stone-50: #fafaf9;
-  --color-warm: #f8f6f3;
-  --color-accent: #b8977e;
-  --color-accent-light: #d4c4b0;
-
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-mono: "JetBrains Mono", monospace;
 }
 
 @layer base {
@@ -26,32 +80,340 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 
+  /* Public site base */
   body {
-    @apply bg-stone-950 text-stone-300 font-sans leading-relaxed;
+    @apply bg-paper text-charcoal font-sans leading-relaxed;
+    overflow-x: hidden;
+  }
+
+  /* OS routes retain dark theme */
+  [data-os] body,
+  body:has([data-os]) {
+    @apply bg-stone-950 text-stone-300;
   }
 
   ::selection {
-    @apply bg-accent/20 text-stone-100;
+    @apply bg-accent-subtle text-ink;
   }
 
   h1, h2, h3, h4 {
-    @apply text-stone-100 font-serif;
+    @apply text-ink font-display;
   }
 
   a {
-    @apply transition-colors duration-300;
+    transition: color var(--motion-base) var(--ease-out);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
 @layer components {
+  /* Layout */
+  .wcg-container {
+    @apply max-w-[var(--content-max)] mx-auto px-[var(--space-inline)];
+  }
+
+  .wcg-reading {
+    @apply max-w-[var(--reading-max)];
+  }
+
+  .journal-reading {
+    max-width: 48rem;
+  }
+
+  .journal-hero-frame {
+    height: clamp(12rem, 28vw, 20rem);
+    background: var(--color-ink);
+    position: relative;
+  }
+
+  .journal-hero-frame::after {
+    content: '';
+    position: absolute;
+    inset: 1.25rem;
+    border: 1px solid rgb(250 250 248 / 0.18);
+  }
+
+  .journal-hero-frame[data-category='music'],
+  .journal-hero-frame[data-category='entertainment'] {
+    background: var(--color-charcoal);
+  }
+
+  .journal-hero-frame[data-category='founder-notes'],
+  .journal-hero-frame[data-category='essay'] {
+    background: var(--color-paper-warm);
+  }
+
+  .journal-hero-frame[data-category='founder-notes']::after,
+  .journal-hero-frame[data-category='essay']::after {
+    border-color: rgb(26 26 24 / 0.16);
+  }
+
+  .journal-entry-card:first-child {
+    border-top-width: 0;
+  }
+
+  .wcg-section {
+    padding-block: var(--space-section);
+  }
+
+  .wcg-section-tight {
+    padding-block: var(--space-block);
+  }
+
+  /* Grid */
+  .wcg-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), 1fr);
+    gap: var(--grid-gap);
+  }
+
+  /* Rules */
+  .wcg-rule {
+    @apply w-full h-px bg-mineral;
+  }
+
+  .wcg-rule-accent {
+    @apply w-12 h-px bg-accent;
+  }
+
+  /* Typography utilities */
+  .wcg-display {
+    font-size: var(--text-display);
+    @apply font-display leading-[1.08] tracking-[-0.02em] text-ink;
+  }
+
+  .wcg-title {
+    font-size: var(--text-title);
+    @apply font-display leading-[1.15] text-ink;
+  }
+
+  .wcg-heading {
+    font-size: var(--text-heading);
+    @apply font-display leading-snug text-ink;
+  }
+
+  .wcg-body {
+    font-size: var(--text-body);
+    @apply leading-[1.7] text-charcoal;
+  }
+
+  .wcg-meta {
+    font-size: var(--text-meta);
+    @apply font-mono uppercase tracking-[0.12em] text-muted;
+  }
+
+  .wcg-caption {
+    font-size: var(--text-caption);
+    @apply text-muted leading-relaxed;
+  }
+
+  /* Metadata blocks */
+  .wcg-record-header {
+    @apply border-b border-mineral pb-6 mb-8;
+  }
+
+  .wcg-metadata-row {
+    @apply flex flex-wrap gap-x-6 gap-y-2 font-mono text-meta uppercase tracking-[0.1em] text-muted;
+  }
+
+  /* Status badges */
+  .wcg-status {
+    @apply inline-flex items-center gap-1.5 font-mono text-meta uppercase tracking-[0.1em] px-2 py-0.5 border;
+  }
+
+  .wcg-status--active {
+    @apply border-status-active text-status-active bg-status-active/5;
+  }
+
+  .wcg-status--in-production {
+    @apply border-status-production text-status-production bg-status-production/5;
+  }
+
+  .wcg-status--in-development {
+    @apply border-status-development text-status-development bg-accent-subtle;
+  }
+
+  .wcg-status--research {
+    @apply border-status-research text-status-research;
+  }
+
+  .wcg-status--paused,
+  .wcg-status--archived {
+    @apply border-muted text-muted;
+  }
+
+  .wcg-status-dot {
+    @apply w-1.5 h-1.5 rounded-full bg-status-production shrink-0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wcg-status--in-production .wcg-status-dot {
+      animation: wcg-status-pulse 2.4s ease-in-out infinite;
+    }
+  }
+
+  @keyframes wcg-status-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  /* Buttons */
+  .wcg-btn {
+    @apply inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium tracking-wide transition-colors;
+    transition-duration: var(--motion-base);
+  }
+
+  .wcg-btn-primary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium tracking-wide transition-colors bg-ink text-paper hover:bg-charcoal;
+    transition-duration: var(--motion-base);
+  }
+
+  .wcg-btn-secondary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium tracking-wide transition-colors border border-mineral-dark text-charcoal hover:border-accent hover:text-accent;
+    transition-duration: var(--motion-base);
+  }
+
+  .wcg-btn-ghost {
+    @apply inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium tracking-wide transition-colors text-muted hover:text-ink;
+    transition-duration: var(--motion-base);
+  }
+
+  .wcg-nav-link {
+    position: relative;
+    font-size: var(--text-caption);
+    letter-spacing: 0.06em;
+    color: var(--color-muted);
+    transition: color var(--motion-fast) var(--ease-out);
+  }
+
+  .wcg-nav-link:hover {
+    color: var(--color-ink);
+  }
+
+  .wcg-nav-link--active {
+    color: var(--color-ink);
+  }
+
+  .wcg-nav-link--active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.45rem;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .wcg-nav-mobile {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 8vw, 3rem);
+    line-height: 1.15;
+    padding-block: 0.55rem;
+    transition: color var(--motion-fast) var(--ease-out);
+  }
+
+  .wcg-mega {
+    border-top: 1px solid var(--color-mineral);
+    background: var(--color-paper);
+  }
+
+  .wcg-anchor {
+    scroll-margin-top: 4.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wcg-nav-link,
+    .wcg-nav-mobile {
+      transition: none;
+    }
+  }
+
+  .wcg-link-subtle {
+    @apply text-charcoal underline-offset-4 hover:text-accent hover:underline;
+  }
+
+  /* Focus states */
+  .wcg-focus:focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  /* Skip link: visible on keyboard focus only */
+  .wcg-skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-ink focus:text-paper focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:outline-2 focus:outline-offset-2 focus:outline-accent;
+  }
+
+  /* Placeholder media */
+  .wcg-placeholder {
+    @apply bg-paper-warm border border-mineral flex items-center justify-center text-caption text-muted font-mono uppercase tracking-wider;
+  }
+
+  /* Index table rows */
+  .wcg-index-row {
+    @apply grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 py-4 border-b border-mineral items-baseline;
+  }
+
+  .wcg-index-row:hover {
+    @apply bg-paper-warm;
+  }
+
+  /* Rejected-input feedback (Entertainment access gate) */
+  @media (prefers-reduced-motion: no-preference) {
+    .wcg-deny-shake {
+      animation: wcg-deny 320ms var(--ease-out) 1;
+    }
+  }
+
+  @keyframes wcg-deny {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    20% {
+      transform: translateX(-5px);
+    }
+    50% {
+      transform: translateX(4px);
+    }
+    80% {
+      transform: translateX(-2px);
+    }
+  }
+
+  /* Intake progress rail */
+  .wcg-progress-rail {
+    @apply w-full h-px bg-mineral relative overflow-hidden;
+  }
+
+  .wcg-progress-fill {
+    @apply absolute inset-y-0 left-0 bg-ink;
+    transition: width var(--motion-slow) var(--ease-out);
+  }
+
+  /* Legacy public classes (backward compat during migration) */
   .page-container {
-    @apply max-w-5xl mx-auto px-6 md:px-8;
+    @apply max-w-[var(--content-max)] mx-auto px-[var(--space-inline)];
   }
 
   .section-spacing {
-    @apply py-24 md:py-32;
+    padding-block: var(--space-section);
   }
 
   .text-balance {
@@ -59,10 +421,77 @@
   }
 
   .divider {
-    @apply w-16 h-px bg-stone-700 my-12;
+    @apply w-12 h-px bg-accent my-8;
   }
 
   .divider-wide {
-    @apply w-full h-px bg-stone-800 my-16;
+    @apply w-full h-px bg-mineral my-12;
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0);
+  }
+
+  /* OS-specific overrides */
+  [data-os] main,
+  [data-os] aside nav {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  [data-os] main.pb-bottom-nav {
+    padding-bottom: max(6rem, calc(6rem + env(safe-area-inset-bottom, 0px)));
+  }
+
+  @media (min-width: 1024px) {
+    [data-os] main.pb-bottom-nav {
+      padding-bottom: 1.5rem;
+    }
+  }
+
+  [data-os] select,
+  .bg-zinc-900 select {
+    @apply bg-white text-zinc-900;
+  }
+
+  [data-os] select option,
+  .bg-zinc-900 select option {
+    @apply bg-white text-zinc-900;
+  }
+
+  /* Journal print layout */
+  @media print {
+    header,
+    footer,
+    nav {
+      display: none !important;
+    }
+
+    .journal-article {
+      max-width: none;
+      padding: 0;
+    }
+
+    .journal-article-body {
+      font-size: 11pt;
+      line-height: 1.5;
+      color: #000;
+    }
+
+    .journal-article-body h2 {
+      page-break-after: avoid;
+    }
+
+    .journal-article-body p {
+      orphans: 3;
+      widows: 3;
+    }
+
+    a[href^='/journal/']::after {
+      content: none;
+    }
   }
 }

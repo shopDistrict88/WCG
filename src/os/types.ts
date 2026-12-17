@@ -138,11 +138,97 @@ export interface ModerationItem {
   content: string
 }
 
+// ═══════════════════════════════════════════════════════════════
+// Operations Core (CRM, Orders, Invoicing, Fulfillment)
+// ═══════════════════════════════════════════════════════════════
+export type ClientStatus = 'Lead' | 'Prospect' | 'Active' | 'VIP' | 'Inactive'
+export type OrderType = 'service' | 'physical' | 'digital'
+export type OrderStatus = 'New' | 'Approved' | 'In Progress' | 'Review' | 'Delivered' | 'Completed'
+export type InvoiceStatus = 'Draft' | 'Sent' | 'Partial' | 'Paid' | 'Overdue'
+
+export interface Client {
+  id: string
+  name: string
+  email: string
+  company: string
+  phone: string
+  socialLinks: Record<string, string>
+  brandId: string
+  status: ClientStatus
+  accountManagerId: string
+  ltv: number
+  clientScore: number
+  experienceScore: number
+  atRisk: boolean
+  notes: string
+  createdAt: string
+  updatedAt: string
+}
+
+export interface Order {
+  id: string
+  orderNumber: string
+  clientId: string
+  type: OrderType
+  title: string
+  description: string
+  status: OrderStatus
+  price: number
+  depositPaid: number
+  deadline: string
+  brandId: string
+  projectId: string
+  assignedTeam: string[]
+  priority: 'rush' | 'normal' | 'low'
+  profitability: number
+  serviceTemplateId: string
+  createdAt: string
+  updatedAt: string
+}
+
+export interface OrderTask {
+  id: string
+  orderId: string
+  title: string
+  status: string
+  assigneeId: string
+  dueDate: string
+  sortOrder: number
+}
+
+export interface Invoice {
+  id: string
+  invoiceNumber: string
+  orderId: string
+  clientId: string
+  amount: number
+  depositAmount: number
+  status: InvoiceStatus
+  dueDate: string
+  paidAt: string
+  paymentMethod: string
+  isRecurring: boolean
+  createdAt: string
+}
+
+export interface ServiceTemplate {
+  id: string
+  name: string
+  description: string
+  defaultTasks: { title: string }[]
+}
+
 export const ROLE_PERMISSIONS: Record<UserRole, string[]> = {
   Admin: ['*'],
-  Manager: ['dashboard', 'brands', 'projects', 'tasks', 'creative', 'campaigns', 'photoshoots', 'vault', 'team', 'ideas', 'wiki', 'messages', 'analytics'],
-  Developer: ['dashboard', 'projects', 'tasks', 'creative', 'vault', 'ideas', 'wiki', 'messages'],
-  Designer: ['dashboard', 'projects', 'tasks', 'creative', 'vault', 'ideas', 'wiki', 'messages', 'photoshoots'],
-  Moderator: ['dashboard', 'tasks', 'moderation', 'messages', 'wiki'],
-  Contributor: ['dashboard', 'tasks', 'ideas', 'messages', 'wiki'],
+  Manager: [
+    'dashboard', 'brands', 'projects', 'tasks', 'creative', 'campaigns', 'photoshoots', 'vault', 'team',
+    'ideas', 'wiki', 'messages', 'analytics',
+    'idea-management', 'creative-decisions', 'brand-identity', 'risk', 'products', 'quality',
+    'academy', 'services', 'inspiration', 'notes', 'hub',
+    'operations', 'clients', 'orders', 'invoicing', 'fulfillment', 'client-portal',
+  ],
+  Developer: ['dashboard', 'projects', 'tasks', 'creative', 'vault', 'ideas', 'wiki', 'messages', 'products', 'notes', 'hub', 'operations', 'orders', 'fulfillment'],
+  Designer: ['dashboard', 'projects', 'tasks', 'creative', 'vault', 'ideas', 'wiki', 'messages', 'photoshoots', 'creative-decisions', 'brand-identity', 'inspiration', 'notes', 'hub', 'operations', 'orders', 'fulfillment'],
+  Moderator: ['dashboard', 'tasks', 'moderation', 'messages', 'wiki', 'risk', 'notes', 'hub', 'operations', 'clients', 'orders'],
+  Contributor: ['dashboard', 'tasks', 'ideas', 'messages', 'wiki', 'inspiration', 'notes', 'hub', 'operations', 'orders'],
 }

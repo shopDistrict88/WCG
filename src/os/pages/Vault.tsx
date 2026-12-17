@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useData } from '../store/DataContext'
+import AssetUploadModal from '../components/AssetUploadModal'
+import FeatureShowcase from '../components/FeatureShowcase'
+import { ASSET_VAULT_FEATURES } from '../data/pageFeatures'
 
 const typeIcons: Record<string, string> = {
   Logo: '◆',
@@ -23,9 +26,10 @@ const typeColors: Record<string, string> = {
 }
 
 export default function Vault() {
-  const { assets, brands, getUserById } = useData()
+  const { assets, brands, getUserById, deleteAsset } = useData()
   const [filter, setFilter] = useState<string>('all')
   const [brandFilter, setBrandFilter] = useState<string>('all')
+  const [showUpload, setShowUpload] = useState(false)
   const types = ['all', 'Logo', 'Font', 'Mockup', 'Photo', 'Video', 'Design', 'Document']
 
   const filtered = assets.filter((a) => {
@@ -41,7 +45,7 @@ export default function Vault() {
           <h1 className="text-2xl font-bold text-white font-sans">Asset Vault</h1>
           <p className="text-sm text-white/40 mt-1">Secure digital asset library for all brands.</p>
         </div>
-        <button className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm rounded-xl transition-colors">
+        <button onClick={() => setShowUpload(true)} className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm rounded-xl transition-colors">
           + Upload Asset
         </button>
       </div>
@@ -65,7 +69,7 @@ export default function Vault() {
         <select
           value={brandFilter}
           onChange={(e) => setBrandFilter(e.target.value)}
-          className="bg-white/[0.03] border border-white/[0.06] rounded-lg px-3 py-1.5 text-xs text-white/60 focus:outline-none"
+          className="bg-white text-zinc-900 border border-white/[0.06] rounded-lg px-3 py-1.5 text-xs focus:outline-none"
         >
           <option value="all">All Brands</option>
           {brands.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
@@ -98,11 +102,17 @@ export default function Vault() {
                 </div>
                 <div className="flex items-center justify-between mt-3 pt-2 border-t border-white/[0.04]">
                   <span className="text-[10px] text-white/20">{asset.size}</span>
-                  <div className="flex items-center gap-1">
-                    <div className="w-4 h-4 rounded-full bg-white/[0.06] flex items-center justify-center">
-                      <span className="text-[6px] text-white/40">{uploader?.avatar}</span>
+                  <div className="flex items-center gap-2">
+                    {asset.url && (
+                      <a href={asset.url} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-[10px] text-blue-400 hover:underline">Open</a>
+                    )}
+                    <button onClick={(e) => { e.stopPropagation(); if (confirm('Delete this asset?')) deleteAsset(asset.id) }} className="text-[10px] text-red-400/80 hover:text-red-400">×</button>
+                    <div className="flex items-center gap-1">
+                      <div className="w-4 h-4 rounded-full bg-white/[0.06] flex items-center justify-center">
+                        <span className="text-[6px] text-white/40">{uploader?.avatar}</span>
+                      </div>
+                      <span className="text-[10px] text-white/20">{asset.uploadedAt}</span>
                     </div>
-                    <span className="text-[10px] text-white/20">{asset.uploadedAt}</span>
                   </div>
                 </div>
               </div>
@@ -114,6 +124,8 @@ export default function Vault() {
       {filtered.length === 0 && (
         <div className="flex items-center justify-center h-48 text-sm text-white/20">No assets found</div>
       )}
+      <FeatureShowcase title="Asset Vault Features" features={ASSET_VAULT_FEATURES} category="vault" />
+      <AssetUploadModal open={showUpload} onClose={() => setShowUpload(false)} />
     </div>
   )
 }

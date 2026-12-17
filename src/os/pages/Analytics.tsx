@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
 import { useData } from '../store/DataContext'
+import FeatureShowcase from '../components/FeatureShowcase'
+import { ANALYTICS_FEATURES } from '../data/pageFeatures'
 
 const trafficData = [
   { label: 'Mon', value: 1240 },
@@ -195,6 +197,7 @@ export default function Analytics() {
           })}
         </div>
       </motion.div>
+      <FeatureShowcase title="Analytics Features" features={ANALYTICS_FEATURES} category="analytics" />
     </div>
   )
 }
