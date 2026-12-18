@@ -151,6 +151,8 @@ export interface Venture {
   capabilitiesUsed: string[]
   relatedVentures?: string[]
   relatedJournal?: string[]
+  /** Extra phrases used by directory and journal search. */
+  searchTerms?: string[]
   officialLinks?: { label: string; url: string }[]
   lastUpdated: string
   visibility: 'public' | 'limited'

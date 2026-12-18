@@ -10,10 +10,11 @@ import { fileURLToPath } from 'node:url'
 import { PRODUCTION_ORIGIN, seoConfig, absoluteUrl, escapeJsonLd } from '../src/seo/config'
 import { publicSitemapEntries, entriesBySegment, legacyRedirects } from '../src/seo/manifest'
 import { corePageSeo } from '../src/seo/pages'
-import { ventureSeoBySlug } from '../src/seo/ventures'
+import { divergentStudioPages, ventureSeoBySlug } from '../src/seo/ventures'
 import { journalEntries } from '../src/content/journal'
 import { archiveEntries } from '../src/content/archive'
 import { ventures } from '../src/content/ventures'
+import { growthBody, growthPages } from '../src/content/growth/pages'
 import {
   organizationSchema,
   websiteSchema,
@@ -219,6 +220,21 @@ function buildShellPages(): ShellPage[] {
     })
   }
 
+  for (const page of divergentStudioPages) {
+    pages.push({
+      path: page.path,
+      title: page.title,
+      description: page.description,
+      h1: page.h1,
+      body: page.body,
+      links: [
+        { href: '/ventures/divergent-studios', label: 'Divergent Studios' },
+        { href: '/ventures', label: 'All ventures' },
+        { href: '/journal', label: 'Journal' },
+      ],
+    })
+  }
+
   for (const e of journalEntries) {
     pages.push({
       path: `/journal/${e.slug}`,
@@ -251,6 +267,33 @@ function buildShellPages(): ShellPage[] {
         { href: '/archive', label: 'WCG Archive' },
         { href: '/ventures', label: 'Current ventures' },
       ],
+    })
+  }
+
+  pages.push({
+    path: '/search',
+    title: 'Search Wilson Collective Group | Services, Ventures & Journal',
+    description:
+      'Search Wilson Collective Group to discover website development, branding, marketing, independent ventures, journal articles, and business services.',
+    h1: 'Find a service, a venture, or a record.',
+    body: 'Search services, ventures, journal entries, and company records. Query URLs are not listed for indexing.',
+    noIndex: true,
+    links: [
+      { href: '/services', label: 'Services' },
+      { href: '/ventures', label: 'Ventures' },
+      { href: '/journal', label: 'Journal' },
+      { href: '/contact', label: 'Contact' },
+    ],
+  })
+
+  for (const page of growthPages) {
+    pages.push({
+      path: page.path,
+      title: page.seoTitle,
+      description: page.seoDescription,
+      h1: page.h1,
+      body: growthBody(page),
+      links: page.links,
     })
   }
 

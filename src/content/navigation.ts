@@ -43,10 +43,10 @@ export const primaryNav: PrimaryNavItem[] = [
   },
   {
     id: 'capabilities',
-    label: 'Capabilities',
-    href: '/capabilities',
+    label: 'Services',
+    href: '/services',
     menu: 'capabilities',
-    prefixes: ['/capabilities'],
+    prefixes: ['/services', '/capabilities', '/pricing', '/work', '/faq', '/locations', '/start-a-project'],
   },
   {
     id: 'journal',
@@ -90,6 +90,8 @@ export const ventureMenuFeatured = [
   { slug: 'district88', href: '/ventures/district88' },
   { slug: 'offstage-office', href: '/ventures/offstage-office' },
   { slug: 'hour25', href: '/ventures/hour25' },
+  { slug: 'bithxr', href: '/ventures/bithxr' },
+  { slug: 'divergent-studios', href: '/ventures/divergent-studios' },
 ] as const
 
 export const industryMenuLinks: NavItem[] = [
@@ -140,6 +142,21 @@ export const industryMenuLinks: NavItem[] = [
   },
 ]
 
+export const serviceMenuLinks: NavItem[] = [
+  { label: 'All services', href: '/services', description: 'Websites, brands, software, and selected client work.' },
+  { label: 'Websites', href: '/services/web-design', description: 'Design, development, redesign, and upkeep.' },
+  { label: 'Commerce', href: '/services/ecommerce-development', description: 'Stores with a real order path.' },
+  { label: 'Software', href: '/services/software-development', description: 'Tools built around one operation.' },
+  { label: 'Marketing', href: '/services/digital-marketing', description: 'Planning and content. No ranking guarantees.' },
+  { label: 'Branding', href: '/services/branding', description: 'Position, name, and a visual system.' },
+  { label: 'Clothing brands', href: '/services/clothing-brand-development', description: 'From an idea toward a garment.' },
+  { label: 'Venture studio', href: '/services/venture-studio', description: 'Company building. Not a venture fund.' },
+  { label: 'Artists', href: '/services/artist-development', description: 'Offstage Office, still in development.' },
+  { label: 'Raleigh', href: '/locations/raleigh', description: 'Where the company is based.' },
+  { label: 'Pricing', href: '/pricing', description: 'Quotes follow a scope. No package menu.' },
+  { label: 'Start a project', href: '/start-a-project', description: 'Send a note. It is not a contract.' },
+]
+
 export const capabilityMenuLinks: NavItem[] = [
   { label: 'Strategy', href: '/capabilities#strategy', description: 'Venture direction, positioning, and launch architecture.' },
   { label: 'Brand', href: '/capabilities#brand', description: 'Identity, language, and visual systems.' },
@@ -163,6 +180,8 @@ export const footerColumns: FooterColumn[] = [
     href: '/company',
     links: [
       { label: 'Founder', href: '/founder' },
+      { label: 'Services', href: '/services' },
+      { label: 'Pricing', href: '/pricing' },
       { label: 'Capabilities', href: '/capabilities' },
       { label: 'Directory', href: '/directory' },
       { label: 'Careers', href: '/careers' },
@@ -178,6 +197,8 @@ export const footerColumns: FooterColumn[] = [
       { label: 'District88', href: '/ventures/district88' },
       { label: 'Offstage Office', href: '/ventures/offstage-office' },
       { label: 'Hour25', href: '/ventures/hour25' },
+      { label: 'BITHXR', href: '/ventures/bithxr' },
+      { label: 'Divergent Studios', href: '/ventures/divergent-studios' },
     ],
   },
   {
@@ -228,9 +249,11 @@ export const footerColumns: FooterColumn[] = [
   {
     label: 'Connect',
     links: [
+      { label: 'Search', href: '/search' },
       { label: 'Journal', href: '/journal' },
       { label: 'Partnerships', href: '/partnerships' },
       { label: 'Contact', href: '/contact' },
+      { label: 'Start a project', href: '/start-a-project' },
       { label: 'Apply', href: '/apply' },
       { label: 'General', href: '/contact?type=general' },
       { label: 'Business', href: '/contact?type=business' },

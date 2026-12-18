@@ -16,6 +16,8 @@ import { getCorePageSeo } from '../seo/pages'
 import { venturesCollectionSchema } from '../seo/structured-data'
 import { siteMeta, venturesIntroCopy, clientWorkIntroCopy, relationshipLabels, statusLabels, categoryLabels, ventureStageMap, ventureStageLabels } from '../content/site'
 import { fashionEcosystem, technologyEcosystem, creativeEcosystem } from '../content/ecosystems'
+import { searchJournal, searchVentures } from '../content/search'
+import { JournalEntryCard } from '../components/wcg/JournalComponents'
 import type { DirectoryViewMode, Venture } from '../content/types'
 
 function groupByStatus(items: Venture[]) {
@@ -56,11 +58,12 @@ export default function VenturesPage() {
 
   const stage = searchParams.get('stage') ?? undefined
   const categoryFromUrl = searchParams.get('category') ?? undefined
+  const query = searchParams.get('q') ?? ''
   const stageStatuses = stage ? ventureStageMap[stage] : undefined
 
   const filtered = useMemo(() => {
     const category = filters.category ?? categoryFromUrl
-    return ventures.filter((v) => {
+    const listed = ventures.filter((v) => {
       if (v.visibility !== 'public') return false
       if (filters.relationship && v.relationship !== filters.relationship) return false
       if (filters.status && v.status !== filters.status) return false
@@ -68,7 +71,13 @@ export default function VenturesPage() {
       if (category && !v.category.includes(category as never)) return false
       return true
     })
-  }, [filters, stageStatuses, categoryFromUrl])
+    return searchVentures(query, listed)
+  }, [filters, stageStatuses, categoryFromUrl, query])
+
+  const journalMatches = useMemo(
+    () => (query.trim() ? searchJournal(query) : []),
+    [query],
+  )
 
   const handleFilterChange = (key: string, value: string | undefined) => {
     setFilters((prev) => ({ ...prev, [key]: value }))
@@ -83,6 +92,13 @@ export default function VenturesPage() {
       else next.delete('category')
       setSearchParams(next, { replace: true })
     }
+  }
+
+  const handleQueryChange = (value: string) => {
+    const next = new URLSearchParams(searchParams)
+    if (value.trim()) next.set('q', value)
+    else next.delete('q')
+    setSearchParams(next, { replace: true })
   }
 
   return (
@@ -122,6 +138,8 @@ export default function VenturesPage() {
           }}
           onFilterChange={handleFilterChange}
           resultCount={filtered.length}
+          query={query}
+          onQueryChange={handleQueryChange}
         />
 
         {viewMode === 'index' && (
@@ -153,6 +171,59 @@ export default function VenturesPage() {
         {viewMode === 'status' && <GroupedVentureList groups={groupByStatus(filtered)} />}
         {viewMode === 'industry' && <GroupedVentureList groups={groupByIndustry(filtered)} />}
         {viewMode === 'relationship' && <GroupedVentureList groups={groupByRelationship(filtered)} />}
+
+        {journalMatches.length > 0 && (
+          <section className="border-t border-mineral pt-10 mt-10" aria-label="Journal results">
+            <h2 className="wcg-heading mb-2">Journal</h2>
+            <p className="wcg-caption text-muted mb-2">
+              {journalMatches.length} entr{journalMatches.length === 1 ? 'y' : 'ies'} matching “{query.trim()}”
+            </p>
+            <div>
+              {journalMatches.map((entry) => (
+                <JournalEntryCard key={entry.id} entry={entry} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {!query.trim() && (
+        <>
+        <section className="border-t border-mineral pt-10 mt-10">
+          <h2 className="wcg-heading mb-3">How the portfolio is organized</h2>
+          <p className="wcg-body text-muted max-w-3xl mb-6">
+            Wilson Collective Group is the parent. The ventures below are independent in identity and uneven in maturity.
+            Shared infrastructure — HQ OS and, later, Willa — is internal. Links between a fashion label and District88, or between Offstage Office and a collaboration, are potential. They are not live integrations.
+            A venture in development is not a business already serving customers.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-mineral border border-mineral">
+            {[
+              ['Technology and infrastructure', ['wcg-hq-os', 'willa']],
+              ['Commerce and culture', ['district88']],
+              ['Entertainment and creative services', ['offstage-office']],
+              ['Consumer products', ['hour25', 'ora']],
+              ['Fashion and creative brands', ['divergent-studios', 'bithxr', 'kaivin', 'velvair-studios', 'vesper-novale', 'eternal-consequences']],
+              ['Culture and reflection', ['aftermidnightstatic', 'canwejustalllove']],
+              ['Automotive', ['last-exit']],
+            ].map(([title, slugs]) => (
+              <div key={title as string} className="bg-paper p-5">
+                <h3 className="font-display text-base text-ink">{title as string}</h3>
+                <ul className="mt-3 space-y-1">
+                  {(slugs as string[]).map((slug) => {
+                    const venture = ventures.find((item) => item.slug === slug)
+                    return (
+                      <li key={slug}>
+                        <Link to={`/ventures/${slug}`} className="wcg-link wcg-focus">
+                          {venture?.name ?? slug}
+                        </Link>
+                        <span className="wcg-caption text-muted"> · {venture ? statusLabels[venture.status] : ''}</span>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
 
         <EcosystemComparison
           title="WCG Fashion Ecosystem"
@@ -209,6 +280,8 @@ export default function VenturesPage() {
             Partnership inquiries →
           </Link>
         </div>
+        </>
+        )}
       </div>
     </>
   )

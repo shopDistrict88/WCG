@@ -6,7 +6,7 @@ export const ventureSeoBySlug: Record<string, VentureSeoFields> = {
     path: '/ventures/district88',
     seoTitle: 'District88 | Culture and Commerce Platform by WCG',
     seoDescription:
-      'District88 is a culture and commerce platform connecting sneakers, streetwear, collectibles, creators, community, and verified marketplace experiences.',
+      'District88 is a culture and commerce platform in development, connecting sneakers, streetwear, collectibles, creators, and community. The marketplace is not yet public.',
     h1: 'District88',
     supportingH2: 'A Cultural Platform Built Around Sneakers',
     primaryTopic: 'Sneaker culture platform in development',
@@ -29,9 +29,9 @@ export const ventureSeoBySlug: Record<string, VentureSeoFields> = {
   },
   kaivin: {
     path: '/ventures/kaivin',
-    seoTitle: 'Kaivin | Minimal Luxury Streetwear by WCG',
+    seoTitle: 'Kaivin | Elevated Everyday Clothing by WCG',
     seoDescription:
-      'Kaivin is a minimal luxury streetwear label focused on considered silhouettes, heavyweight construction, and quiet identity.',
+      'Kaivin is a quiet clothing label in development, focused on elevated everyday garments, proportion, construction, and restraint.',
     h1: 'Kaivin',
     supportingH2: 'Premium Everyday Clothing Built Through Material and Fit',
     primaryTopic: 'Premium heavyweight clothing development',
@@ -154,14 +154,18 @@ export const ventureSeoBySlug: Record<string, VentureSeoFields> = {
   },
   'divergent-studios': {
     path: '/ventures/divergent-studios',
-    seoTitle: 'Divergent Studios Fashion Development Case Study | WCG',
+    seoTitle: 'Divergent Studios — Independent Fashion & Design | Wilson Collective Group',
     seoDescription:
-      'See how WCG supported Divergent Studios through product development, manufacturing communication, packaging, web direction and launch planning.',
+      'Discover Divergent Studios, an independent fashion and design venture by Wilson Collective Group exploring experimental streetwear, garment construction, and conceptual exhibitions.',
     h1: 'Divergent Studios',
-    primaryTopic: 'Client fashion development partnership',
-    supportingTopics: ['Fashion product development', 'Manufacturing support', 'Brand launch planning'],
-    relatedJournalSlugs: ['decision-006-treat-client-work-as-partnerships', 'turning-clothing-ideas-into-manufacturer-ready-development'],
-    isClientCaseStudy: true,
+    supportingH2: 'A studio without a fixed definition.',
+    primaryTopic: 'Independent fashion and design venture in development',
+    supportingTopics: ['Experimental streetwear', 'Garment construction', 'EXHIBITION 001: NOVA'],
+    relatedJournalSlugs: [
+      'beyond-the-expected-introducing-divergent-studios',
+      'exhibition-001-nova-from-concept-to-construction',
+      'more-than-a-label-the-future-of-divergent-studios',
+    ],
     titleAsIs: true,
   },
   'offstage-office': {
@@ -182,6 +186,26 @@ export const ventureSeoBySlug: Record<string, VentureSeoFields> = {
       'what-artist-first-support-has-to-mean',
     ],
     relatedArchiveSlugs: ['before-offstage-office-opened', 'seven-directions-one-company'],
+    titleAsIs: true,
+  },
+  bithxr: {
+    path: '/ventures/bithxr',
+    seoTitle: 'BITHXR — Beauty In The Heart Of The Revealer | Wilson Collective Group',
+    seoDescription:
+      'Discover BITHXR, an independent fashion venture by Wilson Collective Group exploring identity, imperfection, alternative fashion, and the beauty beyond conventional perception.',
+    h1: 'Beauty In The Heart Of The Revealer',
+    supportingH2: 'Beyond what is seen.',
+    primaryTopic: 'Independent fashion venture in development',
+    supportingTopics: [
+      'Alternative fashion',
+      'Identity and imperfection',
+      'Experimental garment direction',
+    ],
+    relatedJournalSlugs: [
+      'beauty-beyond-the-surface-introducing-bithxr',
+      'the-art-of-imperfection-bithxr',
+      'building-a-brand-beyond-definition-bithxr',
+    ],
     titleAsIs: true,
   },
   hour25: {
@@ -206,6 +230,26 @@ export const ventureSeoBySlug: Record<string, VentureSeoFields> = {
 export function getVentureSeo(slug: string): VentureSeoFields | undefined {
   return ventureSeoBySlug[slug]
 }
+
+/** Studio routes that are not separate venture records. */
+export const divergentStudioPages = [
+  {
+    path: '/ventures/divergent-studios/exhibitions/nova',
+    title: 'EXHIBITION 001: NOVA — Divergent Studios | Wilson Collective Group',
+    description:
+      'Explore the development of NOVA, the first exhibition by Divergent Studios, investigating heavyweight streetwear, expressive proportions, garment construction, and contemporary fashion.',
+    h1: 'EXHIBITION 001: NOVA',
+    body: 'NOVA is the first exhibition of Divergent Studios. It is in development. No garment is offered for sale.',
+  },
+  {
+    path: '/ventures/divergent-studios/archive',
+    title: 'Divergent Studios Archive | Wilson Collective Group',
+    description:
+      'The exhibition archive of Divergent Studios. EXHIBITION 001: NOVA is the only confirmed exhibition. Later collections are not announced.',
+    h1: 'Divergent Studios Archive',
+    body: 'A record of confirmed Divergent Studios exhibitions and development notes.',
+  },
+] as const
 
 export function getVentureTitlePattern(name: string, isClient: boolean): string {
   if (isClient) return `${name} Case Study | Wilson Collective Group`

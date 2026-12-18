@@ -24,9 +24,9 @@ export const seoConfig = {
   siteName: 'Wilson Collective Group',
   legalName: 'Wilson Collective Group LLC',
   alternateName: 'WCG',
-  defaultTitle: 'Wilson Collective Group | Independent Venture Studio',
+  defaultTitle: 'Web Design & Branding Raleigh NC | Wilson Collective Group',
   defaultDescription:
-    'Wilson Collective Group is a Raleigh-based venture studio building brands, digital products, cultural platforms, and creative systems from idea through launch.',
+    'Wilson Collective Group builds websites, brands, and ventures from Raleigh, and takes selected client work across the United States.',
   defaultOgImage: '/images/wcg-company-visual.png',
   defaultOgImageAlt: 'Wilson Collective Group office entrance at night, Raleigh, North Carolina',
   logoUrl: '/images/wcg-logo.png',

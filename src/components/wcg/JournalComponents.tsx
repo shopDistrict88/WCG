@@ -8,6 +8,7 @@ import {
   formatJournalDate,
 } from '../../content/journal/meta'
 import { getVentureBySlug } from '../../content/ventures'
+import { getSeriesEntries } from '../../content/journal'
 
 interface JournalEntryCardProps {
   entry: JournalEntryFull
@@ -21,7 +22,12 @@ export function JournalEntryCard({ entry }: JournalEntryCardProps) {
       className="journal-entry-card group wcg-focus block no-underline text-inherit py-10 border-t border-mineral"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 mb-3">
-        <span className="wcg-meta">{category}</span>
+        <span className="wcg-meta">
+          {category}
+          {entry.series ? (
+            <span className="text-muted-light"> · {entry.series.number} / {entry.series.label}</span>
+          ) : null}
+        </span>
         <span className="wcg-caption font-mono text-muted">
           {formatJournalDate(entry.archiveDate)}
           <span className="text-muted-light"> · {readingTime(entry)}</span>
@@ -66,6 +72,7 @@ function JournalHero({ entry }: { entry: JournalEntryFull }) {
       <div
         className="journal-hero-frame"
         data-category={entry.category}
+        data-mark={entry.coverMark}
         aria-hidden="true"
       />
       <figcaption className="mt-3 wcg-caption text-muted">{label}</figcaption>
@@ -89,7 +96,18 @@ export function JournalArticleHeader({ entry }: JournalArticleHeaderProps) {
         {showCategory ? <span className="text-muted-light"> · {category}</span> : null}
       </p>
 
+      {entry.series && (
+        <p className="wcg-caption font-mono text-muted mb-3">
+          {entry.series.navLabel
+            ? `${entry.series.navLabel} / ${entry.series.number}`
+            : `${entry.series.number} / ${entry.series.label}`}
+        </p>
+      )}
+
       <h1 className="wcg-title text-balance">{entry.title}</h1>
+      {entry.subtitle && (
+        <p className="mt-4 font-display text-lg md:text-xl text-charcoal max-w-3xl">{entry.subtitle}</p>
+      )}
 
       <div className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1 wcg-caption text-muted">
         <time dateTime={entry.archiveDate}>{formatJournalDate(entry.archiveDate)}</time>
@@ -99,9 +117,35 @@ export function JournalArticleHeader({ entry }: JournalArticleHeaderProps) {
 
       <div className="mt-8 pt-6 border-t border-mineral">
         <p className="font-display text-base text-ink">{entry.author}</p>
-        <p className="wcg-caption text-muted mt-1">Founder, Wilson Collective Group</p>
+        {entry.author === 'Devin Wilson' && (
+          <p className="wcg-caption text-muted mt-1">Founder, Wilson Collective Group</p>
+        )}
       </div>
+      {entry.series && <JournalSeriesNav name={entry.series.name} current={entry.slug} />}
     </header>
+  )
+}
+
+function JournalSeriesNav({ name, current }: { name: string; current: string }) {
+  const entries = getSeriesEntries(name)
+  if (entries.length < 2) return null
+  const label = entries[0]?.series?.navLabel ?? 'Series'
+
+  return (
+    <nav className="journal-series" aria-label={name}>
+      {entries.map((item) =>
+        item.slug === current ? (
+          <span key={item.slug} aria-current="page">
+            {label} / {item.series?.number}
+          </span>
+        ) : (
+          <Link key={item.slug} to={`/journal/${item.slug}`}>
+            {label} / {item.series?.number}
+            <span className="sr-only">, {item.series?.label}</span>
+          </Link>
+        ),
+      )}
+    </nav>
   )
 }
 
@@ -133,6 +177,10 @@ export function JournalArticleBody({ entry }: JournalArticleBodyProps) {
           </div>
         </section>
       ))}
+
+      {entry.tags && entry.tags.length > 0 && (
+        <p className="mt-10 wcg-caption font-mono text-muted">{entry.tags.join(' · ')}</p>
+      )}
 
       {entry.relatedVentures.length > 0 && (
         <div className="mt-12 pt-8 border-t border-mineral">

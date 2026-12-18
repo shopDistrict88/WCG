@@ -15,18 +15,21 @@ import { siteMeta } from '../content/site'
 import { companyBeliefs, companyBrief, operatingStages } from '../content/company'
 import { ventures } from '../content/ventures'
 import { currentWork, capabilityGroups } from '../content/capabilities'
-import { journalEntries } from '../content/journal'
+import { getJournalIndex } from '../content/journal'
+import BithxrHomeFeature from '../components/wcg/ventures/BithxrHomeFeature'
+import DivergentHomeFeature from '../components/wcg/ventures/DivergentHomeFeature'
 import { industries } from '../content/industries'
 import { ecosystemAreas, ecosystemStatement, sportsFeature } from '../content/ecosystem'
 import { primaryNav } from '../content/navigation'
 import { buildingIntro } from '../content/building'
 import { partnershipTypes, partnershipsIntro } from '../content/partnerships'
+import { servicePages } from '../content/growth/pages'
 
 export default function HomePage() {
   const seo = getCorePageSeo('home')
   const featuredVentures = ventures.filter((v) => v.prominence === 'primary')
   const indexVentures = ventures.filter((v) => v.prominence !== 'primary')
-  const recentJournal = [...journalEntries].reverse().slice(0, 3)
+  const recentJournal = getJournalIndex('all').slice(0, 3)
 
   return (
     <>
@@ -54,10 +57,10 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-8 wcg-body text-muted max-w-xl">
-                Wilson Collective Group is an independent venture studio founded by{' '}
+                Wilson Collective Group is an independent venture studio in Raleigh, founded by{' '}
                 <Link to="/founder" className="wcg-link wcg-focus">{siteMeta.founder}</Link>.
-                We develop brands, products, platforms and operating systems across fashion,
-                culture, technology, sports, entertainment, housing and commerce.
+                The company develops its own brands and products, and it takes selected client work
+                in websites, identity, software, and creative development.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-4 wcg-caption font-mono text-muted">
@@ -119,6 +122,33 @@ export default function HomePage() {
               Building
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="wcg-section border-b border-mineral">
+        <div className="wcg-container">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <RecordLabel>Services</RecordLabel>
+              <h2 className="wcg-heading mt-2">Work a client can ask for</h2>
+              <p className="mt-3 wcg-caption text-muted max-w-lg">
+                These are separate from the ventures. A venture page is the company’s own project. A service page is something that can be scoped.
+              </p>
+            </div>
+            <Link to="/services" className="wcg-btn-secondary wcg-focus shrink-0">
+              All services
+            </Link>
+          </div>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
+            {servicePages.map((service) => (
+              <li key={service.path} className="border-t border-mineral py-5">
+                <Link to={service.path} className="wcg-link wcg-focus font-display text-xl text-ink">
+                  {service.kicker}
+                </Link>
+                <p className="mt-2 wcg-caption text-muted">{service.h1}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -327,9 +357,15 @@ export default function HomePage() {
           </div>
 
           <div className="space-y-6 mb-10">
-            {featuredVentures.map((venture) => (
-              <VentureIndexRow key={venture.id} venture={venture} variant="featured" />
-            ))}
+            {featuredVentures.map((venture) =>
+              venture.slug === 'bithxr' ? (
+                <BithxrHomeFeature key={venture.id} venture={venture} />
+              ) : venture.slug === 'divergent-studios' ? (
+                <DivergentHomeFeature key={venture.id} venture={venture} />
+              ) : (
+                <VentureIndexRow key={venture.id} venture={venture} variant="featured" />
+              ),
+            )}
           </div>
 
           <div className="hidden md:grid md:grid-cols-12 gap-4 pb-2 border-b border-mineral wcg-meta">

@@ -13,17 +13,17 @@ export const corePageSeo: Record<string, SeoFields & { h1: string }> = {
   },
   home: {
     path: '/home',
-    seoTitle: 'Wilson Collective Group | Independent Venture Studio',
+    seoTitle: 'Web Design & Branding Raleigh NC | Wilson Collective Group',
     seoDescription:
-      'Wilson Collective Group is a Raleigh-based venture studio building brands, digital products, cultural platforms, and creative systems from idea through launch.',
-    h1: 'We build companies, products and systems across culture, technology and commerce.',
+      'Wilson Collective Group builds websites, brands, and ventures from Raleigh, and takes selected client work across the United States.',
+    h1: 'We build brands, businesses, and digital experiences.',
     titleAsIs: true,
   },
   company: {
     path: '/company',
-    seoTitle: 'Company | Wilson Collective Group',
+    seoTitle: 'About Wilson Collective Group | Raleigh Venture Studio',
     seoDescription:
-      'Wilson Collective Group is a Raleigh venture studio and operating company founded by Devin Wilson to build businesses, brands, technology, and cultural projects.',
+      'Wilson Collective Group is a Raleigh venture studio developing independent businesses, digital products, brands, and selected client services.',
     h1: 'The company behind the work.',
     titleAsIs: true,
     structuredDataType: 'AboutPage',
@@ -39,10 +39,10 @@ export const corePageSeo: Record<string, SeoFields & { h1: string }> = {
   },
   ventures: {
     path: '/ventures',
-    seoTitle: 'Ventures | Wilson Collective Group',
+    seoTitle: 'Ventures & Independent Brands | Wilson Collective Group',
     seoDescription:
-      'The Wilson Collective Group portfolio: companies, brands, products, and ventures labeled by status across fashion, technology, housing, sports, entertainment, and more.',
-    h1: 'What WCG builds and operates.',
+      'Independent fashion, technology, commerce, entertainment, and consumer ventures in development at Wilson Collective Group.',
+    h1: 'Independent ventures. Shared ambition.',
     titleAsIs: true,
     structuredDataType: 'CollectionPage',
   },
@@ -50,24 +50,24 @@ export const corePageSeo: Record<string, SeoFields & { h1: string }> = {
     path: '/capabilities',
     seoTitle: 'Capabilities | Wilson Collective Group',
     seoDescription:
-      'The capabilities Wilson Collective Group uses to build and operate ventures: strategy, brand, technology, creative, operations, media, manufacturing, and events.',
+      'The capabilities WCG uses internally, and the client services built from them. Services are listed separately when they can be hired.',
     h1: 'What WCG can actually do.',
     titleAsIs: true,
   },
   currentWork: {
     path: '/current-work',
-    seoTitle: 'Current Work | What Wilson Collective Group Is Building',
+    seoTitle: 'Current Development | Wilson Collective Group',
     seoDescription:
-      'Follow active WCG development across District88, fashion products, internal software, artificial intelligence, client work and creative projects.',
+      'What Wilson Collective Group is building now, labeled by status, including internal ventures and documented client work.',
     h1: 'Currently Being Built',
     titleAsIs: true,
   },
   journal: {
     path: '/journal',
-    seoTitle: 'Journal | Wilson Collective Group',
+    seoTitle: 'Business, Design & Technology Journal | WCG',
     seoDescription:
-      'Notes from inside the build. First-person writing by Devin Wilson, founder of Wilson Collective Group.',
-    h1: 'Journal',
+      'Notes on building brands, websites, fashion, software, and independent businesses from inside Wilson Collective Group.',
+    h1: 'Ideas, research, and development.',
     titleAsIs: true,
     structuredDataType: 'CollectionPage',
   },
@@ -90,10 +90,10 @@ export const corePageSeo: Record<string, SeoFields & { h1: string }> = {
   },
   contact: {
     path: '/contact',
-    seoTitle: 'Contact | Wilson Collective Group',
+    seoTitle: 'Contact Wilson Collective Group | Raleigh, NC',
     seoDescription:
-      'Contact Wilson Collective Group in Raleigh, North Carolina for general, business, partnership, media, or venture conversations.',
-    h1: 'Contact.',
+      'Contact Wilson Collective Group in Raleigh about a website, a brand, marketing, or a business you are trying to build.',
+    h1: 'Tell us what you are building.',
     titleAsIs: true,
     structuredDataType: 'ContactPage',
   },

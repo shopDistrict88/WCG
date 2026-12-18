@@ -115,12 +115,16 @@ interface VentureFilterBarProps {
   }
   onFilterChange: (key: string, value: string | undefined) => void
   resultCount: number
+  query?: string
+  onQueryChange?: (value: string) => void
 }
 
 export function VentureFilterBar({
   activeFilters,
   onFilterChange,
   resultCount,
+  query = '',
+  onQueryChange,
 }: VentureFilterBarProps) {
   const filterGroups = [
     {
@@ -142,6 +146,21 @@ export function VentureFilterBar({
 
   return (
     <div className="border-y border-mineral py-4 mb-8">
+      {onQueryChange && (
+        <div className="mb-4">
+          <label htmlFor="venture-search" className="wcg-meta block mb-2">
+            Search
+          </label>
+          <input
+            id="venture-search"
+            type="search"
+            value={query}
+            onChange={(event) => onQueryChange(event.target.value)}
+            placeholder="Name, subject, or phrase"
+            className="w-full md:max-w-md bg-paper border border-mineral px-3 py-2 text-small text-charcoal wcg-focus"
+          />
+        </div>
+      )}
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         {filterGroups.map((group) => (
           <div key={group.key} className="flex items-center gap-2">

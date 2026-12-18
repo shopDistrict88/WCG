@@ -8,6 +8,10 @@ import {
   ModeVisualAside,
 } from '../components/wcg/ventures/VentureRecord'
 import { getVentureBySlug } from '../content/ventures'
+import BithxrVenturePage from './ventures/BithxrPage'
+import DivergentPage from './ventures/DivergentPage'
+import PortfolioVenturePage from './ventures/PortfolioVenturePage'
+import { portfolioBySlug } from '../content/portfolio/editorials'
 import { getJournalEntry } from '../content/journal'
 import { getVentureSeo } from '../seo/ventures'
 import { ventureWebPageSchema } from '../seo/structured-data'
@@ -19,6 +23,18 @@ export default function VentureDetailPage() {
 
   if (!venture) {
     return <Navigate to="/ventures" replace />
+  }
+
+  if (venture.slug === 'bithxr') {
+    return <BithxrVenturePage venture={venture} />
+  }
+
+  if (venture.slug === 'divergent-studios') {
+    return <DivergentPage venture={venture} />
+  }
+
+  if (portfolioBySlug[venture.slug]) {
+    return <PortfolioVenturePage venture={venture} />
   }
 
   const seo = ventureSeo ?? {

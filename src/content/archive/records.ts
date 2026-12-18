@@ -259,7 +259,7 @@ export const archiveRecords: ArchiveRecord[] = [
         title: 'What Replaced It',
         paragraphs: [
           'Decision 004 selected the venture studio and operating company model: WCG as the entity that develops, supports, and operates multiple ventures while taking selective client partnerships where strategic fit exists.',
-          'Divergent Studios and Behind The Frame Photos represent the partnership model in practice: client work labeled clearly as client work.',
+          'Behind The Frame Photos remains the public example of client work labeled as client work. Divergent Studios was later recorded, on December 17, 2026, as an independent venture developed under Wilson Collective Group.',
         ],
       },
     ],
@@ -269,7 +269,7 @@ export const archiveRecords: ArchiveRecord[] = [
       'decision-004-build-a-parent-company',
       'decision-006-treat-client-work-as-partnerships',
     ],
-    lastRevised: '2026-08-04',
+    lastRevised: '2026-12-17',
   },
   {
     id: 'WCG-A007',

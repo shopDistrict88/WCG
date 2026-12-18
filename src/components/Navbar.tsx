@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import {
-  capabilityMenuLinks,
+  serviceMenuLinks,
   industryMenuLinks,
   isPrimaryNavActive,
   primaryNav,
@@ -14,6 +14,7 @@ import { getVentureBySlug } from '../content/ventures'
 import { siteMeta } from '../content/site'
 import { siteRoutes } from '../content/site-routes'
 import { statusLabels } from '../content/site'
+import { SearchTrigger } from './wcg/Search'
 
 const featuredVentures = ventureMenuFeatured.flatMap((item) => {
   const venture = getVentureBySlug(item.slug)
@@ -129,6 +130,7 @@ export default function Navbar() {
           {siteMeta.shortName}
         </Link>
 
+        <div className="flex items-center gap-3 lg:gap-6">
         <nav className="hidden lg:flex items-center gap-5 xl:gap-7" aria-label="Primary">
           {primaryNav.map((link) => {
             const active = isSectionActive(link.href)
@@ -172,7 +174,7 @@ export default function Navbar() {
             )
           })}
         </nav>
-
+        <SearchTrigger />
         <button
           ref={menuButtonRef}
           type="button"
@@ -186,6 +188,7 @@ export default function Navbar() {
         >
           Menu
         </button>
+        </div>
       </div>
 
       {openMenu && (
@@ -225,6 +228,7 @@ export default function Navbar() {
             className="flex-1 overflow-y-auto px-[var(--space-inline)] pb-16 pt-8"
             aria-label="Primary"
           >
+            <SearchTrigger className="mb-8" onOpen={() => setMobileOpen(false)} />
             {primaryNav.map((link) => {
               const active = isSectionActive(link.href)
               const expanded = mobileExpanded === link.id
@@ -234,7 +238,7 @@ export default function Navbar() {
                   : link.menu === 'industries'
                     ? industryMenuLinks
                     : link.menu === 'capabilities'
-                      ? capabilityMenuLinks
+                      ? serviceMenuLinks
                       : null
 
               return (
@@ -379,9 +383,9 @@ function MegaPanel({ menu }: { menu: PrimaryNavId }) {
     return (
       <div className="wcg-mega">
         <div className="wcg-container py-8">
-          <p className="wcg-meta mb-6">Capabilities</p>
+          <p className="wcg-meta mb-6">Services</p>
           <ul className="grid grid-cols-4 gap-x-8 gap-y-6">
-            {capabilityMenuLinks.map((item, index) => (
+            {serviceMenuLinks.map((item, index) => (
               <li key={item.href}>
                 <Link
                   to={item.href}
@@ -398,6 +402,9 @@ function MegaPanel({ menu }: { menu: PrimaryNavId }) {
               </li>
             ))}
           </ul>
+          <Link to="/capabilities" className="inline-block mt-8 wcg-link text-small wcg-focus">
+            Internal capabilities
+          </Link>
         </div>
       </div>
     )

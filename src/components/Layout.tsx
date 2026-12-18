@@ -3,9 +3,11 @@ import Navbar from './Navbar'
 import Footer from './Footer'
 import ScrollToTop from './ScrollToTop'
 import Analytics from './wcg/Analytics'
+import { SearchProvider } from './wcg/Search'
 
 export default function Layout() {
   return (
+    <SearchProvider>
     <div className="min-h-screen flex flex-col overflow-x-hidden">
       <a href="#main-content" className="wcg-skip-link">
         Skip to content
@@ -18,5 +20,6 @@ export default function Layout() {
       <Footer />
       <Analytics />
     </div>
+    </SearchProvider>
   )
 }

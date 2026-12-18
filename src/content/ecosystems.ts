@@ -26,10 +26,16 @@ export const fashionEcosystem: EcosystemEntry[] = [
     primaryValue: 'Still evolving: potential graphic or cultural direction',
   },
   {
+    slug: 'bithxr',
+    name: 'BITHXR',
+    role: 'Alternative fashion',
+    primaryValue: 'Imperfection, revelation, and emotionally expressive clothing',
+  },
+  {
     slug: 'divergent-studios',
     name: 'Divergent Studios',
-    role: 'Client fashion partnership',
-    primaryValue: 'WCG-supported external brand development',
+    role: 'Experimental fashion studio',
+    primaryValue: 'Familiar garments reconsidered through construction and exhibitions',
   },
 ]
 
@@ -61,7 +67,7 @@ export const technologyEcosystem = {
   connections: [
     'WCG HQ OS stores structured company information across ventures',
     'Willa may understand and act on that information with explicit permissions',
-    'District88 and Last Exit operate as external products with their own users',
+    'District88 and Last Exit are being developed as external products. Neither has a public user base on this record',
     'Operational and analytics data may eventually flow into HQ OS',
     'Willa may help monitor and coordinate ventures without replacing human judgment',
   ],

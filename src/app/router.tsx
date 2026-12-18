@@ -5,6 +5,8 @@ import HomePage from '../pages/HomePage'
 import CompanyPage from '../pages/CompanyPage'
 import VenturesPage from '../pages/VenturesPage'
 import VentureDetailPage from '../pages/VentureDetailPage'
+import NovaPage from '../pages/ventures/NovaPage'
+import DivergentArchivePage from '../pages/ventures/DivergentArchivePage'
 import CapabilitiesPage from '../pages/CapabilitiesPage'
 import CurrentWorkPage from '../pages/CurrentWorkPage'
 import JournalPage, { JournalArticlePage } from '../pages/JournalPage'
@@ -82,6 +84,16 @@ import FeatureDetailPage from '../os/pages/FeatureDetailPage'
 import LivingHub from '../os/pages/LivingHub'
 import EntertainmentHub from '../os/pages/EntertainmentHub'
 import NotFoundPage from '../pages/NotFoundPage'
+import SearchPage from '../pages/SearchPage'
+import {
+  FaqPage,
+  LocationDetailPage,
+  PricingPage,
+  ServiceDetailPage,
+  ServicesIndexPage,
+  StartProjectPage,
+  WorkIndexPage,
+} from '../pages/growth/GrowthPage'
 
 export const router = createBrowserRouter([
   { path: '/', element: <LandingPage /> },
@@ -92,6 +104,8 @@ export const router = createBrowserRouter([
       { path: '/company', element: <CompanyPage /> },
       { path: '/founder', element: <FounderPage /> },
       { path: '/ventures', element: <VenturesPage /> },
+      { path: '/ventures/divergent-studios/exhibitions/nova', element: <NovaPage /> },
+      { path: '/ventures/divergent-studios/archive', element: <DivergentArchivePage /> },
       { path: '/ventures/:slug', element: <VentureDetailPage /> },
       { path: '/industries', element: <IndustriesPage /> },
       { path: '/industries/sports', element: <Navigate to="/sports" replace /> },
@@ -119,8 +133,16 @@ export const router = createBrowserRouter([
       { path: '/sports/future', element: <SportsFuturePage /> },
       { path: '/sports/:slug', element: <SportsFormatPage /> },
       { path: '/building', element: <BuildingPage /> },
+      { path: '/services', element: <ServicesIndexPage /> },
+      { path: '/services/:slug', element: <ServiceDetailPage /> },
+      { path: '/locations/:slug', element: <LocationDetailPage /> },
+      { path: '/pricing', element: <PricingPage /> },
+      { path: '/faq', element: <FaqPage /> },
+      { path: '/work', element: <WorkIndexPage /> },
+      { path: '/start-a-project', element: <StartProjectPage /> },
       { path: '/capabilities', element: <CapabilitiesPage /> },
       { path: '/current-work', element: <CurrentWorkPage /> },
+      { path: '/search', element: <SearchPage /> },
       { path: '/journal', element: <JournalPage /> },
       { path: '/journal/why-wcg-is-building-a-sports-platform', element: <Navigate to="/journal/why-i-keep-coming-back-to-sports" replace /> },
       { path: '/journal/from-event-to-ecosystem', element: <Navigate to="/journal/3v3-5v5-7v7" replace /> },

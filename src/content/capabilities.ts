@@ -217,12 +217,13 @@ export const currentWork: CurrentWorkItem[] = [
   },
   {
     id: 'cw-006',
-    title: 'Divergent Studios: Exhibition 001: Nova',
-    category: 'Client Launch',
+    title: 'Divergent Studios: EXHIBITION 001: NOVA',
+    category: 'Fashion Development',
     status: 'In Development',
     ventureSlug: 'divergent-studios',
-    description: 'Nova Relic Track Suit Set sampling, packaging, and website direction.',
-    updated: '2026-08-04',
+    description:
+      'Heavyweight matching-set exploration for NOVA. Specifications, packaging, and a digital garment identity remain proposals until sampling and approval.',
+    updated: '2026-12-17',
   },
   {
     id: 'cw-007',
@@ -258,6 +259,16 @@ export const currentWork: CurrentWorkItem[] = [
     ventureSlug: 'hour25',
     description: 'Brand system, beverage direction, packaging language, and sourcing research for a functional beverage.',
     updated: '2026-09-03',
+  },
+  {
+    id: 'cw-012',
+    title: 'BITHXR identity and garment exploration',
+    category: 'Fashion Development',
+    status: 'In Development',
+    ventureSlug: 'bithxr',
+    description:
+      'Naming, philosophy, and the first description of an alternative fashion language. No samples, manufacturer, or release are confirmed.',
+    updated: '2026-12-17',
   },
   {
     id: 'cw-011',

@@ -26,6 +26,11 @@ export default function CapabilitiesPage() {
           lastUpdated={siteMeta.siteRevision}
         />
 
+        <p className="wcg-body text-muted max-w-2xl mb-6">
+          Client work that can be scoped lives on the{' '}
+          <Link to="/services" className="wcg-link wcg-focus">services</Link> pages.
+          This index is how those skills are used inside the company.
+        </p>
         <p className="wcg-body text-muted max-w-2xl mb-16">
           A sports project may need technology, events, media, branding, operations, and commerce.
           An entertainment project may need brand development, media, content, technology, and

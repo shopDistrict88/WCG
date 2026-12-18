@@ -4,6 +4,7 @@ import type { JournalEntryFull } from '../content/journal/types'
 import type { ArchiveRecord } from '../content/archive/types'
 import { ventures } from '../content/ventures'
 import { journalEntries } from '../content/journal'
+import { categoryLabels } from '../content/journal/meta'
 import { archiveEntries } from '../content/archive'
 
 const ORG_ID = `${PRODUCTION_ORIGIN}/#organization`
@@ -32,12 +33,18 @@ export function organizationSchema() {
       name: seoConfig.founder.name,
       url: absoluteUrl(seoConfig.founder.path),
     },
+    email: 'support@wilsoncollectivegroup.com',
     address: {
       '@type': 'PostalAddress',
       addressLocality: seoConfig.location.locality,
       addressRegion: seoConfig.location.region,
       addressCountry: seoConfig.location.country,
     },
+    areaServed: [
+      { '@type': 'City', name: 'Raleigh' },
+      { '@type': 'AdministrativeArea', name: 'North Carolina' },
+      { '@type': 'Country', name: 'United States' },
+    ],
     ...(seoConfig.sameAs.length > 0 ? { sameAs: seoConfig.sameAs } : {}),
   }
 }
@@ -98,6 +105,37 @@ export function founderProfileSchema() {
         'Independent company building',
       ],
     },
+  }
+}
+
+export function serviceSchema(opts: { path: string; name: string; description: string }) {
+  const url = absoluteUrl(opts.path)
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: opts.name,
+    description: opts.description,
+    url,
+    serviceType: opts.name,
+    provider: { '@id': ORG_ID },
+    areaServed: [
+      { '@type': 'City', name: 'Raleigh' },
+      { '@type': 'AdministrativeArea', name: 'North Carolina' },
+      { '@type': 'Country', name: 'United States' },
+    ],
+  }
+}
+
+export function faqSchema(faqs: { q: string; a: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: { '@type': 'Answer', text: faq.a },
+    })),
   }
 }
 
@@ -182,19 +220,27 @@ export function journalArticleSchema(entry: JournalEntryFull) {
     datePublished: entry.publicationDate,
     dateModified: entry.lastRevised,
     mainEntityOfPage: absoluteUrl(`/journal/${entry.slug}`),
-    author: {
-      '@type': 'Person',
-      '@id': FOUNDER_ID,
-      name: entry.author,
-      url: absoluteUrl('/founder'),
-    },
+    author:
+      entry.author === 'Devin Wilson'
+        ? {
+            '@type': 'Person',
+            '@id': FOUNDER_ID,
+            name: entry.author,
+            url: absoluteUrl('/founder'),
+          }
+        : {
+            '@type': 'Organization',
+            '@id': ORG_ID,
+            name: entry.author,
+          },
+    ...(entry.tags?.length ? { keywords: entry.tags.join(', ') } : {}),
     publisher: { '@id': ORG_ID },
     image: {
       '@type': 'ImageObject',
       url: absoluteUrl(seoConfig.defaultOgImage),
       description: seoConfig.defaultOgImageAlt,
     },
-    articleSection: entry.category.replace('-', ' '),
+    articleSection: categoryLabels[entry.category],
     inLanguage: seoConfig.language,
     isPartOf: { '@id': WEBSITE_ID },
   }

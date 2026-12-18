@@ -1,5 +1,6 @@
 import { corePageSeo } from './pages'
-import { ventureSeoBySlug } from './ventures'
+import { growthPages } from '../content/growth/pages'
+import { divergentStudioPages, ventureSeoBySlug } from './ventures'
 import { journalEntries } from '../content/journal'
 import { archiveEntries } from '../content/archive'
 import { ventures } from '../content/ventures'
@@ -51,6 +52,13 @@ const PAGE_LASTMOD: Record<string, string> = {
   '/editorial-policy': '2026-08-04',
 }
 
+const growthSitemap: SitemapEntry[] = growthPages.map((page) => ({
+  path: page.path,
+  lastmod: '2026-12-17',
+  indexable: true,
+  segment: 'pages' as const,
+}))
+
 const staticPages: SitemapEntry[] = Object.values(corePageSeo)
   .filter((p) => !p.noIndex)
   .map((p) => ({
@@ -73,6 +81,13 @@ const venturePages: SitemapEntry[] = Object.values(ventureSeoBySlug).map((v) => 
   }
 })
 
+const studioPages: SitemapEntry[] = divergentStudioPages.map((page) => ({
+  path: page.path,
+  lastmod: '2026-12-17',
+  indexable: true,
+  segment: 'ventures' as const,
+}))
+
 const journalPages: SitemapEntry[] = journalEntries.map((e) => ({
   path: `/journal/${e.slug}`,
   lastmod: e.lastRevised,
@@ -90,7 +105,9 @@ const archivePages: SitemapEntry[] = archiveEntries.map((r) => ({
 /** All indexable public URLs for sitemap generation and SEO validation. */
 export const publicSitemapEntries: SitemapEntry[] = [
   ...staticPages,
+  ...growthSitemap,
   ...venturePages.filter((e) => e.indexable),
+  ...studioPages,
   ...journalPages.filter((e) => e.indexable),
   ...archivePages,
 ]
@@ -101,6 +118,7 @@ export const noIndexPaths = [
   '/os',
   '/portal',
   '/entertainment/apply',
+  '/search',
   '/',
 ]
 

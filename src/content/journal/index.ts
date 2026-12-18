@@ -7,6 +7,12 @@ import { entertainmentEntries } from './entertainment'
 import { sportsEntries } from './sports'
 import { musicEntries } from './music'
 import { founderNoteEntries } from './founder-notes'
+import { bithxrJournalEntries } from './bithxr'
+import { divergentJournalEntries } from './divergent'
+import { portfolioJournalEntries } from './portfolio'
+import { portfolioJournalEntriesB } from './portfolio-b'
+import { portfolioJournalEntriesC } from './portfolio-c'
+import { deepen } from './portfolio-depth'
 import { readingTime, entryMatchesFilter } from './meta'
 
 export const journalEntries: JournalEntryFull[] = [
@@ -18,11 +24,37 @@ export const journalEntries: JournalEntryFull[] = [
   ...sportsEntries,
   ...musicEntries,
   ...founderNoteEntries,
-].sort((a, b) => a.archiveDate.localeCompare(b.archiveDate))
+  ...bithxrJournalEntries,
+  ...divergentJournalEntries,
+  ...deepen(portfolioJournalEntries),
+  ...deepen(portfolioJournalEntriesB),
+  ...deepen(portfolioJournalEntriesC),
+].sort((a, b) => a.archiveDate.localeCompare(b.archiveDate) || a.entryNumber.localeCompare(b.entryNumber))
+
+function orderSeriesRuns(entries: JournalEntryFull[]): JournalEntryFull[] {
+  const ordered: JournalEntryFull[] = []
+  let index = 0
+  while (index < entries.length) {
+    const seriesName = entries[index].series?.name
+    if (!seriesName) {
+      ordered.push(entries[index])
+      index += 1
+      continue
+    }
+    let end = index + 1
+    while (end < entries.length && entries[end].series?.name === seriesName) end += 1
+    const run = entries
+      .slice(index, end)
+      .sort((a, b) => (a.series?.number ?? '').localeCompare(b.series?.number ?? ''))
+    ordered.push(...run)
+    index = end
+  }
+  return ordered
+}
 
 export function getJournalIndex(filter: JournalFilterId = 'all'): JournalEntryFull[] {
   const filtered = journalEntries.filter((entry) => entryMatchesFilter(entry, filter))
-  return [...filtered].reverse()
+  return orderSeriesRuns([...filtered].reverse())
 }
 
 export function getJournalEntry(slug: string): JournalEntryFull | undefined {
@@ -31,6 +63,18 @@ export function getJournalEntry(slug: string): JournalEntryFull | undefined {
 
 export function getJournalByCategory(category: JournalCategory): JournalEntryFull[] {
   return journalEntries.filter((e) => e.category === category)
+}
+
+export function getSeriesEntries(name: string): JournalEntryFull[] {
+  return journalEntries
+    .filter((entry) => entry.series?.name === name)
+    .sort((a, b) => (a.series?.number ?? '').localeCompare(b.series?.number ?? ''))
+}
+
+export function getJournalForVenture(slug: string): JournalEntryFull[] {
+  return journalEntries
+    .filter((entry) => entry.relatedVentures.includes(slug))
+    .sort((a, b) => (a.series?.number ?? a.entryNumber).localeCompare(b.series?.number ?? b.entryNumber))
 }
 
 export function getJournalTimeline(): { year: string; entries: JournalEntryFull[] }[] {

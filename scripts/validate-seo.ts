@@ -8,6 +8,7 @@ import { ventureSeoBySlug } from '../src/seo/ventures'
 import { journalEntries } from '../src/content/journal'
 import { archiveEntries } from '../src/content/archive'
 import { publicSitemapEntries, noIndexPaths } from '../src/seo/manifest'
+import { growthPages } from '../src/content/growth/pages'
 import { PRODUCTION_ORIGIN } from '../src/seo/config'
 
 const errors: string[] = []
@@ -42,12 +43,23 @@ for (const [slug, seo] of Object.entries(ventureSeoBySlug)) {
   checkUnique(descriptions, key, seo.seoDescription, 'description')
 }
 
+for (const page of growthPages) {
+  const key = `growth:${page.path}`
+  if (!page.seoTitle || !page.seoDescription || !page.h1) errors.push(`Missing growth SEO: ${page.path}`)
+  if (page.seoTitle.length > 70) warnings.push(`Long title (${page.seoTitle.length}): ${page.path}`)
+  if (page.seoDescription.length > 170) warnings.push(`Long description (${page.seoDescription.length}): ${page.path}`)
+  checkUnique(titles, key, page.seoTitle, 'title')
+  checkUnique(descriptions, key, page.seoDescription, 'description')
+  if (!page.lede || page.lede.length < 80) warnings.push(`Thin lede: ${page.path}`)
+}
+
 for (const entry of journalEntries) {
   const key = `journal:${entry.slug}`
   if (!entry.seoTitle || !entry.seoDescription) errors.push(`Missing journal SEO: ${entry.slug}`)
   if (!entry.publicationDate || !entry.lastRevised) errors.push(`Missing dates: ${entry.slug}`)
   if (!entry.author) errors.push(`Missing author: ${entry.slug}`)
   checkUnique(titles, key, entry.seoTitle, 'title')
+  checkUnique(descriptions, key, entry.seoDescription, 'description')
 }
 
 for (const record of archiveEntries) {

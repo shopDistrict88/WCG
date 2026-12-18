@@ -564,7 +564,7 @@ export const decisionEntries: JournalEntryFull[] = [
         id: 'context',
         title: 'Context',
         paragraphs: [
-          'Wilson Collective entered client work from a position of venture-building capability, not agency positioning. Divergent Studios emerged as a fashion partnership spanning brand development, product sampling, manufacturing coordination, packaging, web direction, and launch planning: far beyond a deliverables checklist. Behind The Frame Photos required photography identity, formal presentation systems, caption writing, image sequencing, and coordinated social launch: again, a sustained relationship rather than a one-off shoot.',
+          'Wilson Collective entered client work from a position of venture-building capability, not agency positioning. Divergent Studios began as a fashion partnership spanning brand development, product sampling, manufacturing coordination, packaging, web direction, and launch planning: far beyond a deliverables checklist. Behind The Frame Photos required photography identity, formal presentation systems, caption writing, image sequencing, and coordinated social launch: again, a sustained relationship rather than a one-off shoot. As of December 17, 2026, Divergent Studios is an independent venture developed under Wilson Collective Group. The reasoning below is the record of the earlier partnership. Behind The Frame Photos remains client work.',
           'Traditional agency framing would have simplified sales. Package the work, invoice, hand off files, move on. That model conflicted with how I actually contributed: embedded in product decisions, manufacturing threads, and long-horizon launch thinking. It also conflicted with honesty about ownership: these brands are not WCG ventures unless explicitly agreed.',
           'Without a documented decision, client work risked drifting in two directions simultaneously: either WCG would undercharge for deep partnership labor, or external brands would appear as owned ventures on the company site. Both outcomes damage trust.',
           'Divergent Studios is the clearest example of depth: EXHIBITION 001: NOVA is not a deliverables folder: it is a release architecture spanning product, packaging, web experiments, and campaign thinking. Behind The Frame Photos is different in category but similar in seriousness: formal presentation, sequencing discipline, and launch coordination where the images lead and the graphics stay out of the way.',
@@ -593,7 +593,7 @@ export const decisionEntries: JournalEntryFull[] = [
           'Partnership framing matches the depth of work actually performed on Divergent Studios: sample development, packaging experiments, website direction, campaign concepts: and on Behind The Frame Photos: identity systems, sequencing, social launch coordination. Calling that a logo package would misprice the labor and attract wrong-fit inquiries.',
           'Clear ownership boundaries protect both sides. Clients need confidence their brand is theirs. WCG needs freedom to document contributions without appearing to claim assets it does not own. Public registry fields for relationship type and status make honesty structural rather than rhetorical.',
           'Partnerships also feed the studio learning loop. Manufacturing lessons from Divergent Studios inform Kaivin and Velvair. Presentation discipline from Behind The Frame Photos informs how WCG treats photography across ventures. Transactional agency work severs that compounding benefit by design.',
-          'When I describe Divergent Studios publicly, I name it as a client fashion partnership: product development, creative direction, manufacturing coordination, digital experience. When I describe Behind The Frame Photos, I name it as selected client work: identity, presentation, social launch. The language is specific so ownership is never implied by omission.',
+          'When I describe Behind The Frame Photos, I name it as selected client work: identity, presentation, social launch. Divergent Studios is no longer described that way. The language has to stay specific so ownership is never implied by omission.',
         ],
       },
       {
@@ -627,7 +627,7 @@ export const decisionEntries: JournalEntryFull[] = [
         id: 'expected-effect',
         title: 'Expected Effect',
         paragraphs: [
-          'Divergent Studios and Behind The Frame Photos appear on wilsoncollectivegroup.com as documented client partnerships with honest status labels: client development, not WCG-owned brands.',
+          'Behind The Frame Photos appears on wilsoncollectivegroup.com as documented client work, with an honest status label. Divergent Studios does not. It is recorded as an independent venture of Wilson Collective Group.',
           'New inquiries self-select toward deeper collaborations aligned with studio strengths rather than commodity creative requests.',
         ],
       },
@@ -640,6 +640,14 @@ export const decisionEntries: JournalEntryFull[] = [
           'Revisit if a client engagement converts to co-ownership requiring registry reclassification.',
         ],
       },
+      {
+        id: 'revision-2026-12-17',
+        title: 'Revision, December 17, 2026',
+        paragraphs: [
+          'The review condition was met. Divergent Studios is now developed under Wilson Collective Group as its own fashion studio, with EXHIBITION 001: NOVA still in development. The registry classification changed from client partnership to an owned venture in development. No production, sales, or release is claimed by that change.',
+          'Behind The Frame Photos stays selected client work. This decision still governs how WCG talks about client relationships. It no longer governs the public description of Divergent Studios.',
+        ],
+      },
     ],
     pullQuote:
       'We contribute venture-level capability to client brands. We do not quietly absorb them into the portfolio.',
@@ -650,8 +658,8 @@ export const decisionEntries: JournalEntryFull[] = [
       'building-in-public-without-pretending',
     ],
     currentRelevance:
-      'Client ventures in the registry use partnership and case-study framing. This decision governs how WCG talks about Divergent Studios and Behind The Frame Photos publicly.',
-    lastRevised: '2026-08-04',
+      'Client work still uses partnership framing. Divergent Studios was reclassified on December 17, 2026 as an independent venture under Wilson Collective Group. Behind The Frame Photos remains client work.',
+    lastRevised: '2026-12-17',
     draftStatus: 'editorial-review-required',
     seoTitle: 'Decision WCG-D006: Treat Client Work as Partnerships',
     seoDescription:

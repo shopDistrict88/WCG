@@ -102,12 +102,12 @@ export const whatWcgIsNot = [
 
 export const companyBrief = {
   focusAreas: [
-    { label: 'Ventures in active development', items: ['District88', 'Kaivin', 'Velvair Studios', 'Last Exit'] },
+    { label: 'Ventures in active development', items: ['District88', 'Kaivin', 'Velvair Studios', 'Divergent Studios', 'Last Exit'] },
     { label: 'Divisions in development', items: ['WCG Sports: 3v3 / 5v5 / 7v7', 'WCG Entertainment artist pilot'] },
-    { label: 'Products in sampling', items: ['Operation Bloom (Velvair)', 'Kaivin essentials', 'Divergent Studios Nova'] },
+    { label: 'Products in sampling', items: ['Operation Bloom (Velvair)', 'Kaivin essentials'] },
     { label: 'Platforms being built', items: ['District88 marketplace systems', 'WCG HQ OS', 'Last Exit crew architecture'] },
     { label: 'Internal systems', items: ['WCG Dashboard modules', 'Willa AI concept', 'Operations workflows'] },
-    { label: 'Client partnerships', items: ['Divergent Studios', 'Behind The Frame Photos'] },
+    { label: 'Client partnerships', items: ['Behind The Frame Photos'] },
     { label: 'Current research', items: ['Ora collectible concept', 'Vesper Novale positioning', 'Aftermidnightstatic experience design'] },
   ],
 }

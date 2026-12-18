@@ -162,7 +162,7 @@ export const processNoteEntries: JournalEntryFull[] = [
           '',
           'Eternal Consequences | Customer: person drawn to conceptual apparel with symbolic weight | Primary category: developing conceptual apparel direction | Emotional experience: intensity, symbolism, identity expression | Never becomes: safe basics, mass-market casual | Material language: still in development: concept drives material choices | Price logic: TBD: must align with production reality once direction stabilizes | Visual behavior: conceptual, art-direction-led, not commerce-first | Separate because: conceptual direction requires freedom from commercial category expectations',
           '',
-          'Divergent Studios | Customer: external client audience: not WCG consumer base | Primary category: client brand and product development (e.g., NOVA) | Emotional experience: defined by client brand strategy, not WCG internal taste | Never becomes: confused with a WCG-owned fashion house | Material language: client-specified with WCG manufacturing support | Price logic: client\'s market positioning | Visual behavior: client-owned identity system | Separate because: client ownership, contracts, and external brand equity require hard boundaries',
+          'Divergent Studios | Customer: someone who wants contemporary clothing with a more deliberate construction and a less predictable silhouette | Primary category: experimental streetwear, developed as exhibitions | Emotional experience: familiarity reconsidered, comfort with presence | Never becomes: a sub-line of Kaivin, Velvair, Vesper, or BITHXR, or a fixed graphic formula | Material language: heavyweight cloth, proportion, construction, and surface studied together | Price logic: between mass-market streetwear and inaccessible luxury, set only after real costs are known | Visual behavior: exhibition catalog, not a storefront | Separate because: experimentation and exhibition-based development are a different job from essentials, narrative collections, luxury tailoring, or alternative identity',
         ],
       },
       {
@@ -170,7 +170,7 @@ export const processNoteEntries: JournalEntryFull[] = [
         title: 'What Changed After Separation',
         paragraphs: [
           'Running the eight-step review exposed brands that existed mainly because I enjoyed designing for them: not because they served a distinct market. Some were merged back into parent concepts. Others were paused until they earned clearer product logic. The ones that survived: Kaivin, Velvair Studios, Vesper Novale: became easier to brief manufacturers, photographers, and future team members because the constraints were written down.',
-          'Client work required the hardest boundary. Divergent Studios is not a WCG fashion brand. It is external client development. Treating it like an internal label would create ownership confusion, pricing confusion, and portfolio confusion. The separation method made that distinction explicit in documentation, not just in my head.',
+          'Client work required a hard boundary, and Behind The Frame Photos still sits on that side of it. Divergent Studios was first documented as external client development. On December 17, 2026 the public record was revised: the studio is an independent venture developed under Wilson Collective Group, kept separate from the other fashion ventures because the work is different, not because a client owns it.',
           'The closing principle became non-negotiable: a new logo is not enough to justify a new brand. If two projects share the same customer, product category, price logic, and emotional purpose: they should not exist separately, regardless of how good the secondary logo looks.',
         ],
       },
@@ -189,8 +189,8 @@ export const processNoteEntries: JournalEntryFull[] = [
       'decision-009-separate-kaivin-velvair-vesper-novale',
     ],
     currentRelevance:
-      'The eight-step separation review is still required before any new public WCG brand receives design or manufacturing resources.',
-    lastRevised: '2026-08-04',
+      'The eight-step separation review is still required before any new public WCG brand receives design or manufacturing resources. Divergent Studios was revised into that review on December 17, 2026.',
+    lastRevised: '2026-12-17',
     draftStatus: 'editorial-review-required',
     seoTitle: 'How to Separate Multiple Fashion Brand Identities',
     seoDescription:
@@ -229,7 +229,7 @@ export const processNoteEntries: JournalEntryFull[] = [
           '',
           'Internal tool: infrastructure built to operate WCG, not sold as a standalone consumer product (yet). Examples: WCG HQ OS, Willa.',
           '',
-          'Client project: work performed for an external client with clear ownership boundaries. Examples: Divergent Studios, Behind The Frame Photos.',
+          'Client project: work performed for an external client with clear ownership boundaries. Example: Behind The Frame Photos. Divergent Studios was removed from this example on December 17, 2026, when it was recorded as an independent venture under Wilson Collective Group.',
           '',
           'Creative initiative: cultural or creative projects with WCG involvement but distinct identity and purpose. Examples: Aftermidnightstatic, CanWeJustAllLove.',
           '',
